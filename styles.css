@@ -226,3 +226,42 @@ tr.clickable-row:hover td { background: var(--accent-bg); }
   background: var(--surface-2); border-left: 3px solid var(--accent);
   border-radius: 8px; padding: 10px 14px; font-size: 0.9rem;
 }
+
+/* === Treatment Icon Badges inside Heatmap Tiles === */
+.tx-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 2px; margin-top: 4px;
+}
+.tx-badge {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 1px 5px; border-radius: 5px; font-size: 0.65rem; font-weight: 800;
+  line-height: 1.25; color: #ffffff; letter-spacing: -0.01em;
+}
+.tx-badge svg { width: 11px; height: 11px; flex-shrink: 0; }
+.tx-op { background: #1e293b; }
+.tx-rt { background: #b45309; }
+.tx-ct { background: #0f766e; }
+.tx-ccrt { background: #be123c; }
+.tx-rai { background: #4338ca; }
+.tx-sep { font-size: 0.68rem; font-weight: 900; color: #334155; margin: 0 1px; }
+body.hide-tx-icons .tx-row { display: none; }
+
+.hm-tile.compact .tx-badge { padding: 1px 3px; font-size: 0; }
+.hm-tile.compact .tx-badge svg { width: 10px; height: 10px; }
+.hm-tile.compact .tx-sep { font-size: 0.6rem; }
+
+.hm-m1-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+}
+.tx-legend-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-bottom: 12px; font-size: 0.78rem; color: var(--text);
+  padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+}
+
+/* === Dual Side-by-Side Anatomy Atlas === */
+.atlas-dual-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start;
+}
+@media (max-width: 960px) { .atlas-dual-grid { grid-template-columns: 1fr; } }
+.atlas-dual-grid .atlas-svg-box { max-width: 100%; }
