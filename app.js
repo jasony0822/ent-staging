@@ -250,9 +250,235 @@ function renderSiteDetail() {
   renderMatrixSection();
 }
 
+let nSummaryRendered = false;
+
+function renderNSummaryPanel() {
+  const panel = document.getElementById('nSummaryPanel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="sec-title">
+      <span>전체 암종 N staging 한눈에 비교 (AJCC 8·9판 / 특수 병기)</span>
+      <button class="ctrl-btn" onclick="toggleNSummary()">닫기 ✕</button>
+    </div>
+
+    <div class="n-summary-sub">1. 전체 암종 N 병기 체계 한눈에 보기 (7개 그룹)</div>
+    <div class="table-wrap">
+      <table class="n-summary-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">분류 (적용 암종)</th>
+            <th style="width:18%;">판정 기준 축</th>
+            <th style="width:16%;">N1</th>
+            <th style="width:18%;">N2</th>
+            <th style="width:14%;">N3</th>
+            <th style="width:12%;">핵심 특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">① 표준 두경부 (AJCC 8판)</span>
+              <span class="n-summary-group-sub">구강·p16(-)구인두·하인두·후두(상/문/하)·상악동·비강/사골·비바이러스 CUP</span>
+            </td>
+            <td>크기(3/6cm) + 개수/측성 + <strong>ENE</strong></td>
+            <td>동측 단일 ≤3 cm, ENE(-)</td>
+            <td><strong>a:</strong> 단일 &gt;3–6cm <em>(pN은 ≤3cm ENE+ 포함)</em><br><strong>b:</strong> 동측 다발 ≤6cm<br><strong>c:</strong> 양/반대 ≤6cm</td>
+            <td><strong>a:</strong> &gt;6 cm, ENE(-)<br><strong>b:</strong> ENE(+) <em>(cN 전부, pN은 &gt;3cm·다발·반대)</em></td>
+            <td><strong>cN vs pN 차이</strong>(≤3cm 단일 ENE+) 최다 함정</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">② 비인두암 (AJCC 9판)</span>
+              <span class="n-summary-group-sub">비인두 · EBV(+) CUP</span>
+            </td>
+            <td><strong>인두후(RP)</strong> + 측성 + 6cm + <strong>윤상연골 하연</strong> + adv rENE</td>
+            <td>편측 경부 또는 <strong>편·양측 인두후 LN</strong> (≤6cm, 윤상연골 위)</td>
+            <td><strong>양측 경부 LN</strong> (≤6cm, 윤상연골 위)</td>
+            <td><strong>&gt;6 cm</strong>, <strong>윤상연골 하연↓</strong>, 또는 <strong>adv rENE(+)</strong></td>
+            <td>3cm 기준 없음! <strong>양측 인두후도 N1</strong></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">③ p16(+) 구인두 (AJCC 9판, 2026)</span>
+              <span class="n-summary-group-sub">p16(+) 구인두 · HPV(+) CUP</span>
+            </td>
+            <td><strong>cN:</strong> 측성·6cm + <strong>iENE(1단계↑)</strong><br><strong>pN:</strong> <strong>개수(1/2–4/&gt;4)</strong> + <strong>pENE</strong></td>
+            <td><strong>cN1:</strong> 동측 ≤6cm, iENE(-)<br><strong>pN1a:</strong> 1개 ENE(-)<br><strong>pN1b:</strong> 2–4개 ENE(-)</td>
+            <td><strong>cN2:</strong> 양/반대 ≤6cm 또는 cN1+iENE(+)<br><strong>pN2:</strong> &gt;4개 ENE(-) 또는 1–4개 ENE(+)</td>
+            <td><strong>cN3:</strong> &gt;6cm 또는 cN2+iENE(+)<br><strong>pN3:</strong> <strong>&gt;4개 AND pENE(+)</strong> <em>(신설)</em></td>
+            <td>cN <strong>iENE 1단계↑</strong>, pN <strong>pN1a/b·pN3</strong> 신설</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">④ 타액선암 (AJCC 9판, 2026)</span>
+              <span class="n-summary-group-sub">주·소타액선 통합</span>
+            </td>
+            <td><strong>개수(1–3 vs ≥4)</strong> + <strong>ENE</strong> <em>(크기·측성 무관)</em></td>
+            <td><strong>1–3개</strong>, ENE(-)</td>
+            <td><strong>≥4개</strong> 또는 <strong>iENE/pENE(+)</strong></td>
+            <td><strong>없음 (N3 폐지)</strong></td>
+            <td>pN0 최소 6개 LN 검사, Stage IV = M1 전용</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">⑤ 갑상선암 (AJCC 8판)</span>
+              <span class="n-summary-group-sub">DTC · MTC · ATC</span>
+            </td>
+            <td><strong>해부학 구획(Level)</strong> <em>(크기·개수·ENE 무관)</em></td>
+            <td><strong>N1a:</strong> 중심(Level VI·VII)<br><strong>N1b:</strong> 측경부(I–V)·인두후</td>
+            <td>없음</td>
+            <td>없음</td>
+            <td><strong>중심(N1a) vs 측경부(N1b)</strong>만 구분</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">⑥ 단순 이분법</span>
+              <span class="n-summary-group-sub">점막 흑색종 · ONB</span>
+            </td>
+            <td><strong>전이 유무만</strong></td>
+            <td><strong>N1:</strong> 경부 LN 전이 있음 <em>(ONB는 즉시 Kadish D)</em></td>
+            <td>없음</td>
+            <td>없음</td>
+            <td>크기·개수·측성·ENE 모두 무관</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="n-summary-group-name">⑦ 외이도·측두골암</span>
+              <span class="n-summary-group-sub">Modified Pittsburgh</span>
+            </td>
+            <td>크기(3/6cm) + 측성 <em>(ENE 미반영)</em></td>
+            <td>단일 동측 &lt;3 cm</td>
+            <td>a(3–6) / b(다발) / c(양·반대)</td>
+            <td>&gt;6 cm</td>
+            <td><strong>T1N1만 III기</strong>, <strong>T2–4 N1부터 IV기</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="n-summary-sub">2. 가장 헷갈리는 2가지 정밀 비교</div>
+    <div class="n-summary-dual">
+      <div class="n-summary-box">
+        <div class="n-summary-box-title">(A) 표준 두경부암 (AJCC 8판): 임상 cN vs 병리 pN</div>
+        <div class="table-wrap">
+          <table class="n-summary-table compact-tbl">
+            <thead>
+              <tr>
+                <th>림프절 소견</th>
+                <th>ENE(-)</th>
+                <th>임상 cENE(+)</th>
+                <th>병리 pENE(+)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>단일 동측 ≤3 cm</strong></td>
+                <td><span class="n-summary-badge tn-1">N1</span></td>
+                <td><span class="n-summary-badge tn-4b">cN3b</span></td>
+                <td><span class="n-summary-badge tn-2">pN2a ★함정</span></td>
+              </tr>
+              <tr>
+                <td>단일 동측 &gt;3–6 cm</td>
+                <td><span class="n-summary-badge tn-2">N2a</span></td>
+                <td><span class="n-summary-badge tn-4b">cN3b</span></td>
+                <td><span class="n-summary-badge tn-4b">pN3b</span></td>
+              </tr>
+              <tr>
+                <td>다발 동측 ≤6 cm</td>
+                <td><span class="n-summary-badge tn-2">N2b</span></td>
+                <td><span class="n-summary-badge tn-4b">cN3b</span></td>
+                <td><span class="n-summary-badge tn-4b">pN3b</span></td>
+              </tr>
+              <tr>
+                <td>양측 / 반대측 ≤6 cm</td>
+                <td><span class="n-summary-badge tn-2">N2c</span></td>
+                <td><span class="n-summary-badge tn-4b">cN3b</span></td>
+                <td><span class="n-summary-badge tn-4b">pN3b</span></td>
+              </tr>
+              <tr>
+                <td>임의 &gt;6 cm</td>
+                <td><span class="n-summary-badge tn-3">N3a</span></td>
+                <td><span class="n-summary-badge tn-4b">cN3b</span></td>
+                <td><span class="n-summary-badge tn-4b">pN3b</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="n-summary-note">※ 유일한 차이: <strong>단일 동측 ≤3 cm + ENE(+)</strong>일 때 임상 cENE(+)는 <strong>cN3b</strong>, 병리 pENE(+)는 <strong>pN2a</strong>.</div>
+      </div>
+
+      <div class="n-summary-box">
+        <div class="n-summary-box-title">(B) p16(+) 구인두암 (AJCC 9판, 2026): cN vs pN</div>
+        <div class="table-wrap">
+          <table class="n-summary-table compact-tbl">
+            <thead>
+              <tr>
+                <th style="width:52px;">구분</th>
+                <th>임상 cN (iENE+ 시 1단계↑)</th>
+                <th>병리 pN (개수 × pENE)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="n-summary-badge tn-0">N0</span></td>
+                <td>전이 없음</td>
+                <td>0개</td>
+              </tr>
+              <tr>
+                <td><span class="n-summary-badge tn-1">N1</span></td>
+                <td>동측 ≤6 cm (단일/다발 무관), iENE(-)</td>
+                <td><strong>pN1a:</strong> 1개 pENE(-)<br><strong>pN1b:</strong> 2–4개 pENE(-)</td>
+              </tr>
+              <tr>
+                <td><span class="n-summary-badge tn-2">N2</span></td>
+                <td>양/반대 ≤6 cm (iENE-) <strong>또는</strong> 동측 ≤6 cm + <strong>iENE(+)</strong></td>
+                <td><strong>&gt;4개 pENE(-)</strong> 또는 <strong>1–4개 pENE(+)</strong></td>
+              </tr>
+              <tr>
+                <td><span class="n-summary-badge tn-4a">N3</span></td>
+                <td>&gt;6 cm <strong>또는</strong> 양/반대 ≤6 cm + <strong>iENE(+)</strong></td>
+                <td><strong>&gt;4개 AND pENE(+)</strong> <em>(신설)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="n-summary-note">※ 9판 핵심: cN1+iENE(+) → cN2, cN2+iENE(+) → cN3. 병리 pN3(개수&gt;4 + pENE+) 신설.</div>
+      </div>
+    </div>
+
+    <div class="n-summary-sub">3. 시험·임상 단골 함정 5가지</div>
+    <div class="trap-grid">
+      <div class="trap-box"><strong>1. ≤3 cm 단일 동측 + ENE(+)</strong>표준 두경부암에서 임상(cN)은 <strong>cN3b</strong>, 병리(pN)는 <strong>pN2a</strong>입니다.</div>
+      <div class="trap-box"><strong>2. 비인두암 인두후 LN(RP)</strong>양측이어도 크기 ≤6 cm·adv rENE(-)이면 <strong>N1</strong>입니다(양측 <em>경부</em> LN만 N2).</div>
+      <div class="trap-box"><strong>3. 비인두암 3 cm 기준 없음</strong>&gt;6 cm, 윤상연골 하연 하방, 진행성 영상학적 ENE(근육·피부·신경혈관 침범)가 <strong>N3</strong>입니다.</div>
+      <div class="trap-box"><strong>4. 타액선암 9판(2026) 대개편</strong>크기·측성·<strong>N3 모두 폐지</strong> → 1–3개 ENE(-)=N1, ≥4개 또는 ENE(+)=N2.</div>
+      <div class="trap-box"><strong>5. 외이도암 (Mod. Pittsburgh)</strong><strong>T1N1만 Stage III</strong>이고, <strong>T2N1부터는 즉시 Stage IV</strong>입니다.</div>
+    </div>
+  `;
+  nSummaryRendered = true;
+}
+
+function toggleNSummary(forceOpen) {
+  const panel = document.getElementById('nSummaryPanel');
+  const btn = document.getElementById('nSummaryBtn');
+  if (!panel || !btn) return;
+  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.style.display === 'none';
+  if (shouldOpen && !nSummaryRendered) renderNSummaryPanel();
+  panel.style.display = shouldOpen ? 'block' : 'none';
+  btn.classList.toggle('active', shouldOpen);
+  btn.textContent = shouldOpen ? 'N 병기 총정리 닫기' : 'N 병기 총정리';
+  if (shouldOpen) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   try {
     const h = window.location.hash;
+    const params = new URLSearchParams(window.location.search);
+    if (h === '#n-summary' || params.get('open') === 'n') {
+      openSite('oral');
+      toggleNSummary(true);
+      return;
+    }
     if (h && h.startsWith('#site=')) {
       const id = h.replace('#site=', '').trim();
       if (ENT_CANCERS.some(c => c.id === id)) {
