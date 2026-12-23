@@ -265,3 +265,47 @@ body.hide-tx-icons .tx-row { display: none; }
 }
 @media (max-width: 960px) { .atlas-dual-grid { grid-template-columns: 1fr; } }
 .atlas-dual-grid .atlas-svg-box { max-width: 100%; }
+
+/* === Visual Pastel T & N Staging Matrix Cards === */
+.tn-dual-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start;
+}
+@media (max-width: 960px) { .tn-dual-grid { grid-template-columns: 1fr; } }
+.tn-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+}
+.tn-card-title { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.tn-card-sub { font-size: 0.79rem; color: var(--muted); margin-bottom: 10px; }
+.tn-grid {
+  display: grid; gap: 7px; align-items: center;
+}
+.tn-head {
+  text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted);
+  padding: 4px 2px; white-space: nowrap;
+}
+.tn-row-label {
+  font-size: 0.8rem; font-weight: 700; color: var(--text); padding: 6px 6px 6px 2px;
+  line-height: 1.3;
+}
+.tn-tile {
+  border-radius: 9px; padding: 9px 6px; text-align: center;
+  font-weight: 800; font-size: 0.84rem; white-space: nowrap;
+  border: 1.5px solid transparent;
+}
+.tn-tile .tn-note { display: block; font-size: 0.65rem; font-weight: 700; opacity: 0.85; margin-top: 1px; }
+.tn-0  { background: #262b36; color: #94a3b8; border-color: #334155; }
+body.light .tn-0 { background: #e2e8f0; color: #475569; border-color: #cbd5e1; }
+.tn-1  { background: #dcfce7; color: #14532d; border-color: rgba(34, 197, 94, 0.35); }
+.tn-2  { background: #fef3c7; color: #713f12; border-color: rgba(245, 158, 11, 0.4); }
+.tn-3  { background: #ffedd5; color: #7c2d12; border-color: rgba(249, 115, 22, 0.4); }
+.tn-4a { background: #fee2e2; color: #7f1d1d; border-color: rgba(239, 68, 68, 0.35); }
+.tn-4b { background: #f3e8ff; color: #581c87; border-color: rgba(168, 85, 247, 0.4); }
+.tn-banner {
+  margin-top: 8px; padding: 8px 10px; border-radius: 9px; font-size: 0.8rem;
+  display: flex; align-items: center; gap: 8px; border: 1.5px solid transparent;
+}
+.tn-banner strong { white-space: nowrap; font-weight: 900; }
+.tn-footer { font-size: 0.76rem; color: var(--muted); margin-top: 9px; line-height: 1.4; }
+.n-compare-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+}
