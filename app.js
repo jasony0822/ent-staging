@@ -38,7 +38,7 @@ function tileClass(val) {
 function renderHeatmapHTML(cancerId, activeSel = null) {
   const defs = MATRIX_DEFS[cancerId] || [];
   return defs.map((mat, mIdx) => {
-    const gridStyle = `grid-template-columns: 54px repeat(${mat.cols.length}, 1fr);`;
+    const gridStyle = `grid-template-columns: minmax(30px, 50px) repeat(${mat.cols.length}, minmax(0, 1fr));`;
     const headHtml = `<div class="hm-head">T\\N</div>` + mat.cols.map(c => `<div class="hm-head">${c}</div>`).join('');
     const rowsHtml = mat.rows.map(r => {
       const cells = r.cells.map((val, cIdx) => {
@@ -248,13 +248,20 @@ function renderSiteDetail() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  const h = window.location.hash;
-  if (h && h.startsWith('#site=')) {
-    const id = h.replace('#site=', '').trim();
-    if (ENT_CANCERS.some(c => c.id === id)) {
-      openSite(id);
-      return;
+  try {
+    const h = window.location.hash;
+    if (h && h.startsWith('#site=')) {
+      const id = h.replace('#site=', '').trim();
+      if (ENT_CANCERS.some(c => c.id === id)) {
+        openSite(id);
+        return;
+      }
+    }
+    openSite('oral');
+  } catch (err) {
+    const box = document.getElementById('detailContent');
+    if (box) {
+      box.innerHTML = `<div class="card" style="border-color:#ef4444;color:#fca5a5;"><strong>로딩 오류:</strong> ${err.message}<br>브라우저 새로고침(캐시 지우기)을 시도해 주세요.</div>`;
     }
   }
-  openSite('oral');
 });
