@@ -213,3 +213,16 @@ tr.clickable-row:hover td { background: var(--accent-bg); }
   font-size: 0.88rem; display: none;
 }
 .quiz-exp.show { display: block; }
+
+/* === Textbook Anatomy Atlas Overlay === */
+.atlas-container { display: flex; flex-direction: column; gap: 10px; }
+.atlas-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.atlas-svg-box {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+  padding: 6px; max-width: 680px; width: 100%; margin: 0 auto;
+}
+.atlas-svg-box svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.atlas-desc {
+  background: var(--surface-2); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.9rem;
+}
