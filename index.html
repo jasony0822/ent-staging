@@ -15,8 +15,8 @@
       </div>
       <div class="top-controls">
         <button class="tab-btn active" id="tab-compare" onclick="switchView('compare')">① 히트맵 직관 비교</button>
-        <button class="tab-btn" id="tab-detail" onclick="switchView('detail')">② 암종별 상세 (10종)</button>
-        <button class="tab-btn" id="tab-quiz" onclick="switchView('quiz')">③ 통합 비교 퀴즈 (12문항)</button>
+        <button class="tab-btn" id="tab-detail" onclick="switchView('detail')">② 암종별 상세 (13종)</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchView('quiz')">③ 통합 비교 퀴즈 (15문항)</button>
         <button class="ctrl-btn active" id="txIconBtn" onclick="toggleTxIcons()">치료 아이콘 ON</button>
         <button class="ctrl-btn" id="blindBtn" onclick="toggleBlind()">암기 가리기 OFF</button>
         <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">라이트 모드</button>
@@ -46,6 +46,7 @@
           <button class="chip" onclick="applyPreset('oral','hypo','larynx')">수술·기능보존 (구강 vs 하인두 vs 후두)</button>
           <button class="chip" onclick="applyPreset('sinus','salivary','melanoma')">특수 부위 (부비동 vs 주타액선 vs 점막흑색종)</button>
           <button class="chip" onclick="applyPreset('thyroid','npc','opx_pos')">Stage IV 예외 3종 (갑상선 vs 비인두 vs p16+)</button>
+          <button class="chip" onclick="applyPreset('onb','eac','cup')">희귀·특수 3종 (후각신경모세포종 vs 외이도암 vs 원발불명)</button>
         </div>
         <div class="compare-selectors">
           <div class="sel-box"><label for="cmp1">비교 암종 A</label><select id="cmp1" onchange="renderCompareCols()"></select></div>
@@ -57,7 +58,7 @@
 
       <div class="card">
         <div class="sec-title">
-          <span>이비인후과 10개 암종 한눈에 비교 매트릭스 (행 클릭 시 상세 이동)</span>
+          <span>이비인후과 13개 암종 한눈에 비교 매트릭스 (행 클릭 시 상세 이동)</span>
           <input id="matrixFilter" type="text" placeholder="키워드 검색 (예: DOI, ENE, M1, 55세, RT)..." oninput="renderMatrix()"
             style="padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:0.85rem; min-width:260px;" />
         </div>
@@ -89,7 +90,7 @@
       <div class="card">
         <div class="sec-title">
           <span>암종 간 병기·치료 논리 통합 퀴즈</span>
-          <span id="quizScore" style="color:var(--accent); font-size:0.95rem;">점수: 0 / 12</span>
+          <span id="quizScore" style="color:var(--accent); font-size:0.95rem;">점수: 0 / 15</span>
         </div>
         <div id="quizList"></div>
       </div>
