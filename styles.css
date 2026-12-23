@@ -309,3 +309,36 @@ body.light .tn-0 { background: #e2e8f0; color: #475569; border-color: #cbd5e1; }
 .n-compare-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
 }
+
+/* === Mobile Responsive Fixes (Samsung Internet / iOS Safari / 360-640px) === */
+html, body { max-width: 100%; overflow-x: hidden; }
+.view-panel, .card, .matrix-card, .tn-card, .matrices-stack > *, .tn-dual-grid > *, .atlas-dual-grid > * { min-width: 0; }
+select { max-width: 100%; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; }
+  .brand-title { font-size: 0.96rem; }
+  .brand-sub { font-size: 0.72rem; }
+  .ctrl-btn { padding: 6px 10px; font-size: 0.76rem; }
+  .container { padding: 10px 8px; }
+  .card { padding: 12px 10px; border-radius: 12px; margin-bottom: 12px; }
+  .sec-title { font-size: 0.96rem; }
+  .matrices-stack { grid-template-columns: 1fr; }
+  .matrix-card { padding: 10px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hm-grid { gap: 3px; width: 100%; }
+  .hm-row-label { font-size: 0.72rem; padding: 3px 1px; }
+  .hm-head { font-size: 0.68rem; padding: 2px 1px; }
+  .hm-tile { padding: 6px 2px; font-size: 0.78rem; border-radius: 6px; min-width: 0; }
+  .hm-tile .tx-badge { padding: 2px 3px; font-size: 0; gap: 0; }
+  .hm-tile .tx-badge svg { width: 10px; height: 10px; }
+  .hm-tile .tx-sep { font-size: 0.58rem; margin: 0; }
+  .hm-m1-banner { font-size: 0.74rem; padding: 7px 6px; gap: 4px; }
+  .hm-m1-banner .tx-badge { padding: 2px 4px; font-size: 0.6rem; }
+  .tx-legend-bar { font-size: 0.7rem; padding: 6px 8px; gap: 4px; }
+  .tn-card { padding: 10px 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tn-grid { gap: 4px; }
+  .tn-head { font-size: 0.66rem; white-space: normal; }
+  .tn-tile { font-size: 0.7rem; padding: 6px 3px; }
+  .tn-row-label { font-size: 0.68rem; }
+  .tn-banner { font-size: 0.7rem; flex-wrap: wrap; }
+  .chip { padding: 5px 9px; font-size: 0.74rem; }
+}
