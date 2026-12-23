@@ -100,6 +100,7 @@ function initCompareSelectors() {
   });
   renderCompareCols();
   renderMatrix();
+  renderFiveNSystemsCompare();
   const leg = document.getElementById('compareTxLegend');
   if (leg) leg.innerHTML = renderTxLegendHTML();
 }
@@ -141,6 +142,45 @@ function renderCompareCols() {
       </div>
     </div>
   `).join('');
+}
+
+function renderTNCard(spec) {
+  if (!spec) return '';
+  const colCount = spec.cols.length;
+  const labelW = colCount === 1 ? '1.65fr' : (colCount === 2 ? '1.35fr' : '1.15fr');
+  const gridStyle = `grid-template-columns: ${labelW} repeat(${colCount}, 1fr);`;
+  const head = `<div class="tn-head" style="text-align:left;">구분</div>` +
+    spec.cols.map(c => `<div class="tn-head">${c}</div>`).join('');
+  const rows = spec.rows.map(r => {
+    const cells = r.cells.map(cell =>
+      `<div class="tn-tile ${cell.cls}">${cell.code}${cell.note ? `<span class="tn-note">${cell.note}</span>` : ''}</div>`
+    ).join('');
+    return `<div class="tn-row-label">${r.label}</div>${cells}`;
+  }).join('');
+  const banners = (spec.banners || []).map(b =>
+    `<div class="tn-banner ${b.cls}"><strong>${b.code}</strong><span>${b.text}</span></div>`
+  ).join('');
+  return `
+    <div class="tn-card">
+      <div class="tn-card-title">${spec.title}</div>
+      <div class="tn-card-sub">${spec.subtitle || ''}</div>
+      <div class="tn-grid" style="${gridStyle}">${head}${rows}</div>
+      ${banners}
+      ${spec.footer ? `<div class="tn-footer">${spec.footer}</div>` : ''}
+    </div>`;
+}
+
+function renderFiveNSystemsCompare() {
+  const el = document.getElementById('fiveNCompare');
+  if (!el) return;
+  const cards = [
+    TN_VISUALS.oral.n,
+    TN_VISUALS.npc.n,
+    TN_VISUALS.opx_pos.n,
+    TN_VISUALS.thyroid.n,
+    TN_VISUALS.eac.n
+  ];
+  el.innerHTML = `<div class="n-compare-grid">${cards.map(c => renderTNCard(c)).join('')}</div>`;
 }
 
 function renderMatrix() {
@@ -267,6 +307,14 @@ function renderSiteDetail() {
       </div>
       ${renderTxLegendHTML()}
       <div id="detailMatrixArea"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">1. T staging · 2. N staging 한눈에 시각화 (파스텔 매트릭스)</div>
+      <div class="tn-dual-grid">
+        ${renderTNCard(TN_VISUALS[c.id]?.t)}
+        ${renderTNCard(TN_VISUALS[c.id]?.n)}
+      </div>
     </div>
 
     <div class="card">
