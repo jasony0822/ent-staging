@@ -1,6 +1,8 @@
 let currentView = 'compare';
 let currentSiteId = 'opx_pos';
 let selectedCell = { mIdx: 0, t: 'T2', n: 'N1', m: 'M0', extra: null };
+let currentDiagramStage = 'ALL';
+let currentDiagramView = 'axial';
 let quizScore = 0;
 const quizAnswered = new Set();
 
@@ -145,11 +147,14 @@ function renderMatrix() {
 // --- Detail View ---
 function openSite(id) {
   currentSiteId = id;
+  currentDiagramStage = 'ALL';
+  currentDiagramView = 'axial';
   const c = ENT_CANCERS.find(x => x.id === id);
   const defMat = MATRIX_DEFS[id][0];
+  const initT = (id === 'npc' || id === 'opx_pos') ? 'T1' : defMat.rows[0].t;
   selectedCell = {
     mIdx: 0,
-    t: defMat.rows[0].t,
+    t: initT,
     n: defMat.cols[0].split(' ')[0],
     m: 'M0',
     extra: c.calc.extras[0].id
@@ -157,6 +162,18 @@ function openSite(id) {
   switchView('detail');
   renderSiteChips();
   renderSiteDetail();
+}
+
+function setDiagramStage(stage) {
+  currentDiagramStage = stage;
+  const box = document.getElementById('detailAtlasBox');
+  if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
+}
+
+function setDiagramView(variant) {
+  currentDiagramView = variant;
+  const box = document.getElementById('detailAtlasBox');
+  if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
 }
 
 function renderSiteChips() {
@@ -177,6 +194,12 @@ function selectMatrixCell(mIdx, t, n, m) {
   }
   selectedCell = { mIdx, t, n, m, extra };
   renderMatrixSection();
+  // Bidirectional sync with anatomy atlas overlay
+  if (m === 'M0') {
+    currentDiagramStage = t;
+    const box = document.getElementById('detailAtlasBox');
+    if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
+  }
 }
 
 function renderMatrixSection() {
@@ -230,13 +253,15 @@ function renderSiteDetail() {
     </div>
 
     <div class="card">
-      <div class="sec-title">왜 이렇게 병기가 설계되었는가? (논리적 추론 &amp; 해부학 모식도)</div>
-      <div class="detail-grid">
-        <ul class="logic-list">
-          ${c.logic.map(l => `<li class="logic-item">${l}</li>`).join('')}
-        </ul>
-        <div class="svg-wrap">${renderCancerDiagram(c.id)}</div>
-      </div>
+      <div class="sec-title">해부학 병기별 침범 영역 모식도 (병기 클릭 시 해당 구역 강조)</div>
+      <div id="detailAtlasBox">${renderAtlasDiagram(c.id, currentDiagramStage, currentDiagramView)}</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">왜 이렇게 병기가 설계되었는가? (논리적 추론)</div>
+      <ul class="logic-list">
+        ${c.logic.map(l => `<li class="logic-item">${l}</li>`).join('')}
+      </ul>
     </div>
 
     <div class="card">
