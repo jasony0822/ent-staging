@@ -17,6 +17,7 @@
         <button class="tab-btn active" id="tab-compare" onclick="switchView('compare')">① 히트맵 직관 비교</button>
         <button class="tab-btn" id="tab-detail" onclick="switchView('detail')">② 암종별 상세 (10종)</button>
         <button class="tab-btn" id="tab-quiz" onclick="switchView('quiz')">③ 통합 비교 퀴즈 (12문항)</button>
+        <button class="ctrl-btn active" id="txIconBtn" onclick="toggleTxIcons()">치료 아이콘 ON</button>
         <button class="ctrl-btn" id="blindBtn" onclick="toggleBlind()">암기 가리기 OFF</button>
         <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">라이트 모드</button>
       </div>
@@ -39,6 +40,7 @@
           <span class="legend-dot st-IVB">IVB (M0)</span>
           <span class="legend-dot" style="background:#ede9fe; color:#5b21b6;">M1 (원격전이)</span>
         </div>
+        <div id="compareTxLegend"></div>
         <div class="chip-row">
           <button class="chip" onclick="applyPreset('opx_pos','opx_neg','npc')">인두 3종 (p16+ vs p16- vs 비인두 9판)</button>
           <button class="chip" onclick="applyPreset('oral','hypo','larynx')">수술·기능보존 (구강 vs 하인두 vs 후두)</button>
