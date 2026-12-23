@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이비인후과 전 영역 암종별 병기·치료 직관 비교 마스터</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">이비인후과 암종별 병기·치료 직관 비교 마스터</div>
+        <div class="brand-sub">파스텔 T × N 히트맵 · AJCC 8판/비인두 9판 · NCCN v1.2026 기준</div>
+      </div>
+      <div class="top-controls">
+        <button class="tab-btn active" id="tab-compare" onclick="switchView('compare')">① 히트맵 직관 비교</button>
+        <button class="tab-btn" id="tab-detail" onclick="switchView('detail')">② 암종별 상세 (10종)</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchView('quiz')">③ 통합 비교 퀴즈 (12문항)</button>
+        <button class="ctrl-btn" id="blindBtn" onclick="toggleBlind()">암기 가리기 OFF</button>
+        <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">라이트 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- View 1: Cross-Cancer Heatmap Comparison -->
+    <section id="view-compare" class="view-panel active">
+      <div class="card">
+        <div class="sec-title">
+          <span>Side-by-Side T × N 병기 히트맵 비교 (색상 패턴으로 1초 비교)</span>
+        </div>
+        <div class="legend-bar">
+          <span class="legend-dot st-IA">I / IA</span>
+          <span class="legend-dot st-IB">IB</span>
+          <span class="legend-dot st-II">II</span>
+          <span class="legend-dot st-III">III</span>
+          <span class="legend-dot st-IVA">IVA (M0)</span>
+          <span class="legend-dot st-IVB">IVB (M0)</span>
+          <span class="legend-dot" style="background:#ede9fe; color:#5b21b6;">M1 (원격전이)</span>
+        </div>
+        <div class="chip-row">
+          <button class="chip" onclick="applyPreset('opx_pos','opx_neg','npc')">인두 3종 (p16+ vs p16- vs 비인두 9판)</button>
+          <button class="chip" onclick="applyPreset('oral','hypo','larynx')">수술·기능보존 (구강 vs 하인두 vs 후두)</button>
+          <button class="chip" onclick="applyPreset('sinus','salivary','melanoma')">특수 부위 (부비동 vs 주타액선 vs 점막흑색종)</button>
+          <button class="chip" onclick="applyPreset('thyroid','npc','opx_pos')">Stage IV 예외 3종 (갑상선 vs 비인두 vs p16+)</button>
+        </div>
+        <div class="compare-selectors">
+          <div class="sel-box"><label for="cmp1">비교 암종 A</label><select id="cmp1" onchange="renderCompareCols()"></select></div>
+          <div class="sel-box"><label for="cmp2">비교 암종 B</label><select id="cmp2" onchange="renderCompareCols()"></select></div>
+          <div class="sel-box"><label for="cmp3">비교 암종 C</label><select id="cmp3" onchange="renderCompareCols()"></select></div>
+        </div>
+        <div class="compare-cols" id="compareCols"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>이비인후과 10개 암종 한눈에 비교 매트릭스 (행 클릭 시 상세 이동)</span>
+          <input id="matrixFilter" type="text" placeholder="키워드 검색 (예: DOI, ENE, M1, 55세, RT)..." oninput="renderMatrix()"
+            style="padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:0.85rem; min-width:260px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:130px;">암종</th>
+                <th>T 병기 핵심 설계 축</th>
+                <th>N 병기 체계</th>
+                <th>Stage IV의 의미</th>
+                <th>1차 치료 패러다임</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Cancer-Specific Detail -->
+    <section id="view-detail" class="view-panel">
+      <div class="chip-row" id="siteChips"></div>
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- View 3: Cross-Cancer Quiz -->
+    <section id="view-quiz" class="view-panel">
+      <div class="card">
+        <div class="sec-title">
+          <span>암종 간 병기·치료 논리 통합 퀴즈</span>
+          <span id="quizScore" style="color:var(--accent); font-size:0.95rem;">점수: 0 / 12</span>
+        </div>
+        <div id="quizList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data_cancers.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
