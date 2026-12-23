@@ -721,3 +721,119 @@ const MATRIX_DEFS = {
     }
   ]
 };
+
+
+// === Treatment SVG Icons (OS-independent crisp inline SVGs) ===
+const TX_ICONS = {
+  op: {
+    label: '수술',
+    cls: 'tx-op',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4L9 14l-2 6 6-2L23 8a2.8 2.8 0 0 0-4-4z"/><path d="M7 17l-4 4"/></svg>'
+  },
+  rt: {
+    label: 'RT',
+    cls: 'tx-rt',
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.2"/><path d="M12 3a9 9 0 0 0-7.8 4.5l4.2 2.4A4.2 4.2 0 0 1 12 7.8V3z"/><path d="M19.8 7.5A9 9 0 0 0 12 3v4.8a4.2 4.2 0 0 1 3.6 2.1l4.2-2.4z" opacity="0.25"/><path d="M16.2 19.8A9 9 0 0 0 21 12h-4.8a4.2 4.2 0 0 1-2.1 3.6l2.1 4.2z"/><path d="M3 12a9 9 0 0 0 4.8 7.8l2.1-4.2A4.2 4.2 0 0 1 7.8 12H3z" opacity="0.25"/><path d="M7.8 19.8A9 9 0 0 0 16.2 19.8l-2.1-4.2a4.2 4.2 0 0 1-4.2 0l-2.1 4.2z" opacity="0.25"/><path d="M12 7.8a4.2 4.2 0 0 1 3.6 2.1l4.2-2.4A9 9 0 0 0 12 3v4.8z" opacity="0.85"/></svg>'
+  },
+  ct: {
+    label: '항암',
+    cls: 'tx-ct',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-45 12 12)"/><line x1="9.5" y1="9.5" x2="14.5" y2="14.5"/></svg>'
+  },
+  ccrt: {
+    label: 'CCRT',
+    cls: 'tx-ccrt',
+    svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="12" r="2"/><path d="M9 5a7 7 0 0 0-6 3.5l3.1 1.8A3.5 3.5 0 0 1 9 8.5V5z"/><path d="M12.2 18A7 7 0 0 0 15.8 12h-3.4a3.5 3.5 0 0 1-1.6 2.9L12.2 18z"/><path d="M5.8 18L7.2 15A3.5 3.5 0 0 1 5.6 12H2.2A7 7 0 0 0 5.8 18z" opacity="0.45"/><rect x="16" y="7" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.8"/></svg>'
+  },
+  rai: {
+    label: 'RAI',
+    cls: 'tx-rai',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-60 12 12)"/></svg>'
+  }
+};
+
+function renderTxBadge(key) {
+  const it = TX_ICONS[key];
+  if (!it) return '';
+  return `<span class="tx-badge ${it.cls}" title="${it.label}">${it.svg}<span>${it.label}</span></span>`;
+}
+
+function renderTxSequence(seq) {
+  if (!seq || !seq.length) return '';
+  return seq.map(tok => {
+    if (tok === '/' || tok === '→' || tok === '+') {
+      return `<span class="tx-sep">${tok}</span>`;
+    }
+    return renderTxBadge(tok);
+  }).join('');
+}
+
+function renderTxLegendHTML() {
+  return `
+    <div class="tx-legend-bar">
+      <span style="color:var(--muted); font-weight:700;">치료 아이콘:</span>
+      ${renderTxBadge('op')}<span>수술</span>
+      ${renderTxBadge('rt')}<span>방사선(RT)</span>
+      ${renderTxBadge('ct')}<span>항암·면역</span>
+      ${renderTxBadge('ccrt')}<span>동시항암RT(CCRT)</span>
+      ${renderTxBadge('rai')}<span>방사성요오드(RAI)</span>
+      <span style="color:var(--muted); margin-left:6px;">( <strong>/</strong> = 선택 · <strong>→</strong> = 순차 · <strong>+</strong> = 병행 )</span>
+    </div>`;
+}
+
+// Returns token array for a given cell based on NCCN v1.2026
+function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
+  if (m === 'M1a') return cancerId === 'npc' ? ['ct', '→', 'rt'] : ['ct'];
+  if (m === 'M1b') return ['ct'];
+  if (m === 'M1') {
+    if (cancerId === 'thyroid') return mIdx === 0 ? ['op', '+', 'rai', '/', 'ct'] : ['ct'];
+    return ['ct'];
+  }
+  const cleanN = n.replace('pN', 'N');
+  switch (cancerId) {
+    case 'oral':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T4b' || cleanN === 'N3') return ['ccrt'];
+      return ['op', '→', 'ccrt'];
+    case 'npc':
+      if (t === 'T1' && cleanN === 'N0') return ['rt'];
+      if (t === 'T2' && cleanN === 'N0') return ['rt', '/', 'ccrt'];
+      if (cleanN === 'N1' || (t === 'T3' && cleanN === 'N0')) return ['ccrt'];
+      return ['ct', '→', 'ccrt'];
+    case 'opx_pos':
+      if ((t === 'T0' || t === 'T1' || t === 'T2') && (cleanN === 'N0' || cleanN === 'N1')) return ['op', '/', 'rt'];
+      return ['ccrt', '/', 'op'];
+    case 'opx_neg':
+      if ((t === 'T1' || t === 'T2') && (cleanN === 'N0' || cleanN === 'N1')) return ['op', '/', 'rt'];
+      if (t === 'T4b') return ['ccrt'];
+      return ['ccrt', '/', 'op'];
+    case 'hypo':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['rt', '/', 'op'];
+      if (t === 'T4a') return ['op', '→', 'ccrt'];
+      if (t === 'T4b') return ['ccrt'];
+      return ['ct', '→', 'rt', '/', 'ccrt'];
+    case 'larynx':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op', '/', 'rt'];
+      if (t === 'T4a') return ['op', '→', 'ccrt'];
+      if (t === 'T4b') return ['ccrt'];
+      return ['ccrt'];
+    case 'sinus':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T4b' || cleanN === 'N3') return ['ccrt'];
+      return ['op', '→', 'rt'];
+    case 'salivary':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T4b') return ['rt'];
+      return ['op', '→', 'rt'];
+    case 'melanoma':
+      if (t === 'T4b') return ['rt', '/', 'ct'];
+      return ['op', '→', 'rt'];
+    case 'thyroid':
+      if (mIdx === 1) return t === 'T4b' ? ['rt', '/', 'ct'] : ['op'];
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T4b') return ['op', '+', 'rai', '/', 'rt'];
+      return ['op', '+', 'rai'];
+    default:
+      return ['op'];
+  }
+}
