@@ -1068,3 +1068,298 @@ function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
       return ['op'];
   }
 }
+
+
+// === Visual Pastel T & N Staging Matrices (Matching Tumor Size × DOI style) ===
+const STD_N_VISUAL = {
+  title: '2. N staging (표준 두경부 cN vs pN)',
+  subtitle: 'Size / Laterality × ENE (피막외침범)',
+  cols: ['ENE(-)', '임상 cENE(+)', '병리 pENE(+)'],
+  rows: [
+    { label: '단일 동측 ≤3 cm', cells: [{ code: 'N1', cls: 'tn-1' }, { code: 'cN3b', cls: 'tn-4b' }, { code: 'pN2a', cls: 'tn-2', note: '함정!' }] },
+    { label: '단일 동측 >3~6 cm', cells: [{ code: 'N2a', cls: 'tn-2' }, { code: 'cN3b', cls: 'tn-4b' }, { code: 'pN3b', cls: 'tn-4b' }] },
+    { label: '다발 동측 ≤6 cm', cells: [{ code: 'N2b', cls: 'tn-2' }, { code: 'cN3b', cls: 'tn-4b' }, { code: 'pN3b', cls: 'tn-4b' }] },
+    { label: '양측 / 반대측 ≤6 cm', cells: [{ code: 'N2c', cls: 'tn-2' }, { code: 'cN3b', cls: 'tn-4b' }, { code: 'pN3b', cls: 'tn-4b' }] },
+    { label: '임의 >6 cm', cells: [{ code: 'N3a', cls: 'tn-3' }, { code: 'cN3b', cls: 'tn-4b' }, { code: 'pN3b', cls: 'tn-4b' }] }
+  ],
+  footer: '핵심 함정: 단일 동측 ≤3cm + pENE(+) = pN2a (vs cENE(+) = cN3b). *윤상연골 하연 기준 U/L 부기 가능.'
+};
+
+const TN_VISUALS = {
+  oral: {
+    t: {
+      title: '1. T staging (구강암)',
+      subtitle: 'Tumor size × Depth of invasion (DOI)',
+      cols: ['≤5 mm', '>5–10 mm', '>10 mm'],
+      rows: [
+        { label: '≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }, { code: 'T2', cls: 'tn-2' }, { code: 'T2', cls: 'tn-2' }] },
+        { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }, { code: 'T2', cls: 'tn-2' }, { code: 'T3', cls: 'tn-3' }] },
+        { label: '>4 cm', cells: [{ code: 'T3', cls: 'tn-3' }, { code: 'T3', cls: 'tn-3' }, { code: 'T4a', cls: 'tn-4a' }] }
+      ],
+      banners: [
+        { code: 'T4a', cls: 'tn-4a', text: '피질골 관통(하악/상악) · 상악동 · 안면 피부 (단순 치조골 표층 미란 제외)' },
+        { code: 'T4b', cls: 'tn-4b', text: '저작공간(masticator space) · 익돌판 · 두개저 · 내경동맥(ICA) 감쌈' }
+      ],
+      footer: '인접 구조물 침범이 없는 경우의 T category (DOI ≠ tumor thickness).'
+    },
+    n: STD_N_VISUAL
+  },
+  npc: {
+    t: {
+      title: '1. T staging (비인두암 AJCC 9판)',
+      subtitle: '해부학적 장벽 침범 단계 (크기 무관)',
+      cols: ['핵심 침범 영역'],
+      rows: [
+        { label: '비인두 · 비강 · 구인두', cells: [{ code: 'T1', cls: 'tn-1', note: 'PPS(-)' }] },
+        { label: '인두곁공간(PPS) · 내/외측익돌근 · 척추전근', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '두개저 골 · 경추 · 익돌판(뼈) · 부비동', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '두개내 · CN · 하인두 · 안와 · 이하선 · 외측익돌근 너머', cells: [{ code: 'T4', cls: 'tn-4a' }] }
+      ],
+      footer: 'T0 = 원발 미확인 + EBV(+) 경부 림프절. 외측익돌근 자체는 T2, 전외측면 너머는 T4.'
+    },
+    n: {
+      title: '2. N staging (비인두암 AJCC 9판)',
+      subtitle: '위치 / 측성 × N3 위험인자(>6cm · 윤상연골 아래 · adv rENE)',
+      cols: ['≤6cm · 위 · rENE(-)', '>6cm / 윤상연골↓ / adv rENE(+)'],
+      rows: [
+        { label: '인두후 LN (편측·양측)', cells: [{ code: 'N1', cls: 'tn-1' }, { code: 'N3', cls: 'tn-4a' }] },
+        { label: '편측 경부 LN', cells: [{ code: 'N1', cls: 'tn-1' }, { code: 'N3', cls: 'tn-4a' }] },
+        { label: '양측 경부 LN', cells: [{ code: 'N2', cls: 'tn-2' }, { code: 'N3', cls: 'tn-4a' }] }
+      ],
+      footer: '9판 신설: 근육·피부·신경혈관다발 침범 동반 advanced radiologic ENE → N3.'
+    }
+  },
+  opx_pos: {
+    t: {
+      title: '1. T staging (구인두암 p16+)',
+      subtitle: '크기 기준 × 인접 침범 (T4a/T4b 통합)',
+      cols: ['판정 기준'],
+      rows: [
+        { label: '≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '>4 cm 또는 후두개 설측면', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '후두 · 외재설근 · 내측익돌근 · 경구개 · 하악 이상', cells: [{ code: 'T4', cls: 'tn-4a' }] }
+      ],
+      footer: '설근부암의 후두개 설측면 확장은 후두 침범(T4)이 아니라 T3.'
+    },
+    n: {
+      title: '2. N staging (구인두암 p16+ : cN vs pN)',
+      subtitle: '임상적(측성·6cm) vs 병리적(전이 LN 개수)',
+      cols: ['임상 cN', '병리 pN (개수)'],
+      rows: [
+        { label: '전이 없음', cells: [{ code: 'cN0', cls: 'tn-0' }, { code: 'pN0 (0개)', cls: 'tn-0' }] },
+        { label: '동측 ≤6 cm / 1–4개', cells: [{ code: 'cN1', cls: 'tn-1' }, { code: 'pN1 (≤4개)', cls: 'tn-1' }] },
+        { label: '양측·반대측 ≤6 cm / ≥5개', cells: [{ code: 'cN2', cls: 'tn-2' }, { code: 'pN2 (≥5개)', cls: 'tn-2' }] },
+        { label: '>6 cm (pN3 없음!)', cells: [{ code: 'cN3', cls: 'tn-3' }, { code: '—', cls: 'tn-0' }] }
+      ],
+      footer: 'AJCC 8판 p16+는 ENE가 N 병기를 올리지 않으며 pN3 카테고리가 없습니다.'
+    }
+  },
+  opx_neg: {
+    t: {
+      title: '1. T staging (구인두암 p16-)',
+      subtitle: '크기 기준 × 인접 침범 (T4a / T4b 분리)',
+      cols: ['판정 기준'],
+      rows: [
+        { label: '≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '>4 cm 또는 후두개 설측면', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '후두 · 외재설근 · 내측익돌근 · 경구개 · 하악', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '외측익돌근 · 익돌판 · 측방비인두 · 두개저 · ICA', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: '내측익돌근 = T4a vs 외측익돌근 = T4b 구분 주의.'
+    },
+    n: STD_N_VISUAL
+  },
+  hypo: {
+    t: {
+      title: '1. T staging (하인두암)',
+      subtitle: '아부위 수 · 크기 × 기능 / 층위 장벽',
+      cols: ['판정 기준'],
+      rows: [
+        { label: '1개 아부위 국한 & ≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '>1개 아부위/인접 또는 >2–4 cm (고정-)', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '>4 cm · 편측후두 고정 · 식도 점막', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '갑상/윤상연골 · 설골 · 갑상선 · 식도근 · 중심연부', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '척추전근막 · 경동맥 감쌈 · 종격동', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: '식도 점막(mucosa) = T3 vs 식도 근육층(muscle) = T4a.'
+    },
+    n: STD_N_VISUAL
+  },
+  larynx: {
+    t: {
+      title: '1. T staging (후두암 3아부위 비교)',
+      subtitle: '성문상부 · 성문 · 성문하부 × T1~T4b',
+      cols: ['성문상부', '성문 (Glottis)', '성문하부'],
+      rows: [
+        { label: 'T1', cells: [{ code: '1아부위 (정상)', cls: 'tn-1' }, { code: 'T1a(1)/T1b(2)', cls: 'tn-1' }, { code: '성문하 국한', cls: 'tn-1' }] },
+        { label: 'T2', cells: [{ code: '인접/성문 (고정-)', cls: 'tn-2' }, { code: '상/하 확장·제한', cls: 'tn-2' }, { code: '성대 확장', cls: 'tn-2' }] },
+        { label: 'T3', cells: [{ code: '고정·PGS·PES·내피질', cls: 'tn-3' }, { code: '고정·PGS·내피질', cls: 'tn-3' }, { code: '고정·내피질', cls: 'tn-3' }] },
+        { label: 'T4a', cells: [{ code: '외피질·후두외', cls: 'tn-4a' }, { code: '외피질·윤상·후두외', cls: 'tn-4a' }, { code: '윤상/갑상연골', cls: 'tn-4a' }] },
+        { label: 'T4b', cells: [{ code: '척추전·ICA·종격', cls: 'tn-4b' }, { code: '척추전·ICA·종격', cls: 'tn-4b' }, { code: '척추전·ICA·종격', cls: 'tn-4b' }] }
+      ],
+      footer: 'PGS = 성문주위강, PES = 후두개전강. 갑상연골 내측피질=T3 vs 외측피질 관통=T4a.'
+    },
+    n: STD_N_VISUAL
+  },
+  sinus: {
+    t: {
+      title: '1. T staging (비강·부비동암 비교)',
+      subtitle: '상악동 vs 비강·사골동 핵심 차이',
+      cols: ['상악동 (Maxillary)', '비강 · 사골동'],
+      rows: [
+        { label: 'T1', cells: [{ code: '점막 국한 (골미란-)', cls: 'tn-1' }, { code: '1아부위 (골침범 무관)', cls: 'tn-1' }] },
+        { label: 'T2', cells: [{ code: '골미란(후벽·익돌판 외)', cls: 'tn-2' }, { code: '2아부위 / 인접복합체', cls: 'tn-2' }] },
+        { label: 'T3', cells: [{ code: '후벽·안와저/내벽·사골', cls: 'tn-3' }, { code: '안와저/내벽·사상판!', cls: 'tn-3' }] },
+        { label: 'T4a', cells: [{ code: '전안와·익돌판·사상판!', cls: 'tn-4a' }, { code: '전안와·피부·접형/전두', cls: 'tn-4a' }] },
+        { label: 'T4b', cells: [{ code: '안와첨·경막·뇌·사대', cls: 'tn-4b' }, { code: '안와첨·경막·뇌·사대', cls: 'tn-4b' }] }
+      ],
+      footer: '핵심 차이: 사상판(cribriform plate) 침범은 비강·사골동=T3, 상악동=T4a.'
+    },
+    n: STD_N_VISUAL
+  },
+  salivary: {
+    t: {
+      title: '1. T staging (주타액선암)',
+      subtitle: '크기 × 실질외 침범 / 신경·골',
+      cols: ['실질 내 국한', '육안적 실질외 침범'],
+      rows: [
+        { label: '≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }, { code: 'T3', cls: 'tn-3' }] },
+        { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }, { code: 'T3', cls: 'tn-3' }] },
+        { label: '>4 cm', cells: [{ code: 'T3', cls: 'tn-3' }, { code: 'T3', cls: 'tn-3' }] }
+      ],
+      banners: [
+        { code: 'T4a', cls: 'tn-4a', text: '피부 · 하악골 · 외이도 · 안면신경(CN VII) 침범' },
+        { code: 'T4b', cls: 'tn-4b', text: '두개저 · 익돌판 침범 · 경동맥(ICA) 감쌈' }
+      ],
+      footer: '현미경적 실질외 침범만으로는 T3가 아니며 임상적·육안적 침범 기준.'
+    },
+    n: STD_N_VISUAL
+  },
+  melanoma: {
+    t: {
+      title: '1. T staging (점막 흑색종)',
+      subtitle: 'T1/T2 없음 — T3부터 시작',
+      cols: ['판정 기준'],
+      rows: [
+        { label: '점막/직하부 (두께·크기 무관)', cells: [{ code: 'T3', cls: 'tn-3', note: '최저 병기' }] },
+        { label: '심부 연부조직 · 연골 · 골 · 피부', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '뇌 · 경막 · 두개저 · 하위 CN(IX-XII) · ICA', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: '얇은 용종성 병변이라도 T1/T2가 없으므로 T3로 분류.'
+    },
+    n: {
+      title: '2. N staging (점막 흑색종)',
+      subtitle: '단순 이분법 (크기·개수 무관)',
+      cols: ['판정'],
+      rows: [
+        { label: '림프절 전이 없음', cells: [{ code: 'N0', cls: 'tn-0' }] },
+        { label: '림프절 전이 있음', cells: [{ code: 'N1', cls: 'tn-4a' }] }
+      ],
+      footer: '공식 Prognostic Stage Groups 없음 (AJCC 8판 ST-19).'
+    }
+  },
+  thyroid: {
+    t: {
+      title: '1. T staging (갑상선암 AJCC 8판)',
+      subtitle: '크기 × 육안적 피대근 / 주요 장기 침범',
+      cols: ['갑상선 내', '육안적 피대근'],
+      rows: [
+        { label: '≤1 cm / >1–2 cm', cells: [{ code: 'T1a / T1b', cls: 'tn-1' }, { code: 'T3b', cls: 'tn-3' }] },
+        { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }, { code: 'T3b', cls: 'tn-3' }] },
+        { label: '>4 cm', cells: [{ code: 'T3a', cls: 'tn-3' }, { code: 'T3b', cls: 'tn-3' }] }
+      ],
+      banners: [
+        { code: 'T4a', cls: 'tn-4a', text: '피하 · 후두 · 기관 · 식도 · 반회후두신경(RLN) 침범' },
+        { code: 'T4b', cls: 'tn-4b', text: '척추전근막 · 경동맥 / 종격동 혈관 감쌈' }
+      ],
+      footer: '8판에서 현미경적 ETE(갑상선외 침범)는 T3에서 제외됨.'
+    },
+    n: {
+      title: '2. N staging (갑상선암)',
+      subtitle: '해부학적 구획 중심 (중심 vs 측경부)',
+      cols: ['Level / 위치', 'N 분류'],
+      rows: [
+        { label: '전이 없음', cells: [{ code: '-', cls: 'tn-0' }, { code: 'N0', cls: 'tn-0' }] },
+        { label: 'Level VI / VII (중심경부·상종격)', cells: [{ code: '중심', cls: 'tn-1' }, { code: 'N1a', cls: 'tn-1' }] },
+        { label: 'Level I–V (측경부) · 인두후 LN', cells: [{ code: '측경부', cls: 'tn-2' }, { code: 'N1b', cls: 'tn-2' }] }
+      ],
+      footer: 'MTC(수질암)에서는 N1a=Stage III vs N1b=Stage IVA로 크게 갈림.'
+    }
+  },
+  onb: {
+    t: {
+      title: '1. Modified Kadish × Dulguerov (ONB)',
+      subtitle: '수직 침범 장벽 & 조직등급',
+      cols: ['Mod. Kadish', 'Dulguerov'],
+      rows: [
+        { label: '비강 내 국한', cells: [{ code: 'A', cls: 'tn-1' }, { code: 'T1', cls: 'tn-1' }] },
+        { label: '비강 + 부비동', cells: [{ code: 'B', cls: 'tn-2' }, { code: 'T2', cls: 'tn-2' }] },
+        { label: '안와 · 두개저 · 경막/뇌', cells: [{ code: 'C', cls: 'tn-3' }, { code: 'T3 / T4', cls: 'tn-4a' }] },
+        { label: '경부 LN 또는 원격전이', cells: [{ code: 'D', cls: 'tn-4b' }, { code: 'N1 / M1', cls: 'tn-4b' }] }
+      ],
+      footer: 'Hyams I–II(저등급) vs III–IV(고등급 → 항암 추가 고려).'
+    },
+    n: {
+      title: '2. N staging (ONB)',
+      subtitle: 'Morita 수정 Kadish 기준',
+      cols: ['분류'],
+      rows: [
+        { label: '경부 림프절 전이 없음', cells: [{ code: 'N0 (A/B/C)', cls: 'tn-0' }] },
+        { label: '경부 림프절 전이 있음', cells: [{ code: 'Kadish D (N1)', cls: 'tn-4b' }] }
+      ],
+      footer: '지연성 경부 재발이 최대 20%까지 보고되어 장기 추적 필수.'
+    }
+  },
+  eac: {
+    t: {
+      title: '1. T staging (Modified Pittsburgh)',
+      subtitle: '골미란 정도 × 연조직 / 주요 구조물',
+      cols: ['연조직 <0.5 cm', '연조직 >0.5 cm / 주요침범'],
+      rows: [
+        { label: '골미란 없음 (외이도 국한)', cells: [{ code: 'T1', cls: 'tn-1' }, { code: 'T4', cls: 'tn-4a' }] },
+        { label: '부분층 외이도 골미란', cells: [{ code: 'T2', cls: 'tn-2' }, { code: 'T4', cls: 'tn-4a' }] },
+        { label: '전층 미란 / 중이·유양동', cells: [{ code: 'T3', cls: 'tn-3' }, { code: 'T4', cls: 'tn-4a' }] }
+      ],
+      banners: [
+        { code: 'T4', cls: 'tn-4a', text: '와우 · 추체첨 · 중이내측벽 · 경동맥관 · 경정맥공 · 경막 · 안면신경 마비' }
+      ],
+      footer: '골 파괴가 경미해도 안면신경 마비가 있으면 무조건 T4!'
+    },
+    n: {
+      title: '2. N staging (Modified Pittsburgh)',
+      subtitle: 'T 병기 × N 병기 → Stage 상승 효과',
+      cols: ['N0', 'N1 (<3cm)', 'N2/N3 (≥3/다발/양측)'],
+      rows: [
+        { label: 'T1', cells: [{ code: 'I', cls: 'tn-1' }, { code: 'III', cls: 'tn-3' }, { code: 'IV', cls: 'tn-4a' }] },
+        { label: 'T2~T4', cells: [{ code: 'II~IV', cls: 'tn-2' }, { code: 'IV!', cls: 'tn-4b' }, { code: 'IV!', cls: 'tn-4b' }] }
+      ],
+      footer: '핵심 함정: 외이도암은 T1N1만 III기이고 T2~T4 N1은 모두 IV기.'
+    }
+  },
+  cup: {
+    t: {
+      title: '1. T staging (원발부위불명암, T0)',
+      subtitle: '바이러스 상태가 병기 체계를 분기',
+      cols: ['적용 병기 체계'],
+      rows: [
+        { label: 'EBV(+) (EBER ISH 양성)', cells: [{ code: '비인두 9판 T0', cls: 'tn-1' }] },
+        { label: 'HPV(+) (p16+ & HPV 특이검사+)', cells: [{ code: '구인두 p16+ T0', cls: 'tn-2' }] },
+        { label: 'EBV(-) / HPV(-)', cells: [{ code: 'Table 7 (ST-16)', cls: 'tn-3' }] }
+      ],
+      footer: 'p16 양성만으로는 불충분하며 HPV 특이검사로 확진해야 함(NCCN OCC-1).'
+    },
+    n: {
+      title: '2. N staging (CUP 3갈래 비교)',
+      subtitle: '바이러스별 동일 N의 Stage 차이',
+      cols: ['N1', 'N2', 'N3'],
+      rows: [
+        { label: 'EBV(+) T0', cells: [{ code: 'IB', cls: 'tn-1' }, { code: 'II', cls: 'tn-2' }, { code: 'III', cls: 'tn-3' }] },
+        { label: 'HPV(+) cT0', cells: [{ code: 'I', cls: 'tn-1' }, { code: 'II', cls: 'tn-2' }, { code: 'III', cls: 'tn-3' }] },
+        { label: '둘다(-) T0', cells: [{ code: 'III', cls: 'tn-3' }, { code: 'IVA', cls: 'tn-4a' }, { code: 'IVB', cls: 'tn-4b' }] }
+      ],
+      footer: '방사선 표적: EBV+=비인두, HPV+=구인두 (불필요한 전점막조사 지양).'
+    }
+  }
+};
