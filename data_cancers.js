@@ -1,4 +1,4 @@
-// Verified against NCCN Guidelines Head and Neck Cancers v1.2026 (ST-1 to ST-19, OR, ORPH, HYPO, NASO, GLOT, SUPRA, MAXI, SALI, MM) & AJCC 8th/9th ed.
+// Verified against local NCCN H&N v1.2026 PDF (ST-1 to ST-19), publicly verified NCCN 2026 (v2.2026/v3.2026) updates & AJCC 8th/9th ed. (effective 2026-01-01)
 const ENT_CANCERS = [
   {
     id: 'oral',
@@ -23,7 +23,7 @@ const ENT_CANCERS = [
       ['T4a', '>4 cm 이면서 DOI >10 mm, 또는 인접 구조물 침범(하악/상악 피질골 관통, 상악동, 안면 피부) — 단순 치조골 표층 미란 제외'],
       ['T4b', '저작공간(masticator space), 익돌판(pterygoid plates), 두개저 침범 및/또는 내경동맥(ICA) 감쌈']
     ],
-    nNote: '표준 두경부 cN/pN 체계 적용. cN: 동측 단일 ≤3cm(N1), >3~6cm/다발/양측 ≤6cm(N2a/b/c), >6cm(N3a) 또는 명확한 임상적 ENE(N3b). pN에서는 단일 동측 ≤3cm ENE(+)가 pN2a, >3cm 또는 다발/반대측 ENE(+)가 pN3b.',
+    nNote: '표준 두경부 cN/pN 체계 적용. 구강암은 NCCN 2026 기준 일상적 p16/HPV 검사를 권장하지 않습니다(구인두·비부비동 외 비권장). cN: 동측 단일 ≤3cm(N1), >3~6cm/다발/양측 ≤6cm(N2a/b/c), >6cm(N3a) 또는 명확한 임상적 ENE(N3b). pN에서는 단일 동측 ≤3cm ENE(+)가 pN2a, >3cm 또는 다발/반대측 ENE(+)가 pN3b.',
     stageTable: [
       ['Stage I', 'T1 N0 M0'],
       ['Stage II', 'T2 N0 M0'],
@@ -34,7 +34,7 @@ const ENT_CANCERS = [
     ],
     txTable: [
       ['조기 (T1–2, N0)', '원발부위 절제 ± 경부절제(DOI·위치 기반) 또는 SLN 생검 (구순 점막 T1–3 N0는 경부절제 대체로 불필요) / 대안: 근치적 RT'],
-      ['국소진행 (T3 N0, T1–3 N+, T4a)', '수술 우선(원발 절제 + 동측/양측 경부절제) [PD-L1 CPS≥1이면 N3 제외 Neoadjuvant pembrolizumab 고려] → ENE/절제연 양성 시 CCRT(Cat 1), 기타 위험인자 시 PORT'],
+      ['국소진행 (T3 N0, T1–3 N+, T4a)', '수술 우선(원발 절제 + 동측/양측 경부절제) [NCCN 2026: PD-L1 CPS≥1이면 KEYNOTE-689 주술기 pembrolizumab 고려] → ENE/절제연 양성 시 CCRT(Cat 1), 기타 위험인자 시 PORT (≤6주 이내 시작 권장)'],
       ['절제불가 / T4b / M1', '동시항암방사선요법(CCRT) 또는 유도항암/전신치료(Cisplatin 기반 또는 Pembrolizumab 기반)']
     ],
     traps: [
@@ -126,64 +126,70 @@ const ENT_CANCERS = [
     id: 'opx_pos',
     name: '구인두암 p16(+)',
     en: 'Oropharynx HPV-mediated (p16+)',
-    edition: 'AJCC 8판 (2017)',
+    edition: 'AJCC 9판 (2026)',
     summaryAxis: {
-      tRule: '크기(2/4cm) + 인접침범(후두·외재설근·내측익돌근·경구개·하악)',
-      nRule: 'cN(동측≤6 vs 반대/양측≤6 vs >6) / pN(≤4개 vs ≥5개)',
+      tRule: '크기(2/4cm) + 후두개 설측면(T3) + 인접침범(후두·외재설근·내측익돌근·경구개·하악)',
+      nRule: 'cN(동측/양측·6cm + iENE 1단계 상향) / pN(pN1a·b, pN2, pN3 — pENE 반영)',
       stageIV: 'Stage IV는 M1 전용 (비전이성 M0는 최대 Stage III)',
-      txParadigm: '수술(TORS+경부절제) 또는 RT/CCRT — 치료 감량(de-escalation) 고려'
+      txParadigm: '수술(TORS+경부절제) 또는 RT/CCRT — p16+/HPV+ 일치 확인 & PORT ≤6주'
     },
     logic: [
-      'HPV-매개 구인두암은 작은 원발종양에서도 다발성 림프절 전이가 흔하지만, 방사선·항암 반응성과 생존율이 매우 높아 기존 N 병기 체계를 그대로 쓰면 과대평가(overstaging)됩니다.',
-      '따라서 임상적 cN은 ENE나 3cm 기준 대신 "동측 ≤6cm(cN1), 반대측/양측 ≤6cm(cN2), >6cm(cN3)"로 단순화하고, 수술 후 병리적 pN은 전이 림프절 개수(≤4개 pN1, ≥5개 pN2)로만 구분합니다.',
-      '또한 비전이성(M0) 환자의 5년 생존율이 높아 AJCC 8판에서는 Stage IV를 M1 전용으로 두고 T4나 cN3도 Stage III로 배치했습니다(단, NCCN 치료 시에는 여전히 ENE 등 위험인자를 고려).'
+      '2026년 1월 발효된 AJCC 9판에서는 기존 8판에서 지나치게 많은 환자가 N1/Stage I에 몰리던 불균형을 해소하기 위해 영상학적·임상적 ENE(iENE/cENE)와 병리적 ENE(pENE)를 정식으로 N 병기에 통합했습니다.',
+      '임상적 cN은 기존 기준(동측 ≤6=cN1, 양/반대 ≤6=cN2, >6=cN3)에 명확한 iENE/cENE가 있으면 1단계 상향(cN1→cN2, cN2→cN3)합니다.',
+      '병리적 pN은 개수와 pENE를 결합해 pN1a(1개, pENE-), pN1b(2–4개, pENE-), pN2(>4개 pENE- 또는 1–4개 pENE+), pN3(>4개 AND pENE+)로 세분화하며, Stage IV는 여전히 M1 전용입니다.'
     ],
     tTable: [
-      ['T0', '원발종양 미확인 (p16+ 경부 림프절 전이)'],
+      ['T0', '원발종양 미확인 (p16+/HPV+ 경부 림프절 전이)'],
       ['T1', '≤2 cm'],
       ['T2', '>2 cm ~ ≤4 cm'],
       ['T3', '>4 cm 또는 후두개 설측면(lingual surface of epiglottis) 침범'],
       ['T4', '후두, 외재설근, 내측익돌근, 경구개, 하악골 또는 그 너머 침범 (T4a/T4b 세분화 없음)']
     ],
-    nNote: '임상적 cN: cN1(동측 ≤6cm), cN2(반대측/양측 ≤6cm), cN3(>6cm). 병리적 pN: pN1(전이 LN ≤4개), pN2(전이 LN ≥5개). ※8판에서는 cN과 pN의 Stage Group 규칙이 다름에 주의!',
+    nNote: 'AJCC 9판(2026) 핵심 변경: cN은 명확한 iENE/cENE 동반 시 1단계 상향(8판 N1→cN2, N2→cN3). pN은 pN1a(1개, ENE-) / pN1b(2–4개, ENE-) / pN2(>4개 ENE- 또는 1–4개 ENE+) / pN3(>4개 AND ENE+). ※p16+와 HPV+ 일치성을 확인하세요(NCCN 2026: p16+는 70% cutoff; 구인두 외 부위 일상 검사 비권장).',
     stageTable: [
-      ['Stage I', 'Clinical: T0–2 N0–1 M0 | Pathological: T0–2 N0–1 M0'],
-      ['Stage II', 'Clinical: T0–2 N2 M0, T3 N0–2 M0 | Pathological: T0–2 pN2 M0, T3–4 pN0–1 M0'],
-      ['Stage III', 'Clinical: T0–3 N3 M0, T4 Any N M0 | Pathological: T3–4 pN2 M0'],
+      ['Stage I', 'Clinical: T0–2 N0–1 M0 | Pathological (v9): T0–2 pN0–1a/b M0'],
+      ['Stage II', 'Clinical: T0–2 N2 M0, T3 N0–2 M0 | Pathological (v9): T0–2 pN2–3 M0, T3 pN0–2 M0'],
+      ['Stage III', 'Clinical: T0–3 N3 M0, T4 Any N M0 | Pathological (v9): T3 pN3 M0, T4 pN0–3 M0'],
       ['Stage IV', 'Clinical & Pathological 모두: Any T Any N M1 전용']
     ],
     txTable: [
       ['T1–2, N0 / 단일 N1 ≤3cm', '원발 절제(TORS 등) + 경부절제 또는 근치적 RT 단독 (단일 모달리티 선호; N1은 CCRT Cat 2B)'],
-      ['T0–2 N1(>3cm/다발), N2, T3 N0–2', 'CCRT 또는 수술(원발+경부절제) — 단, 고정/matted LN이나 명백한 ENE 시 수술 비권장, CCRT 선호'],
-      ['수술 후 보조치료', 'ENE/절제연 양성 시 보조 CCRT; ECOG 3311 중간위험군(≤4개, ≤6cm, ENE≤1mm)은 50 Gy 감량 RT 고려(Cat 2B)']
+      ['T0–2 N1(>3cm/다발), N2, T3 N0–2', 'CCRT 선호 또는 수술(원발+경부절제) — 고정/matted LN이나 명백한 iENE 시 수술 비권장, CCRT 선호'],
+      ['수술 후 보조치료 (PORT ≤6주)', 'ENE/절제연 양성 시 보조 CCRT; ECOG 3311 중간위험군(≤4개, ≤6cm, ENE≤1mm)은 50 Gy 감량 RT 고려(Cat 2B)']
     ],
     traps: [
-      { title: 'cN vs pN 기준 혼동', desc: '동측 2개 4cm 림프절은 cN1이지만, 수술 후 전이 림프절이 5개 나오면 pN2입니다.' },
-      { title: 'Pathological Stage III 조건', desc: '병리 병기에서 pT4 N0–1은 Stage II이며, pT3–4 + pN2(≥5개)여야 Stage III입니다.' }
+      { title: 'AJCC 8판 → 9판 pN 신설 변화', desc: '8판에는 pN3가 없었으나 9판(2026)에서는 >4개 AND pENE(+)가 pN3로 신설되고 pN1이 pN1a(1개)/pN1b(2–4개)로 나뉘었습니다.' },
+      { title: 'cN의 iENE 1단계 상향', desc: 'AJCC 9판 임상 병기에서 명확한 영상학적 피막외침범(iENE)이 있으면 cN1→cN2, cN2→cN3로 한 단계 올라갑니다.' }
     ],
     calc: {
-      extraLabel: '병기 판정 기준 (cTNM vs pTNM)',
+      extraLabel: '병기 판정 기준 (AJCC 9판)',
       extras: [
-        { id: 'clin', label: '임상적 병기 (Clinical cTNM)' },
-        { id: 'path_le4', label: '병리적 병기: 전이 LN ≤4개 (pN1)' },
-        { id: 'path_gt4', label: '병리적 병기: 전이 LN ≥5개 (pN2)' }
+        { id: 'clin', label: '임상적 cTNM (iENE 없음)' },
+        { id: 'clin_iene', label: '임상적 cTNM (명확한 iENE+ → 1단계↑)' },
+        { id: 'path_n1', label: '병리적 pTNM: pN1a/b (1–4개, ENE-)' },
+        { id: 'path_n2', label: '병리적 pTNM: pN2 (>4개 ENE- 또는 1–4개 ENE+)' },
+        { id: 'path_n3', label: '병리적 pTNM: pN3 (>4개 AND ENE+)' }
       ],
       compute: (T, N, M, ex) => {
         if (M !== 'M0') return { st: 'Stage IV', tx: '전신항암/면역치료 (Pembrolizumab ± Platinum/5-FU)' };
-        if (ex === 'clin') {
+        if (ex === 'clin' || ex === 'clin_iene') {
+          let effN = N;
+          if (ex === 'clin_iene') {
+            if (N === 'N1') effN = 'N2';
+            else if (N === 'N2') effN = 'N3';
+          }
           let st = 'Stage I';
-          if (T === 'T4' || N === 'N3') st = 'Stage III';
-          else if (T === 'T3' || N === 'N2') st = 'Stage II';
+          if (T === 'T4' || effN === 'N3') st = 'Stage III';
+          else if (T === 'T3' || effN === 'N2') st = 'Stage II';
           let tx = '수술(TORS+경부절제) 또는 근치적 RT';
-          if (T === 'T3' || T === 'T4' || N === 'N2' || N === 'N3') tx = 'CCRT 선호 (고정/ENE 없을 시 수술+보조치료 가능)';
-          return { st: `Clinical ${st}`, tx };
-        } else {
-          const pN = N === 'N0' ? 'pN0' : (ex === 'path_gt4' ? 'pN2' : 'pN1');
-          let st = 'Stage I';
-          if ((T === 'T3' || T === 'T4') && pN === 'pN2') st = 'Stage III';
-          else if (T === 'T3' || T === 'T4' || pN === 'pN2') st = 'Stage II';
-          return { st: `Pathological ${st} (${pN})`, tx: '수술 후 ENE/절제연 양성 시 보조 CCRT; 중간위험군(ECOG 3311)은 PORT 50 Gy 고려(Cat 2B)' };
+          if (T === 'T3' || T === 'T4' || effN === 'N2' || effN === 'N3' || ex === 'clin_iene') tx = 'CCRT 선호 (iENE+/matted LN 시 수술 비권장; PORT ≤6주)';
+          return { st: `Clinical v9 ${st} (c${effN})`, tx };
         }
+        const pN = N === 'N0' ? 'pN0' : (ex === 'path_n3' ? 'pN3' : (ex === 'path_n2' ? 'pN2' : 'pN1a/b'));
+        let st = 'Stage I';
+        if (T === 'T4' || (T === 'T3' && pN === 'pN3')) st = 'Stage III';
+        else if (T === 'T3' || pN === 'pN2' || pN === 'pN3') st = 'Stage II';
+        return { st: `Pathological v9 ${st} (${pN})`, tx: 'ENE/절제연 양성 시 보조 CCRT(≤6주 이내 시작); 저위험군/ECOG 3311은 50 Gy 감량 RT 고려(Cat 2B)' };
       }
     }
   },
@@ -220,7 +226,7 @@ const ENT_CANCERS = [
     ],
     txTable: [
       ['T1–2, N0–1', '수술(원발+경부절제) 또는 근치적 RT (N1은 CCRT Cat 2B)'],
-      ['T3–4a, N0–1 또는 T1–4a, N2–3', 'CCRT 또는 수술(원발+경부절제; PD-L1 CPS≥1이면 N3 제외 Neoadjuvant pembrolizumab 고려) → 위험인자 시 PORT/보조 CCRT'],
+      ['T3–4a, N0–1 또는 T1–4a, N2–3', 'CCRT 또는 수술(원발+경부절제; PD-L1 CPS≥1이면 KEYNOTE-689 주술기 pembrolizumab 고려) → 위험인자 시 PORT(≤6주 이내)/보조 CCRT'],
       ['T4b / M1', '동시항암방사선요법(CCRT) 또는 전신치료(Pembrolizumab 기반)']
     ],
     traps: [
@@ -278,7 +284,7 @@ const ENT_CANCERS = [
     txTable: [
       ['T1 N0, 일부 T2 N0', '근치적 RT 또는 후두보존 부분인두후두절제술 + 경부절제'],
       ['T2–3 N0–3 (전절제 필요 시), T1 N+', '유도항암(반응평가 후 CR→RT Cat 1, <PR→수술) 또는 CCRT 또는 부분/전 후두인두절제술 + 경부절제'],
-      ['T4a / T4b / M1', 'T4a: 후두인두전절제술 + 경부절제 + PORT/CCRT(Cat 1) | T4b: CCRT/전신치료']
+      ['T4a / T4b / M1', 'T4a: 후두인두전절제술 + 경부절제 + PORT(≤6주 이내)/CCRT(Cat 1) [PD-L1 CPS≥1 시 KEYNOTE-689 주술기 pembrolizumab 고려] | T4b: CCRT/전신치료']
     ],
     traps: [
       { title: '식도 점막(T3) vs 식도 근육(T4a)', desc: '식도 점막(mucosa) 침범까지는 T3이고, 식도 근육층(muscle) 침범 시 T4a입니다.' },
@@ -335,7 +341,7 @@ const ENT_CANCERS = [
     txTable: [
       ['조기 (T1–2, N0)', '내시경/개방 부분후두절제 + 양측 경부절제 또는 근치적 RT(양측 경부 포함)'],
       ['T3, N0–3 (후두 보존 가능)', 'CCRT(Cisplatin Cat 1) 또는 유도항암 후 반응평가, 또는 후두전절제+경부절제'],
-      ['T4a / T4b / M1', 'T4a: 후두전절제+양측/중심 경부절제(±갑상선)+PORT/보조 CCRT(Cat 1) | T4b: CCRT/전신치료']
+      ['T4a / T4b / M1', 'T4a: 후두전절제+양측/중심 경부절제(±갑상선)+PORT(≤6주)/보조 CCRT(Cat 1) [CPS≥1 시 주술기 pembrolizumab 고려] | T4b: CCRT/전신치료']
     ],
     traps: [
       { title: '설근부·후두개곡·이상와 내측벽 점막 침범', desc: '고정이 없는 점막 침범만으로는 T4a가 아니라 T2입니다.' },
@@ -392,7 +398,7 @@ const ENT_CANCERS = [
     txTable: [
       ['Tis / T1–2, N0', '내시경 레이저 절제(TLM) 또는 근치적 RT 단독 (단일 모달리티; 경부 치료 대체로 불필요)'],
       ['T3, N0–3 (후두 보존 가능)', 'CCRT(Cisplatin Cat 1) 또는 유도항암, 또는 부분/전 후두절제+경부절제'],
-      ['T4a / T4b / M1', 'T4a: 후두전절제+경부/중심경부절제(±갑상선)+PORT/CCRT(Cat 1) | T4b: CCRT/전신치료']
+      ['T4a / T4b / M1', 'T4a: 후두전절제+경부/중심경부절제(±갑상선)+PORT(≤6주)/CCRT(Cat 1) [CPS≥1 시 주술기 pembrolizumab 고려] | T4b: CCRT/전신치료']
     ],
     traps: [
       { title: '전교련 침범과 T1b', desc: '전교련(anterior commissure) 침범이 있어도 양측 성대 국한+정상 운동이면 T1b입니다.' },
@@ -449,7 +455,7 @@ const ENT_CANCERS = [
     txTable: [
       ['조기 (T1–2, N0)', '근치적 RT(기관주위 포함) [부분 절제 한계 큼]'],
       ['T3, N0–3', '후두전절제 + 갑상선절제 + 중심경부/측경부절제 + 보조치료, 또는 CCRT(보존 가능 선별군)'],
-      ['T4a / T4b / M1', 'T4a: 후두전절제 + 갑상선절제 + Level VI/VII·측경부절제 + PORT/CCRT(Cat 1) | T4b: CCRT']
+      ['T4a / T4b / M1', 'T4a: 후두전절제 + 갑상선절제 + Level VI/VII·측경부절제 + PORT(≤6주)/CCRT(Cat 1) [CPS≥1 시 주술기 pembrolizumab 고려] | T4b: CCRT']
     ],
     traps: [
       { title: '성문하암 T4a 연골 기준', desc: 'AJCC 8판 ST-8 원문상 성문하암 T4a는 "윤상연골 또는 갑상연골 침범"으로, 갑상연골 외측피질 관통을 별도 명시하지 않습니다.' },
@@ -473,29 +479,29 @@ const ENT_CANCERS = [
     }
   },
   {
-    id: 'sinus',
-    name: '비강·부비동암',
-    en: 'Nasal Cavity & Paranasal Sinuses',
-    edition: 'AJCC 8판',
+    id: 'maxillary',
+    name: '상악동암',
+    en: 'Maxillary Sinus Carcinoma',
+    edition: 'AJCC 8판 · NCCN v3.2026',
     summaryAxis: {
-      tRule: '상악동(골벽 미란→후벽/안와저→전안와/익돌판→안와첨/뇌) vs 비강·사골동(아부위 수)',
+      tRule: '점막(T1) → 골미란(T2, 후벽·익돌판 외) → 후벽/안와저/익돌와/사골(T3) → 전안와/익돌판/사상판(T4a) → 안와첨/뇌(T4b)',
       nRule: '표준 두경부 (cN/pN, ENE → N3b)',
       stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
-      txParadigm: '근치적 절제(두개안면절제 등) + 보조 RT(PORT) 기본'
+      txParadigm: '상악전절제/내시경 절제 + 보조 RT(PORT ≤6주) 기본'
     },
     logic: [
-      '부비동은 공기로 찬 골성 공동이므로 종양의 크기(cm)를 재는 것이 무의미하며, 어느 골벽과 인접 주요 구획(안와, 익돌판, 두개저)을 뚫었는지가 예후와 절제 가능성을 결정합니다.',
-      '상악동은 점막 국한(T1) → 골미란(T2) → 후벽·안와저·사골동(T3) 순으로 진행하며, 비강·사골동은 얇은 골격이 얽혀 있어 골침범 유무와 무관하게 침범 아부위 수(1개 T1, 2개 T2)로 나눕니다.',
-      '안와 전방(anterior orbital contents) 침범은 안구 적출/보존 수술이 가능해 T4a이지만, 안와첨(orbital apex)·경막·뇌·삼차신경 V2 외 뇌신경 침범은 T4b입니다.'
+      '상악동은 두꺼운 골벽으로 둘러싸인 공기로 찬 공동이므로 크기(cm) 대신 "어느 골벽을 뚫어 어떤 인접 구획으로 나갔는가"로 T 병기를 결정합니다.',
+      '후방 골벽(posterior wall)은 익돌와·측두하와·경동맥으로 연결되므로 후벽 골미란부터 T3로 급상승하며, 앞·아래 벽(경구개/중비도) 골미란은 절제 범위가 예측 가능해 T2로 남깁니다.',
+      '비강·사골동암과 가장 자주 출제되는 차이점은 사상판(cribriform plate) 침범입니다: 상악동에서 사상판까지 올라갔다면 여러 구획을 넘은 진행 병변이므로 T4a입니다.'
     ],
     tTable: [
-      ['T1', '상악동: 점막 국한(골미란 없음) | 비강·사골동: 1개 아부위 국한(골침범 무관)'],
-      ['T2', '상악동: 골미란/파괴(경구개·중비도 포함, 후벽·익돌판 제외) | 비강·사골동: 2개 아부위 또는 인접 비사골 복합체'],
-      ['T3', '상악동: 후벽 골, 피하조직, 안와저/내벽, 익돌와, 사골동 | 비강·사골동: 안와 내벽/저, 상악동, 구개, 사상판(cribriform plate)'],
-      ['T4a', '전안와 내용물, 볼/코 피부, 익돌판, 측두하와(상악동), 사상판(상악동)/전두개와 최소침범(비강·사골), 접형동/전두동'],
-      ['T4b', '안와첨(orbital apex), 경막, 뇌, 중두개와, V2 이외의 뇌신경, 비인두, 사대(clivus)']
+      ['T1', '상악동 점막(mucosa)에 국한 — 골미란이나 골파괴 없음'],
+      ['T2', '골미란 또는 골파괴 동반 (경구개 및/또는 중비도 확장 포함), 단 상악동 후벽 및 익돌판 침범 제외'],
+      ['T3', '상악동 후벽 골, 피하조직, 안와저 또는 안와 내벽, 익돌와(pterygoid fossa), 사골동(ethmoid sinuses) 침범'],
+      ['T4a', '전안와 내용물, 볼 피부, 익돌판(pterygoid plates), 측두하와(infratemporal fossa), 사상판(cribriform plate), 접형동 또는 전두동 침범'],
+      ['T4b', '안와첨(orbital apex), 경막, 뇌, 중두개와, V2 이외의 뇌신경, 비인두, 사대(clivus) 침범']
     ],
-    nNote: '표준 두경부 cN/pN 체계 적용. 진단 시 경부 전이는 비교적 드무나(10~20%), 상악동 후벽·구개 침범 시 경부 평가 필수.',
+    nNote: '표준 두경부 cN/pN 체계 적용. 진단 시 경부 전이는 10~20% 수준이나, 상악동 후벽·구개·치조골 침범 시 예방적 경부 평가 및 치료를 반드시 고려합니다.',
     stageTable: [
       ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
       ['Stage III', 'T3 N0 M0 또는 T1–3 N1 M0'],
@@ -504,13 +510,13 @@ const ENT_CANCERS = [
       ['Stage IVC', 'Any T Any N M1']
     ],
     txTable: [
-      ['T1–2, N0', '완전 절제(내시경 또는 개방 절제) → 절제연 양성/신경주위침범 또는 선양낭성암(ACC) 시 PORT'],
-      ['T3–4a, N0 / T1–4a, N+', '완전 절제(±경부절제) + 보조 RT(PORT) 기본 (±위험인자 시 CCRT Cat 2B)'],
-      ['T4b / 특수조직형(SNUC/SNEC)', '다학제 치료(CCRT, 유도항암, 임상시험; SNUC/고등급 신경내분비암은 전신항암 포함)']
+      ['T1–2, N0', '완전 절제(부분/내측 상악절제술 등) → 절제연 양성·신경주위침범(PNI)·선양낭성암(ACC) 시 PORT(≤6주)'],
+      ['T3–4a, N0 / T1–4a, N+', '근치적 절제(±경부절제) + 보조 RT(PORT ≤6주) 기본 (±위험인자 시 CCRT Cat 2B)'],
+      ['T4b / 절제불가 / M1', '다학제 치료(CCRT, 유도항암, 임상시험; 전이성 시 전신항암/면역치료)']
     ],
     traps: [
-      { title: '안와저/내벽(T3) vs 전안와(T4a) vs 안와첨(T4b)', desc: '안와 골벽은 T3, 안와 전방 연부조직은 T4a, 안와첨(orbital apex)은 T4b입니다.' },
-      { title: '사상판(Cribriform plate) 위치', desc: '비강·사골동암에서는 사상판 침범이 T3이지만, 상악동암에서는 T4a입니다.' }
+      { title: '사상판(Cribriform plate) = 상악동 T4a!', desc: '비강·사골동암에서는 사상판이 T3이지만, 상악동암에서는 T4a입니다.' },
+      { title: '익돌와(T3) vs 익돌판(T4a)', desc: '익돌와(pterygoid fossa) 침범은 T3, 익돌판(pterygoid plates) 골침범은 T4a입니다.' }
     ],
     calc: {
       extraLabel: 'ENE 여부',
@@ -521,67 +527,126 @@ const ENT_CANCERS = [
       compute: (T, N, M, ex) => {
         const effN = ex === 'ene_pos' && N !== 'N0' ? 'N3' : N;
         if (M !== 'M0') return { st: 'Stage IVC', tx: '전신치료 / 임상시험 / 완화적 RT' };
-        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'Very Advanced (ADV-1): CCRT 또는 유도항암/임상시험' };
-        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: '근치적 절제(±경부절제) + 보조 RT(PORT) (±위험인자 시 CCRT Cat 2B)' };
-        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: '근치적 절제(±경부절제) + 보조 RT(PORT)' };
-        if (T === 'T2') return { st: 'Stage II', tx: '수술적 완전 절제 (선양낭성암·PNI·절제연 양성 시 PORT)' };
-        return { st: 'Stage I', tx: '수술적 완전 절제 (선양낭성암·PNI·절제연 양성 시 PORT)' };
+        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'CCRT 또는 유도항암/임상시험 (Very Advanced)' };
+        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: '근치적 절제(±경부절제) + 보조 RT(PORT ≤6주) (±위험인자 시 CCRT Cat 2B)' };
+        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: '근치적 절제(±경부절제) + 보조 RT(PORT ≤6주)' };
+        if (T === 'T2') return { st: 'Stage II', tx: '수술적 완전 절제 (ACC·PNI·절제연 양성 시 PORT)' };
+        return { st: 'Stage I', tx: '수술적 완전 절제 (ACC·PNI·절제연 양성 시 PORT)' };
+      }
+    }
+  },
+  {
+    id: 'nasal_ethmoid',
+    name: '비강·사골동암',
+    en: 'Nasal Cavity & Ethmoid Sinus',
+    edition: 'AJCC 8판 · NCCN v3.2026',
+    summaryAxis: {
+      tRule: '골침범 무관 아부위 수(1개 T1 · 2개 T2) → 안와내벽/저·상악동·구개·사상판(T3) → 전안와/최소ACF/접형·전두(T4a)',
+      nRule: '표준 두경부 (cN/pN, ENE → N3b)',
+      stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
+      txParadigm: '내시경/두개안면 절제(CFR) + 보조 RT(PORT ≤6주) 기본'
+    },
+    logic: [
+      '비강과 사골동은 종이처럼 얇은 골판(lamina papyracea, ethmoid septae)이 복잡하게 얽혀 있어 골침범 자체가 흔하므로, 상악동과 달리 골침범 유무와 무관하게 침범한 아부위 수(1개 T1, 2개 T2)로 나눕니다.',
+      '사상판(cribriform plate)이 사골동의 바로 천장이므로 비강·사골동암에서는 사상판 침범을 T3로 분류합니다(상악동암 T4a와 핵심 차이!).',
+      '안와 골벽(T3) → 전안와 내용물/최소 전두개와/익돌판(T4a) → 안와첨·경막·뇌·V2 외 뇌신경(T4b) 순으로 수술 가능성과 예후가 갈립니다.'
+    ],
+    tTable: [
+      ['T1', '비강 또는 사골동 1개 아부위에 국한 (골침범 유무 무관)'],
+      ['T2', '단일 부위 내 2개 아부위 침범, 또는 인접 비사골 복합체 영역 확장 (골침범 유무 무관)'],
+      ['T3', '안와 내벽 또는 안와저, 상악동, 구개(palate), 또는 사상판(cribriform plate) 침범'],
+      ['T4a', '전안와 내용물, 코/볼 피부, 전두개와(ACF) 최소 침범, 익돌판(pterygoid plates), 접형동 또는 전두동 침범'],
+      ['T4b', '안와첨(orbital apex), 경막, 뇌, 중두개와, V2 이외의 뇌신경, 비인두, 사대(clivus) 침범']
+    ],
+    nNote: '표준 두경부 cN/pN 체계 적용. NCCN 2026: 비부비동 편평상피암에서도 HPV/p16 검사가 예후 및 진단에 도움이 될 수 있으나(구인두 외 일상 권장은 비부비동·구인두에 국한).',
+    stageTable: [
+      ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
+      ['Stage III', 'T3 N0 M0 또는 T1–3 N1 M0'],
+      ['Stage IVA', 'T1–3 N2 M0 또는 T4a N0–2 M0'],
+      ['Stage IVB', 'T4b Any N M0 또는 Any T N3 M0'],
+      ['Stage IVC', 'Any T Any N M1']
+    ],
+    txTable: [
+      ['T1–2, N0', '내시경적 또는 개방 완전 절제 → 고위험(절제연 양성·PNI·ACC 등) 시 PORT(≤6주)'],
+      ['T3–4a, N0 / T1–4a, N+', '완전 절제(내시경/개방 두개안면절제 CFR ± 경부절제) + 보조 RT(PORT ≤6주) 기본 (±CCRT Cat 2B)'],
+      ['T4b / 특수조직형(SNUC/SNEC)', '다학제 치료(CCRT, 유도항암, 임상시험; SNUC/고등급 신경내분비암은 전신항암 포함)']
+    ],
+    traps: [
+      { title: '골침범 유무 무관 (T1/T2)', desc: '비강·사골동암은 골벽이 얇아 골침범이 있어도 1개 아부위면 T1, 2개 아부위면 T2입니다.' },
+      { title: '사상판(Cribriform plate) = T3 (vs 상악동 T4a)', desc: '사골동 직상방 구조이므로 비강·사골동암에서는 T3로 분류합니다.' }
+    ],
+    calc: {
+      extraLabel: 'ENE 여부',
+      extras: [
+        { id: 'std', label: 'ENE(-)' },
+        { id: 'ene_pos', label: 'ENE(+) (N3b 승급)' }
+      ],
+      compute: (T, N, M, ex) => {
+        const effN = ex === 'ene_pos' && N !== 'N0' ? 'N3' : N;
+        if (M !== 'M0') return { st: 'Stage IVC', tx: '전신치료 / 임상시험 / 완화적 RT' };
+        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'CCRT 또는 유도항암/임상시험 (SNUC 등은 전신항암 포함)' };
+        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: '내시경/두개안면절제(CFR) + 보조 RT(PORT ≤6주) (±CCRT Cat 2B)' };
+        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: '내시경/개방 절제(±경부절제) + 보조 RT(PORT ≤6주)' };
+        if (T === 'T2') return { st: 'Stage II', tx: '완전 절제 (ACC·PNI·절제연 양성 시 PORT)' };
+        return { st: 'Stage I', tx: '완전 절제 (ACC·PNI·절제연 양성 시 PORT)' };
       }
     }
   },
   {
     id: 'salivary',
-    name: '주타액선암',
-    en: 'Major Salivary Glands',
-    edition: 'AJCC 8판',
+    name: '타액선암 (주·소 통합)',
+    en: 'Salivary Gland Carcinomas (Major & Minor)',
+    edition: 'AJCC 9판 (2026)',
     summaryAxis: {
-      tRule: '크기(2/4cm) + 실질외 침범(T3) + 안면신경/피부/하악(T4a)',
-      nRule: '표준 두경부 (cN/pN, ENE → N3b)',
-      stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
-      txParadigm: '수술(안면신경 보존 원칙) + 조직형/등급 기반 PORT'
+      tRule: '크기(2/4cm) + 주타액선 육안적 EPE(T3) + 피부/골/연골/명명신경(T4a) + 두개저/ICA(T4b)',
+      nRule: '9판 단순화(N3 폐지): N0 | N1(1–3개, ENE-) | N2(≥4개 또는 iENE/pENE+)',
+      stageIV: 'Stage IV는 M1 전용! (M0는 I · II · IIIA · IIIB로 재편)',
+      txParadigm: '수술(안면신경 보존 원칙) + 조직등급/ACC 기반 PORT + 전이 시 MGPT 표적치료'
     },
     logic: [
-      '주타액선(이하선·악하선·설하선)은 크기(2/4cm)가 기본이지만, 타액선 피막을 뚫고 나온 실질외 침범(extraparenchymal extension)이 있으면 크기와 무관하게 T3로 승급합니다(단, 현미경적 소견이 아닌 임상적·육안적 침범 기준).',
-      '안면신경, 피부, 하악골, 외이도 침범 시 T4a로 분류하며, 이는 기능 보존 가능 여부와 절제 범위를 결정합니다.',
-      '조직형과 분화도(Low vs Intermediate/High grade, Adenoid cystic carcinoma)가 방사선 감수성과 원격전이 위험을 좌우하므로, 수술 후 보조 방사선치료(PORT)는 T 병기뿐 아니라 조직등급·PNI 여부에 따라 결정됩니다.'
+      '2026년 1월 발효된 AJCC 9판은 사상 최초로 주타액선(이하선·악하선·설하선)과 소타액선을 단일 병기 체계로 통합했습니다(단, 원발 편평세포암·신경내분비암·육종·림프종 제외).',
+      '기존 표준 두경부 N 병기(3/6cm/측성)를 버리고 개수와 ENE 중심의 단순 체계로 개편했습니다: N1(1–3개, ENE-), N2(≥4개 또는 iENE/pENE+), N3 폐지(pN0는 최소 6개 LN 검사 권장).',
+      '또한 비전이성(M0)은 I · II · IIIA · IIIB로 정리하고 Stage IV를 오직 원격전이(M1) 전용으로 제한했습니다.'
     ],
     tTable: [
-      ['T1', '≤2 cm 이면서 실질외 침범(extraparenchymal extension) 없음'],
-      ['T2', '>2 cm ~ ≤4 cm 이면서 실질외 침범 없음'],
-      ['T3', '>4 cm 및/또는 임상적·육안적 실질외 침범(extraparenchymal extension) 있음'],
-      ['T4a', '피부, 하악골, 외이도(ear canal), 및/또는 안면신경(facial nerve) 침범'],
-      ['T4b', '두개저 및/또는 익돌판 침범 및/또는 경동맥 감쌈']
+      ['T1', '≤2 cm, 실질외 침범(EPE) 없음 (주·소타액선 공통)'],
+      ['T2', '>2 cm ~ ≤4 cm, 실질외 침범(EPE) 없음'],
+      ['T3', '>4 cm, 및/또는 [주타액선] 임상적·육안적 실질외 침범(EPE) — 현미경적 EPE 제외'],
+      ['T4a', '피부, 피질골(하악/상악 등), 연골, 실질장기, 기관/식도, 명명신경(안면신경 CN VII 등) 침범'],
+      ['T4b', '경동맥 감쌈, 두개저, 척추, 두개내, 안와첨, 척추전공간, 종격동, 저작공간 침범']
     ],
-    nNote: '표준 두경부 cN/pN 체계 적용. 임상적 N0라도 High-grade 또는 T3–4 종양에서는 예방적 경부절제술을 고려합니다.',
+    nNote: 'AJCC 9판(2026) 타액선 전용 N 병기 (N3 폐지): N0(전이 없음, pN0 최소 6개 LN 검사) | N1(1–3개, ENE-) | N2(≥4개 또는 iENE/pENE+).',
     stageTable: [
       ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
-      ['Stage III', 'T3 N0 M0 또는 T0–3 N1 M0'],
-      ['Stage IVA', 'T0–3 N2 M0 또는 T4a N0–2 M0'],
-      ['Stage IVB', 'T4b Any N M0 또는 Any T N3 M0'],
-      ['Stage IVC', 'Any T Any N M1']
+      ['Stage IIIA', 'T1–2 N1 M0 또는 T3–4 N0 M0'],
+      ['Stage IIIB', 'Any T N2 M0 또는 T3–4 N1 M0'],
+      ['Stage IV', 'Any T Any N M1 전용 (8판: T4a/N2=IVA, T4b/N3=IVB, M1=IVC)']
     ],
     txTable: [
-      ['T1–2, N0 (저등급, 완전절제)', '완전 절제 (이하선 천엽/전절제, 안면신경 가능 시 보존) → 경과관찰 (종양유출/PNI 시 RT 고려)'],
-      ['선양낭성암(ACC) / 중·고등급 / T3–4a / N+', '완전 절제 (±고등급/T3–4/N+ 경부절제) + 보조 RT(PORT) 선호'],
-      ['T4b / 절제불가 / 전이성', '근치적 RT (±CCRT Cat 2B); 전이 시 MGPT(AR, HER2, NTRK, BRAF, RET 등) 표적치료 고려']
+      ['T1–2, N0 (저등급, 완전절제)', '완전 절제 (안면신경 가능 시 보존) → 경과관찰 (종양유출/PNI 시 PORT 고려)'],
+      ['ACC / 중·고등급 / T3–4a / N+', '완전 절제 (±고등급/T3–4/N+ 경부절제) + 보조 RT(PORT ≤6주 이내) 선호'],
+      ['T4b / 절제불가 / 전이성', '근치적 RT (±CCRT Cat 2B); 전이 시 MGPT(AR, HER2[T-DM1 등], NTRK, FGFR, BRAF, RET, TMB, PD-L1) 표적치료']
     ],
     traps: [
-      { title: '실질외 침범 기준', desc: '현미경적(microscopic) 침범만으로는 T3가 아니며, 임상적 또는 육안적(macroscopic) 연부조직 침범이어야 합니다.' },
-      { title: '타액선암의 항암 역할', desc: '일반 편평세포암과 달리 보조 CCRT는 Cat 2B이며, 수술 + 보조 RT(PORT)가 핵심입니다.' }
+      { title: 'AJCC 9판 주·소타액선 통합 & N3 폐지', desc: '이제 소타액선암도 구강/부비동 병기 대신 타액선 9판을 따르며(단, 주타액선만 EPE→T3 적용), N 병기는 N0/N1/N2만 사용합니다.' },
+      { title: 'Stage IV = M1 전용 (9판)', desc: '8판에서 IVA/IVB였던 T4 또는 N+ 비전이성 환자가 9판에서는 IIIA/IIIB로 재편되었습니다.' }
     ],
     calc: {
       extraLabel: '조직등급 / ENE',
       extras: [
         { id: 'low', label: '저등급 (Low grade, ENE-)' },
         { id: 'high', label: '중·고등급 또는 선양낭성암(ACC)' },
-        { id: 'ene_pos', label: 'ENE(+) (N3b 승급)' }
+        { id: 'ene_pos', label: 'ENE(+) (9판 N2 승급)' }
       ],
       compute: (T, N, M, ex) => {
-        const effN = ex === 'ene_pos' && N !== 'N0' ? 'N3' : N;
-        if (M !== 'M0') return { st: 'Stage IVC', tx: '바이오마커(AR, HER2, NTRK, RET) 검사 후 표적/전신치료 또는 경과관찰(서서히 자라는 ACC)' };
-        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: '절제불가 시 근치적 RT (±CCRT Cat 2B); 절제 가능 N3는 수술+경부절제+PORT' };
-        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: '완전 절제 + 경부절제 + 보조 RT(PORT)' };
-        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: '완전 절제 ± 경부절제 + 보조 RT(PORT)' };
+        const effN = (ex === 'ene_pos' && N !== 'N0') ? 'N2' : N;
+        if (M !== 'M0') return { st: 'Stage IV (9판 M1 전용)', tx: 'MGPT(AR, HER2[T-DM1], NTRK, FGFR, BRAF, RET, PD-L1) 검사 후 표적/전신치료' };
+        if (effN === 'N2' || ((T === 'T3' || T === 'T4a' || T === 'T4b') && effN === 'N1')) {
+          return { st: `Stage IIIB (9판, ${effN})`, tx: T === 'T4b' ? '근치적 RT (±CCRT Cat 2B)' : '완전 절제 + 경부절제 + 보조 RT(PORT ≤6주)' };
+        }
+        if (T === 'T3' || T === 'T4a' || T === 'T4b' || effN === 'N1') {
+          return { st: `Stage IIIA (9판, ${effN})`, tx: T === 'T4b' ? '근치적 RT (±CCRT Cat 2B)' : '완전 절제 ± 경부절제 + 보조 RT(PORT ≤6주)' };
+        }
         if (ex === 'high') return { st: T === 'T2' ? 'Stage II' : 'Stage I', tx: '완전 절제 + 보조 RT(PORT) 선호 (중·고등급/ACC는 T1–2도 PORT 권장)' };
         return { st: T === 'T2' ? 'Stage II' : 'Stage I', tx: '완전 절제(안면신경 보존) → 저등급 무위험인자 시 경과관찰' };
       }
@@ -634,7 +699,7 @@ const ENT_CANCERS = [
     id: 'thyroid',
     name: '갑상선암',
     en: 'Thyroid (DTC · MTC · ATC)',
-    edition: 'AJCC 8판',
+    edition: 'AJCC 8판 · NCCN v3.2026',
     summaryAxis: {
       tRule: '크기(2/4cm) + T3b(육안적 피대근) + T4a(후두/기관/식도/RLN) + T4b(척추전근막)',
       nRule: '구획 중심: N1a(중심경부 Level VI/VII) vs N1b(측경부 I–V/후인두)',
@@ -821,27 +886,27 @@ const ENT_CANCERS = [
     id: 'cup',
     name: '원발부위불명암',
     en: 'Occult Primary / CUP (Neck)',
-    edition: 'NCCN v1.2026 (Table 7)',
+    edition: 'NCCN 2026 (Table 7 · AJCC 9판 연동)',
     summaryAxis: {
       tRule: '원발 미확인(T0) — 바이러스(EBV / HPV)가 숨은 원발 부위와 병기 체계를 분기',
-      nRule: 'EBV+ = 비인두 9판 N | HPV+ = 구인두 8판 N | 둘 다(-) = Table 7 (N1/N2/N3)',
+      nRule: 'EBV+ = 비인두 9판 N | HPV+ = 구인두 9판 N(iENE·pN1a/b·pN2·pN3) | 둘 다(-) = Table 7',
       stageIV: 'EBV+/HPV+는 M1 전용 IV기 | 둘 다(-)는 T0N2=IVA, T0N3=IVB, M1=IVC',
       txParadigm: '경부절제 또는 RT/CCRT (EBV→비인두 표적 / HPV→구인두 표적, 전점막조사 지양)'
     },
     logic: [
       '원발부위불명 경부전이 편평상피암(CUP)은 육안·영상·편도절제·설근부 생검에서도 원발이 안 보이지만(T0), 림프절 조직의 EBV(EBER)와 HPV(p16 + HPV 특이검사) 결과가 숨은 원발 부위를 지시합니다.',
-      'EBV(+)이면 비인두암(AJCC 9판) 체계로, HPV(+)이면 p16(+) 구인두암(AJCC 8판) 체계로, 둘 다 음성이면 표준 경부림프절 체계(Table 7: T0N1=III, T0N2=IVA, T0N3=IVB, M1=IVC)로 병기를 나눕니다.',
+      'EBV(+)이면 비인두암(AJCC 9판) 체계로, HPV(+)이면 p16(+) 구인두암(AJCC 9판, 2026년 1월 발효: iENE 1단계↑ · pN1a/b·pN2·pN3) 체계로, 둘 다 음성이면 표준 경부림프절 체계(Table 7: T0N1=III, T0N2=IVA, T0N3=IVB, M1=IVC)로 병기를 나눕니다.',
       '방사선 조사 범위를 정할 때 불필요한 전점막조사(total mucosal irradiation)를 피하고, HPV+면 구인두, EBV+면 비인두만 표적 조사해 독성을 줄입니다(NCCN OCC-A).'
     ],
     tTable: [
       ['EBV(+) CUP', '비인두암 AJCC 9판 T0 기준 적용 (T0 N1=IB, T0 N2=II, T0 N3=III, M1a=IVA, M1b=IVB)'],
-      ['HPV(+) CUP', '구인두암 p16(+) AJCC 8판 T0 기준 적용 (cT0 N1=I, cT0 N2=II, cT0 N3=III, M1=IV)'],
+      ['HPV(+) CUP', '구인두암 p16(+) AJCC 9판(2026) T0 기준 적용 (cT0 cN1=I, cN2=II, cN3=III [iENE 1단계↑]; pN1a/b=I, pN2/pN3=II, M1=IV)'],
       ['EBV(-) / HPV(-)', 'NCCN Table 7 (ST-16) 적용 (T0 N1=III, T0 N2=IVA, T0 N3=IVB, M1=IVC)']
     ],
-    nNote: '반드시 p16 단독이 아닌 HPV 특이 검사(ISH/PCR)로 HPV 양성을 확정하며, 낭성 경부 림프절은 영상유도 침생검(US/CT-guided)이 진단율이 높습니다.',
+    nNote: '반드시 p16 단독이 아닌 HPV 특이 검사(ISH/PCR)로 HPV 양성을 확정하며(NCCN 2026: p16+/HPV+ 일치 확인 권장), 낭성 경부 림프절은 영상유도 침생검(US/CT-guided)이 진단율이 높습니다.',
     stageTable: [
       ['EBV(+) T0', 'N1: Stage IB | N2: Stage II | N3: Stage III | M1a: IVA | M1b: IVB'],
-      ['HPV(+) cT0', 'cN1: Stage I | cN2: Stage II | cN3: Stage III | M1: Stage IV'],
+      ['HPV(+) T0 (AJCC 9판)', 'cN1: I | cN2: II | cN3: III (iENE 1단계↑) | pN1a/b: I | pN2/pN3: II | M1: IV'],
       ['EBV(-)/HPV(-) T0', 'N1: Stage III | N2: Stage IVA | N3: Stage IVB | M1: Stage IVC']
     ],
     txTable: [
@@ -857,7 +922,7 @@ const ENT_CANCERS = [
       extraLabel: '바이러스 상태 (EBV / HPV)',
       extras: [
         { id: 'ebv', label: 'EBV(+) → 비인두 9판' },
-        { id: 'hpv', label: 'HPV(+) → 구인두 p16+ 8판' },
+        { id: 'hpv', label: 'HPV(+) → 구인두 p16+ 9판(2026)' },
         { id: 'neg', label: 'EBV(-)/HPV(-) → Table 7' }
       ],
       compute: (T, N, M, ex) => {
@@ -869,9 +934,9 @@ const ENT_CANCERS = [
         }
         if (T === 'HPV(+)' || ex === 'hpv') {
           if (M !== 'M0') return { st: 'HPV+ Stage IV (M1)', tx: '전신항암/면역치료 (Pembrolizumab 기반)' };
-          if (N === 'N3') return { st: 'HPV+ Stage III (OPX 8판)', tx: 'CCRT 선호 (구인두 표적)' };
-          if (N === 'N2') return { st: 'HPV+ Stage II (OPX 8판)', tx: 'CCRT 또는 경부절제+보조치료 (구인두 표적)' };
-          return { st: 'HPV+ Stage I (OPX 8판)', tx: '경부절제 또는 근치적 RT (구인두 표적)' };
+          if (N === 'N3') return { st: 'HPV+ Stage III (OPX 9판 cN3)', tx: 'CCRT 선호 (구인두 표적; pN3일 경우 Stage II)' };
+          if (N === 'N2') return { st: 'HPV+ Stage II (OPX 9판)', tx: 'CCRT 또는 경부절제+보조치료 (구인두 표적, PORT ≤6주)' };
+          return { st: 'HPV+ Stage I (OPX 9판)', tx: '경부절제 또는 근치적 RT (구인두 표적)' };
         }
         if (M !== 'M0') return { st: 'Non-viral Stage IVC (M1)', tx: '전신항암/면역치료' };
         if (N === 'N3') return { st: 'Non-viral Stage IVB (Table 7)', tx: 'CCRT(Cat 1) 또는 경부절제+보조 CCRT' };
@@ -923,8 +988,23 @@ const MATRIX_DEFS = {
   supraglottis: [STD_MATRIX],
   glottis: [STD_MATRIX],
   subglottis: [STD_MATRIX],
-  sinus: [STD_MATRIX],
-  salivary: [STD_MATRIX],
+  maxillary: [STD_MATRIX],
+  nasal_ethmoid: [STD_MATRIX],
+  salivary: [
+    {
+      title: '타액선암 AJCC 9판 (2026, 주·소타액선 통합 · M0 기준)',
+      cols: ['N0', 'N1 (1–3개, ENE-)', 'N2 (≥4개 or ENE+)'],
+      rows: [
+        { t: 'T1', cells: ['I', 'IIIA', 'IIIB'] },
+        { t: 'T2', cells: ['II', 'IIIA', 'IIIB'] },
+        { t: 'T3', cells: ['IIIA', 'IIIB', 'IIIB'] },
+        { t: 'T4a', cells: ['IIIA', 'IIIB', 'IIIB'] },
+        { t: 'T4b', cells: ['IIIA', 'IIIB', 'IIIB'] }
+      ],
+      m1: [{ m: 'M1', label: 'Any T · Any N · M1 = Stage IV (9판 M1 전용)' }],
+      caption: '9판: N3 폐지, 주·소타액선 통합(단, EPE→T3는 주타액선 전용). T4b는 절제불가로 근치적 RT 중심.'
+    }
+  ],
   npc: [
     {
       title: '비인두암 AJCC 9판 (2021, M0 기준)',
@@ -955,20 +1035,20 @@ const MATRIX_DEFS = {
         { t: 'T4', cells: ['III', 'III', 'III', 'III'] }
       ],
       m1: [{ m: 'M1', label: 'Any T · Any N · M1 = Stage IV' }],
-      caption: 'cN1: 동측 ≤6cm | cN2: 양측/반대측 ≤6cm | cN3: >6cm.'
+      caption: '9판 cN1: 동측 ≤6cm | cN2: 양측/반대측 ≤6cm | cN3: >6cm. 명확한 iENE(+) 시 1단계 상향(cN1→cN2, cN2→cN3).'
     },
     {
-      title: 'Pathological stage (pTNM, M0 기준)',
-      cols: ['pN0', 'pN1 (≤4개)', 'pN2 (≥5개)'],
+      title: 'Pathological stage (pTNM, AJCC 9판 2026 · M0 기준)',
+      cols: ['pN0', 'pN1a/b', 'pN2', 'pN3'],
       rows: [
-        { t: 'T0', cells: ['—', 'I', 'II'] },
-        { t: 'T1', cells: ['I', 'I', 'II'] },
-        { t: 'T2', cells: ['I', 'I', 'II'] },
-        { t: 'T3', cells: ['II', 'II', 'III'] },
-        { t: 'T4', cells: ['II', 'II', 'III'] }
+        { t: 'T0', cells: ['—', 'I', 'II', 'II'] },
+        { t: 'T1', cells: ['I', 'I', 'II', 'II'] },
+        { t: 'T2', cells: ['I', 'I', 'II', 'II'] },
+        { t: 'T3', cells: ['II', 'II', 'II', 'III'] },
+        { t: 'T4', cells: ['III', 'III', 'III', 'III'] }
       ],
       m1: [{ m: 'M1', label: 'Any T · Any N · M1 = Stage IV' }],
-      caption: '핵심 함정: T4 N0–1은 c=III vs p=II | T3 N2는 c=II vs p=III.'
+      caption: '9판 신설: pN1a(1개,ENE-) · pN1b(2–4개,ENE-) · pN2(>4개ENE- or 1–4개ENE+) · pN3(>4개+ENE+).'
     }
   ],
   melanoma: [
@@ -1052,7 +1132,7 @@ const MATRIX_DEFS = {
         { t: '둘다(-)', cells: ['III', 'IVA', 'IVB'] }
       ],
       m1: [{ m: 'M1', label: 'EBV+: M1a=IVA / M1b=IVB | HPV+: M1=IV | 둘다(-): M1=IVC' }],
-      caption: 'EBV+는 비인두 9판, HPV+는 구인두 8판, 둘다(-)는 NCCN Table 7 (ST-16) 기준.'
+      caption: 'EBV+는 비인두 9판, HPV+는 구인두 9판(2026: cN iENE 1단계↑ · pN1a/b·pN2·pN3), 둘다(-)는 NCCN Table 7 (ST-16) 기준.'
     }
   ]
 };
@@ -1136,7 +1216,7 @@ function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
       if (cleanN === 'N1' || (t === 'T3' && cleanN === 'N0')) return ['ccrt'];
       return ['ct', '→', 'ccrt'];
     case 'opx_pos':
-      if ((t === 'T0' || t === 'T1' || t === 'T2') && (cleanN === 'N0' || cleanN === 'N1')) return ['op', '/', 'rt'];
+      if ((t === 'T0' || t === 'T1' || t === 'T2') && (cleanN === 'N0' || cleanN === 'N1' || cleanN === 'N1a/b')) return ['op', '/', 'rt'];
       return ['ccrt', '/', 'op'];
     case 'opx_neg':
       if ((t === 'T1' || t === 'T2') && (cleanN === 'N0' || cleanN === 'N1')) return ['op', '/', 'rt'];
@@ -1162,7 +1242,11 @@ function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
       if (t === 'T4a') return ['op', '→', 'ccrt'];
       if (t === 'T4b') return ['ccrt'];
       return ['op', '→', 'rt'];
-    case 'sinus':
+    case 'maxillary':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T4b' || cleanN === 'N3') return ['ccrt'];
+      return ['op', '→', 'rt'];
+    case 'nasal_ethmoid':
       if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
       if (t === 'T4b' || cleanN === 'N3') return ['ccrt'];
       return ['op', '→', 'rt'];
@@ -1269,16 +1353,16 @@ const TN_VISUALS = {
       footer: '설근부암의 후두개 설측면 확장은 후두 침범(T4)이 아니라 T3.'
     },
     n: {
-      title: '2. N staging (구인두암 p16+ : cN vs pN)',
-      subtitle: '임상적(측성·6cm) vs 병리적(전이 LN 개수)',
-      cols: ['임상 cN', '병리 pN (개수)'],
+      title: '2. N staging (구인두암 p16+ : AJCC 9판 2026)',
+      subtitle: 'cN(iENE 1단계↑) vs pN(개수 × pENE)',
+      cols: ['임상 cN (v9)', '병리 pN (v9)'],
       rows: [
-        { label: '전이 없음', cells: [{ code: 'cN0', cls: 'tn-0' }, { code: 'pN0 (0개)', cls: 'tn-0' }] },
-        { label: '동측 ≤6 cm / 1–4개', cells: [{ code: 'cN1', cls: 'tn-1' }, { code: 'pN1 (≤4개)', cls: 'tn-1' }] },
-        { label: '양측·반대측 ≤6 cm / ≥5개', cells: [{ code: 'cN2', cls: 'tn-2' }, { code: 'pN2 (≥5개)', cls: 'tn-2' }] },
-        { label: '>6 cm (pN3 없음!)', cells: [{ code: 'cN3', cls: 'tn-3' }, { code: '—', cls: 'tn-0' }] }
+        { label: '0개', cells: [{ code: 'cN0', cls: 'tn-0' }, { code: 'pN0', cls: 'tn-0' }] },
+        { label: '동측≤6cm / 1–4개 ENE-', cells: [{ code: 'cN1', cls: 'tn-1' }, { code: 'pN1a(1)/1b(2–4)', cls: 'tn-1' }] },
+        { label: '양·반대/iENE↑ / >4ENE-·1–4ENE+', cells: [{ code: 'cN2', cls: 'tn-2' }, { code: 'pN2', cls: 'tn-2' }] },
+        { label: '>6cm·N2+iENE / >4개 AND ENE+', cells: [{ code: 'cN3', cls: 'tn-3' }, { code: 'pN3 (신설!)', cls: 'tn-4a' }] }
       ],
-      footer: 'AJCC 8판 p16+는 ENE가 N 병기를 올리지 않으며 pN3 카테고리가 없습니다.'
+      footer: 'AJCC 9판(2026): pN3 신설 및 cN에 명확한 영상학적 ENE(iENE) 1단계 상향 반영.'
     }
   },
   opx_neg: {
@@ -1361,39 +1445,65 @@ const TN_VISUALS = {
     },
     n: STD_N_VISUAL
   },
-  sinus: {
+  maxillary: {
     t: {
-      title: '1. T staging (비강·부비동암 비교)',
-      subtitle: '상악동 vs 비강·사골동 핵심 차이',
-      cols: ['상악동 (Maxillary)', '비강 · 사골동'],
+      title: '1. T staging (상악동암 · Maxillary)',
+      subtitle: '점막 → 골미란 → 후벽/안와저/사골 → 전안와/익돌판/사상판',
+      cols: ['핵심 침범 영역'],
       rows: [
-        { label: 'T1', cells: [{ code: '점막 국한 (골미란-)', cls: 'tn-1' }, { code: '1아부위 (골침범 무관)', cls: 'tn-1' }] },
-        { label: 'T2', cells: [{ code: '골미란(후벽·익돌판 외)', cls: 'tn-2' }, { code: '2아부위 / 인접복합체', cls: 'tn-2' }] },
-        { label: 'T3', cells: [{ code: '후벽·안와저/내벽·사골', cls: 'tn-3' }, { code: '안와저/내벽·사상판!', cls: 'tn-3' }] },
-        { label: 'T4a', cells: [{ code: '전안와·익돌판·사상판!', cls: 'tn-4a' }, { code: '전안와·피부·접형/전두', cls: 'tn-4a' }] },
-        { label: 'T4b', cells: [{ code: '안와첨·경막·뇌·사대', cls: 'tn-4b' }, { code: '안와첨·경막·뇌·사대', cls: 'tn-4b' }] }
+        { label: '점막 국한 (골미란 · 골파괴 없음)', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '골미란/파괴 (경구개·중비도 포함, 후벽·익돌판 제외)', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '후벽 골 · 피하조직 · 안와저/내벽 · 익돌와 · 사골동', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '전안와 · 볼 피부 · 익돌판 · 측두하와 · 사상판! · 접형/전두동', cells: [{ code: 'T4a', cls: 'tn-4a', note: '사상판=T4a' }] },
+        { label: '안와첨 · 경막 · 뇌 · 중두개와 · V2외 CN · 비인두 · 사대', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
       ],
-      footer: '핵심 차이: 사상판(cribriform plate) 침범은 비강·사골동=T3, 상악동=T4a.'
+      footer: '핵심 차이: 상악동암은 사상판 침범이 T4a (비강·사골동은 T3) · 익돌와=T3 vs 익돌판=T4a.'
+    },
+    n: STD_N_VISUAL
+  },
+  nasal_ethmoid: {
+    t: {
+      title: '1. T staging (비강·사골동암)',
+      subtitle: '골침범 무관 아부위 수 → 사상판/안와 → 전두개와/접형·전두',
+      cols: ['핵심 침범 영역'],
+      rows: [
+        { label: '1개 아부위 국한 (골침범 유무 무관)', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '2개 아부위 또는 인접 비사골 복합체 (골침범 무관)', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '안와 내벽/저 · 상악동 · 구개 · 사상판!', cells: [{ code: 'T3', cls: 'tn-3', note: '사상판=T3' }] },
+        { label: '전안와 · 코/볼 피부 · 최소 전두개와 · 익돌판 · 접형/전두동', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '안와첨 · 경막 · 뇌 · 중두개와 · V2외 CN · 비인두 · 사대', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: '핵심 차이: 얇은 골벽 특성상 T1/T2는 골침범 무관 · 사상판=T3 (상악동암은 T4a).'
     },
     n: STD_N_VISUAL
   },
   salivary: {
     t: {
-      title: '1. T staging (주타액선암)',
-      subtitle: '크기 × 실질외 침범 / 신경·골',
-      cols: ['실질 내 국한', '육안적 실질외 침범'],
+      title: '1. T staging (타액선암 AJCC 9판 주·소 통합)',
+      subtitle: '크기 × 주타액선 육안적 EPE / 침범 구조',
+      cols: ['실질 내 / 소타액선', '주타액선 육안적 EPE'],
       rows: [
         { label: '≤2 cm', cells: [{ code: 'T1', cls: 'tn-1' }, { code: 'T3', cls: 'tn-3' }] },
         { label: '>2–4 cm', cells: [{ code: 'T2', cls: 'tn-2' }, { code: 'T3', cls: 'tn-3' }] },
         { label: '>4 cm', cells: [{ code: 'T3', cls: 'tn-3' }, { code: 'T3', cls: 'tn-3' }] }
       ],
       banners: [
-        { code: 'T4a', cls: 'tn-4a', text: '피부 · 하악골 · 외이도 · 안면신경(CN VII) 침범' },
-        { code: 'T4b', cls: 'tn-4b', text: '두개저 · 익돌판 침범 · 경동맥(ICA) 감쌈' }
+        { code: 'T4a', cls: 'tn-4a', text: '피부 · 피질골 · 연골 · 실질장기 · 기관/식도 · 명명신경(CN VII 등)' },
+        { code: 'T4b', cls: 'tn-4b', text: 'ICA 감쌈 · 두개저 · 척추 · 두개내 · 안와첨 · 척추전 · 종격동 · 저작공간' }
       ],
-      footer: '현미경적 실질외 침범만으로는 T3가 아니며 임상적·육안적 침범 기준.'
+      footer: '9판: 소타액선 통합(EPE→T3는 주타액선 전용). 현미경적 EPE 제외.'
     },
-    n: STD_N_VISUAL
+    n: {
+      title: '2. N staging (타액선암 AJCC 9판 — N3 폐지)',
+      subtitle: '전이 림프절 개수 × ENE (iENE / pENE)',
+      cols: ['ENE(-)', 'ENE(+)'],
+      rows: [
+        { label: '0개 (pN0 최소 6개 검사)', cells: [{ code: 'N0', cls: 'tn-0' }, { code: '—', cls: 'tn-0' }] },
+        { label: '1–3개 전이 LN', cells: [{ code: 'N1', cls: 'tn-1' }, { code: 'N2', cls: 'tn-4a' }] },
+        { label: '≥4개 전이 LN', cells: [{ code: 'N2', cls: 'tn-2' }, { code: 'N2', cls: 'tn-4a' }] }
+      ],
+      footer: '9판 핵심: N3 폐지, Stage IV는 M1 전용(M0는 IIIA/IIIB).'
+    }
   },
   melanoma: {
     t: {
@@ -1503,7 +1613,7 @@ const TN_VISUALS = {
       cols: ['적용 병기 체계'],
       rows: [
         { label: 'EBV(+) (EBER ISH 양성)', cells: [{ code: '비인두 9판 T0', cls: 'tn-1' }] },
-        { label: 'HPV(+) (p16+ & HPV 특이검사+)', cells: [{ code: '구인두 p16+ T0', cls: 'tn-2' }] },
+        { label: 'HPV(+) (p16+ & HPV 특이검사+)', cells: [{ code: '구인두 p16+ 9판 T0', cls: 'tn-2' }] },
         { label: 'EBV(-) / HPV(-)', cells: [{ code: 'Table 7 (ST-16)', cls: 'tn-3' }] }
       ],
       footer: 'p16 양성만으로는 불충분하며 HPV 특이검사로 확진해야 함(NCCN OCC-1).'
