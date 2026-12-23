@@ -1,18 +1,6 @@
-let currentView = 'compare';
-let currentSiteId = 'opx_pos';
-let selectedCell = { mIdx: 0, t: 'T2', n: 'N1', m: 'M0', extra: null };
+let currentSiteId = 'oral';
+let selectedCell = { mIdx: 0, t: 'T1', n: 'N0', m: 'M0', extra: null };
 let currentDiagramStage = 'ALL';
-let currentDiagramView = 'axial';
-let quizScore = 0;
-const quizAnswered = new Set();
-
-function switchView(view) {
-  currentView = view;
-  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('view-' + view).classList.add('active');
-  document.getElementById('tab-' + view).classList.add('active');
-}
 
 function toggleTheme() {
   document.body.classList.toggle('light');
@@ -47,23 +35,21 @@ function tileClass(val) {
   return 'st-NEU';
 }
 
-function renderHeatmapHTML(cancerId, compact = false, activeSel = null) {
+function renderHeatmapHTML(cancerId, activeSel = null) {
   const defs = MATRIX_DEFS[cancerId] || [];
-  const toShow = compact ? [defs[0]] : defs;
-  return toShow.map((mat, mIdx) => {
-    const colCount = mat.cols.length + 1;
-    const gridStyle = `grid-template-columns: ${compact ? '42px' : '54px'} repeat(${mat.cols.length}, 1fr);`;
+  return defs.map((mat, mIdx) => {
+    const gridStyle = `grid-template-columns: 54px repeat(${mat.cols.length}, 1fr);`;
     const headHtml = `<div class="hm-head">T\\N</div>` + mat.cols.map(c => `<div class="hm-head">${c}</div>`).join('');
     const rowsHtml = mat.rows.map(r => {
       const cells = r.cells.map((val, cIdx) => {
         const rawN = mat.cols[cIdx].split(' ')[0];
         const isSel = activeSel && activeSel.m === 'M0' && activeSel.mIdx === mIdx && activeSel.t === r.t && activeSel.n === rawN;
-        const clickAttr = val === '—' ? '' : (compact ? `onclick="openSite('${cancerId}')"` : `onclick="selectMatrixCell(${mIdx}, '${r.t}', '${rawN}', 'M0')"`);
+        const clickAttr = val === '—' ? '' : `onclick="selectMatrixCell(${mIdx}, '${r.t}', '${rawN}', 'M0')"`;
         const txHtml = val === '—' ? '' : `<div class="tx-row">${renderTxSequence(getCellTxSeq(cancerId, r.t, rawN, 'M0', mIdx))}</div>`;
         let dispVal = val;
         if (cancerId === 'onb') dispVal = val === 'IA' ? 'A' : (val === 'II' ? 'B' : (val === 'III' ? 'C' : (val === 'IVB' ? 'D' : val)));
         else if (cancerId === 'eac' && val === 'IVA') dispVal = 'IV';
-        return `<div class="hm-tile ${tileClass(val)} ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><div>${dispVal}</div>${txHtml}</div>`;
+        return `<div class="hm-tile ${tileClass(val)} ${isSel ? 'selected' : ''}" ${clickAttr}><div>${dispVal}</div>${txHtml}</div>`;
       }).join('');
       return `<div class="hm-row-label">${r.t}</div>${cells}`;
     }).join('');
@@ -71,77 +57,20 @@ function renderHeatmapHTML(cancerId, compact = false, activeSel = null) {
     const m1Cols = `grid-template-columns: repeat(${mat.m1.length}, 1fr);`;
     const m1Html = mat.m1.map(item => {
       const isSel = activeSel && activeSel.m === item.m && activeSel.mIdx === mIdx;
-      const clickAttr = compact ? `onclick="openSite('${cancerId}')"` : `onclick="selectMatrixCell(${mIdx}, 'T1', 'N0', '${item.m}')"`;
+      const clickAttr = `onclick="selectMatrixCell(${mIdx}, 'T1', 'N0', '${item.m}')"`;
       const txHtml = `<span class="tx-row" style="margin-top:0;">${renderTxSequence(getCellTxSeq(cancerId, 'T1', 'N0', item.m, mIdx))}</span>`;
-      return `<div class="hm-m1-banner ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><span>${item.label}</span>${txHtml}</div>`;
+      return `<div class="hm-m1-banner ${isSel ? 'selected' : ''}" ${clickAttr}><span>${item.label}</span>${txHtml}</div>`;
     }).join('');
 
     return `
-      <div class="matrix-card" style="${compact ? 'padding:10px; margin-top:8px;' : ''}">
-        <div class="matrix-title" style="${compact ? 'font-size:0.84rem; margin-bottom:6px;' : ''}">
-          <span>${mat.title}</span>
-        </div>
+      <div class="matrix-card">
+        <div class="matrix-title"><span>${mat.title}</span></div>
         <div class="hm-grid" style="${gridStyle}">${headHtml}${rowsHtml}</div>
         <div class="hm-m1-row" style="${m1Cols}">${m1Html}</div>
         <div class="hm-caption">${mat.caption}</div>
       </div>
     `;
   }).join('');
-}
-
-// --- Compare View ---
-function initCompareSelectors() {
-  const ids = ['cmp1', 'cmp2', 'cmp3'];
-  const defaults = ['opx_pos', 'opx_neg', 'npc'];
-  ids.forEach((selId, idx) => {
-    const sel = document.getElementById(selId);
-    sel.innerHTML = ENT_CANCERS.map(c => `<option value="${c.id}">${c.name} (${c.edition})</option>`).join('');
-    sel.value = defaults[idx];
-  });
-  renderCompareCols();
-  renderMatrix();
-  renderFiveNSystemsCompare();
-  const leg = document.getElementById('compareTxLegend');
-  if (leg) leg.innerHTML = renderTxLegendHTML();
-}
-
-function applyPreset(a, b, c) {
-  document.getElementById('cmp1').value = a;
-  document.getElementById('cmp2').value = b;
-  document.getElementById('cmp3').value = c;
-  renderCompareCols();
-}
-
-function renderCompareCols() {
-  const picks = ['cmp1', 'cmp2', 'cmp3'].map(id => {
-    const val = document.getElementById(id).value;
-    return ENT_CANCERS.find(c => c.id === val);
-  });
-  document.getElementById('compareCols').innerHTML = picks.map(c => `
-    <div class="compare-col">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <h3>${c.name}</h3>
-        <span class="pill pill-accent">${c.edition}</span>
-      </div>
-      <div style="font-size:0.78rem; color:var(--muted);">${c.en}</div>
-      ${renderHeatmapHTML(c.id, true)}
-      <div class="compare-block">
-        <strong>왜 이렇게 설계됐는가 (핵심 논리)</strong>
-        <div class="blind-target">${c.logic[0]}</div>
-      </div>
-      <div class="compare-block">
-        <strong>T · N 기준 요약</strong>
-        <div class="blind-target">• T: ${c.summaryAxis.tRule}<br>• N: ${c.summaryAxis.nRule}</div>
-      </div>
-      <div class="compare-block">
-        <strong>NCCN 2026 치료 패러다임</strong>
-        <div class="blind-target">${c.summaryAxis.txParadigm}</div>
-      </div>
-      <div style="margin-top:10px;">
-        <button class="ctrl-btn" style="width:100%;" onclick="openSite('${c.id}')">${c.name} 상세 &amp; 타일 클릭 학습 →</button>
-      </div>
-    </div>
-  `).join('');
 }
 
 function renderTNCard(spec) {
@@ -170,40 +99,9 @@ function renderTNCard(spec) {
     </div>`;
 }
 
-function renderFiveNSystemsCompare() {
-  const el = document.getElementById('fiveNCompare');
-  if (!el) return;
-  const cards = [
-    TN_VISUALS.oral.n,
-    TN_VISUALS.npc.n,
-    TN_VISUALS.opx_pos.n,
-    TN_VISUALS.thyroid.n,
-    TN_VISUALS.eac.n
-  ];
-  el.innerHTML = `<div class="n-compare-grid">${cards.map(c => renderTNCard(c)).join('')}</div>`;
-}
-
-function renderMatrix() {
-  const q = (document.getElementById('matrixFilter').value || '').toLowerCase();
-  const rows = ENT_CANCERS.filter(c =>
-    !q || (c.name + c.en + c.summaryAxis.tRule + c.summaryAxis.nRule + c.summaryAxis.stageIV + c.summaryAxis.txParadigm).toLowerCase().includes(q)
-  );
-  document.getElementById('matrixBody').innerHTML = rows.map(c => `
-    <tr class="clickable-row" onclick="openSite('${c.id}')">
-      <td><strong>${c.name}</strong><br><span style="font-size:0.76rem; color:var(--muted);">${c.edition}</span></td>
-      <td class="blind-target">${c.summaryAxis.tRule}</td>
-      <td class="blind-target">${c.summaryAxis.nRule}</td>
-      <td class="blind-target">${c.summaryAxis.stageIV}</td>
-      <td class="blind-target">${c.summaryAxis.txParadigm}</td>
-    </tr>
-  `).join('');
-}
-
-// --- Detail View ---
 function openSite(id) {
   currentSiteId = id;
   currentDiagramStage = 'ALL';
-  currentDiagramView = 'axial';
   const c = ENT_CANCERS.find(x => x.id === id);
   const defMat = MATRIX_DEFS[id][0];
   const initT = (id === 'npc' || id === 'opx_pos') ? 'T1' : defMat.rows[0].t;
@@ -214,7 +112,7 @@ function openSite(id) {
     m: 'M0',
     extra: c.calc.extras[0].id
   };
-  switchView('detail');
+  if (history.replaceState) history.replaceState(null, '', '#site=' + id);
   renderSiteChips();
   renderSiteDetail();
 }
@@ -222,13 +120,7 @@ function openSite(id) {
 function setDiagramStage(stage) {
   currentDiagramStage = stage;
   const box = document.getElementById('detailAtlasBox');
-  if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
-}
-
-function setDiagramView(variant) {
-  currentDiagramView = variant;
-  const box = document.getElementById('detailAtlasBox');
-  if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
+  if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage);
 }
 
 function renderSiteChips() {
@@ -249,12 +141,11 @@ function selectMatrixCell(mIdx, t, n, m) {
   }
   selectedCell = { mIdx, t, n, m, extra };
   renderMatrixSection();
-  // Bidirectional sync with anatomy atlas overlay
   if (m === 'M0') {
     currentDiagramStage = (currentSiteId === 'onb') ? (t === 'A' ? 'T1' : (t === 'B' ? 'T2' : 'T3')) :
       (currentSiteId === 'cup' ? (t === 'EBV(+)' ? 'T1' : (t === 'HPV(+)' ? 'T2' : 'T3')) : t);
     const box = document.getElementById('detailAtlasBox');
-    if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
+    if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage);
   }
 }
 
@@ -269,7 +160,7 @@ function renderMatrixSection() {
   const res = c.calc.compute(selectedCell.t, cleanN, selectedCell.m, exVal);
 
   matArea.innerHTML = `
-    <div class="matrices-stack">${renderHeatmapHTML(currentSiteId, false, selectedCell)}</div>
+    <div class="matrices-stack">${renderHeatmapHTML(currentSiteId, selectedCell)}</div>
     <div class="tx-panel">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
         <div style="font-size:1.05rem; font-weight:800; color:var(--accent);">
@@ -356,40 +247,14 @@ function renderSiteDetail() {
   renderMatrixSection();
 }
 
-// --- Quiz View ---
-function renderQuiz() {
-  document.getElementById('quizList').innerHTML = CROSS_QUIZ.map((item, idx) => `
-    <div class="quiz-card" id="qc-${idx}">
-      <div class="quiz-q">${item.q}</div>
-      <div class="quiz-opts">
-        ${item.opts.map((o, oi) => `<button class="quiz-opt" onclick="answerQuiz(${idx}, ${oi}, this)">${o}</button>`).join('')}
-      </div>
-      <div class="quiz-exp" id="qexp-${idx}"><strong>논리 해설:</strong> ${item.exp}</div>
-    </div>
-  `).join('');
-}
-
-function answerQuiz(qIdx, oIdx, btn) {
-  if (quizAnswered.has(qIdx)) return;
-  quizAnswered.add(qIdx);
-  const item = CROSS_QUIZ[qIdx];
-  const btns = document.querySelectorAll(`#qc-${qIdx} .quiz-opt`);
-  btns[item.ans].classList.add('correct');
-  if (oIdx === item.ans) quizScore++;
-  else btn.classList.add('wrong');
-  document.getElementById(`qexp-${qIdx}`).classList.add('show');
-  document.getElementById('quizScore').textContent = `점수: ${quizScore} / ${CROSS_QUIZ.length}`;
-}
-
 window.addEventListener('DOMContentLoaded', () => {
-  initCompareSelectors();
-  renderSiteChips();
-  renderSiteDetail();
-  renderQuiz();
-
   const h = window.location.hash;
   if (h && h.startsWith('#site=')) {
     const id = h.replace('#site=', '').trim();
-    if (ENT_CANCERS.some(c => c.id === id)) openSite(id);
+    if (ENT_CANCERS.some(c => c.id === id)) {
+      openSite(id);
+      return;
+    }
   }
+  openSite('oral');
 });
