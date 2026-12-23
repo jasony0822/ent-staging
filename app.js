@@ -29,7 +29,8 @@ function tileClass(val) {
   if (val === 'I' || val === 'IA') return 'st-IA';
   if (val === 'IB') return 'st-IB';
   if (val === 'II') return 'st-II';
-  if (val === 'III') return 'st-III';
+  if (val === 'III' || val === 'IIIA') return 'st-IIIA';
+  if (val === 'IIIB') return 'st-IIIB';
   if (val === 'IVA') return 'st-IVA';
   if (val === 'IVB') return 'st-IVB';
   return 'st-NEU';
@@ -134,11 +135,13 @@ function selectMatrixCell(mIdx, t, n, m) {
   let extra = document.getElementById('detailExtra') ? document.getElementById('detailExtra').value : c.calc.extras[0].id;
   if (currentSiteId === 'opx_pos') {
     if (mIdx === 0) extra = 'clin';
-    else extra = n === 'pN2' ? 'path_gt4' : 'path_le4';
+    else extra = n === 'pN3' ? 'path_n3' : (n === 'pN2' ? 'path_n2' : 'path_n1');
   } else if (currentSiteId === 'thyroid') {
     const mat = MATRIX_DEFS.thyroid[mIdx];
     if (mat && mat.extraId) extra = mat.extraId;
   }
+  const extraSel = document.getElementById('detailExtra');
+  if (extraSel && extra) extraSel.value = extra;
   selectedCell = { mIdx, t, n, m, extra };
   renderMatrixSection();
   if (m === 'M0') {
@@ -168,7 +171,7 @@ function renderMatrixSection() {
         </div>
         <span class="pill">타일을 클릭해 병기와 치료를 바로 확인하세요</span>
       </div>
-      <div style="margin-top:8px; font-size:0.93rem;"><strong>NCCN v1.2026 권고 치료:</strong> ${res.tx}</div>
+      <div style="margin-top:8px; font-size:0.93rem;"><strong>NCCN 2026 (v3.2026 반영) 권고 치료:</strong> ${res.tx}</div>
     </div>
   `;
 }
@@ -221,7 +224,7 @@ function renderSiteDetail() {
     </div>
 
     <div class="card">
-      <div class="sec-title">T · N 세부 정의 &amp; NCCN v1.2026 치료 원칙</div>
+      <div class="sec-title">T · N 세부 정의 &amp; NCCN 2026 (v3.2026 반영) 치료 원칙</div>
       <div class="table-wrap">
         <table>
           <thead><tr><th style="width:110px;">구분</th><th>정의 (${c.edition})</th></tr></thead>
