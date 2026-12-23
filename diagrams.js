@@ -218,26 +218,49 @@ const ANAT_VIEWS = {
       { stage: 'T4b', shape: 'rect', x: 498, y: 740, width: 26, height: 155, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전근막', desc: '척추전근막/경동맥/종격동 침범' }
     ]
   },
-  sinus_sag: {
-    image: 'assets/anat_sagittal.jpg',
-    title: '시상면 (Sagittal) — 비강(T1/2) · 사상판(T3/4a) · 경막/뇌(T4b)',
+  maxillary_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '상악동암 횡단면 (Axial) — 점막(T1) · 후벽/익돌와(T3) · 익돌판/측두하와(T4a)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 318, cy: 452, rx: 68, ry: 34, lx: 18, ly: 468, anchor: 'start', text: 'T1: 1아부위 / 점막', desc: '상악동 점막(골미란 없음) / 비강·사골 1개 아부위' },
-      { stage: 'T2', shape: 'rect', x: 282, y: 506, width: 112, height: 24, rx: 6, lx: 18, ly: 530, anchor: 'start', text: 'T2: 골미란 / 2아부위', desc: '상악동 골미란(경구개/중비도) / 비강·사골 2개 아부위' },
-      { stage: 'T3', shape: 'rect', x: 348, y: 386, width: 66, height: 38, rx: 8, lx: 18, ly: 392, anchor: 'start', text: 'T3: 사상판(비강/사골)', desc: '비강/사골: 사상판·안와내벽/저·구개' },
-      { stage: 'T4a', shape: 'ellipse', cx: 282, cy: 330, rx: 28, ry: 40, lx: 18, ly: 316, anchor: 'start', text: 'T4a: 전두동·접형동', desc: '전안와, 피부, 익돌판, 전두동/접형동, 사상판(상악동)' },
-      { stage: 'T4b', shape: 'ellipse', cx: 456, cy: 312, rx: 110, ry: 62, lx: 980, ly: 292, anchor: 'end', text: 'T4b: 안와첨·경막·뇌', desc: '안와첨, 경막, 뇌, 중두개와, V2외 뇌신경, 비인두, 사대' }
+      { stage: 'T1', shape: 'ellipse', cx: 362, cy: 290, rx: 38, ry: 34, lx: 18, ly: 222, anchor: 'start', text: 'T1: 상악동 점막 국한', desc: '상악동 점막에 국한 (골미란·파괴 없음)' },
+      { stage: 'T2', shape: 'ellipse', cx: 638, cy: 290, rx: 56, ry: 50, lx: 980, ly: 256, anchor: 'end', text: 'T2: 골미란(후벽·익돌판 외)', desc: '경구개/중비도 포함 골미란·파괴 (후벽·익돌판 제외)' },
+      { stage: 'T3', shape: 'rect', x: 300, y: 334, width: 112, height: 28, rx: 6, lx: 18, ly: 312, anchor: 'start', text: 'T3: 후벽 골·익돌와·사골', desc: '후벽 골, 피하조직, 안와저/내벽, 익돌와, 사골동 침범' },
+      { stage: 'T4a', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 392, anchor: 'start', text: 'T4a: 익돌판·측두하와', desc: '전안와, 볼 피부, 익돌판, 측두하와, 사상판(T4a!), 접형/전두동' },
+      { stage: 'T4a', shape: 'ellipse', cx: 292, cy: 364, rx: 34, ry: 30, lx: 18, ly: 454, anchor: 'start', text: 'T4a: 볼 피부·전안와', desc: '볼 피부 및 전안와 내용물 침범' },
+      { stage: 'T4b', shape: 'ellipse', cx: 500, cy: 472, rx: 78, ry: 56, lx: 980, ly: 472, anchor: 'end', text: 'T4b: 비인두·사대·경막', desc: '안와첨, 경막, 뇌, 중두개와, V2 외 뇌신경, 비인두, 사대' }
     ]
   },
-  sinus_ax: {
-    image: 'assets/anat_axial.jpg',
-    title: '횡단면 (Axial) — 상악동 점막(T1) · 후벽(T3) · 익돌판(T4a)',
+  maxillary_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '상악동암 시상면 (Sagittal) — 경구개(T2) · 사상판(T4a!) · 경막/뇌(T4b)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 362, cy: 290, rx: 40, ry: 36, lx: 18, ly: 238, anchor: 'start', text: 'T1: 상악동 점막', desc: '상악동 점막 국한 (골미란 없음)' },
-      { stage: 'T2', shape: 'ellipse', cx: 638, cy: 290, rx: 56, ry: 50, lx: 980, ly: 256, anchor: 'end', text: 'T2: 골미란(후벽제외)', desc: '후벽/익돌판 제외 골미란' },
-      { stage: 'T3', shape: 'rect', x: 300, y: 335, width: 112, height: 26, rx: 6, lx: 18, ly: 318, anchor: 'start', text: 'T3: 상악동 후벽/익돌와', desc: '후벽 골, 안와저/내벽, 익돌와, 사골동' },
-      { stage: 'T4a', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 392, anchor: 'start', text: 'T4a: 익돌판·측두하와', desc: '익돌판, 측두하와, 전안와, 볼 피부' },
-      { stage: 'T4b', shape: 'ellipse', cx: 500, cy: 472, rx: 78, ry: 56, lx: 980, ly: 472, anchor: 'end', text: 'T4b: 비인두·사대', desc: '비인두, 사대, 안와첨, 경막, 뇌 침범' }
+      { stage: 'T2', shape: 'rect', x: 282, y: 506, width: 114, height: 26, rx: 6, lx: 18, ly: 528, anchor: 'start', text: 'T2: 경구개/치조골 미란', desc: '후벽·익돌판 제외한 골미란/파괴(경구개·중비도 포함)' },
+      { stage: 'T3', shape: 'rect', x: 344, y: 408, width: 70, height: 34, rx: 8, lx: 18, ly: 432, anchor: 'start', text: 'T3: 사골동·안와저/내벽', desc: '상악동 후벽, 안와저/내벽, 익돌와, 사골동 침범' },
+      { stage: 'T4a', shape: 'rect', x: 348, y: 376, width: 68, height: 26, rx: 6, lx: 18, ly: 366, anchor: 'start', text: 'T4a: 사상판(상악동!)', desc: '주의: 사상판 침범은 비강·사골동=T3, 상악동=T4a!' },
+      { stage: 'T4a', shape: 'ellipse', cx: 282, cy: 330, rx: 28, ry: 38, lx: 18, ly: 306, anchor: 'start', text: 'T4a: 전두동·접형동', desc: '전두동·접형동·익돌판·측두하와·전안와 침범' },
+      { stage: 'T4b', shape: 'ellipse', cx: 456, cy: 312, rx: 110, ry: 62, lx: 980, ly: 292, anchor: 'end', text: 'T4b: 안와첨·경막·뇌', desc: '안와첨, 경막, 뇌, 중두개와, V2 외 뇌신경, 비인두, 사대' }
+    ]
+  },
+  nasal_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '비강·사골동암 시상면 (Sagittal) — 아부위(T1/2) · 사상판(T3!) · 전두개와/접형동(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 318, cy: 456, rx: 56, ry: 30, lx: 18, ly: 468, anchor: 'start', text: 'T1: 1개 아부위(골무관)', desc: '1개 아부위 국한 (골침범 유무 무관)' },
+      { stage: 'T2', shape: 'rect', x: 274, y: 422, width: 120, height: 64, rx: 12, lx: 18, ly: 530, anchor: 'start', text: 'T2: 2아부위·비사골복합', desc: '2개 아부위 또는 인접 비사골 영역 확장 (골침범 유무 무관)' },
+      { stage: 'T3', shape: 'rect', x: 348, y: 382, width: 68, height: 34, rx: 8, lx: 18, ly: 384, anchor: 'start', text: 'T3: 사상판(비강·사골!)', desc: '주의: 사상판 침범은 비강·사골동=T3 (상악동은 T4a)' },
+      { stage: 'T4a', shape: 'ellipse', cx: 282, cy: 326, rx: 30, ry: 40, lx: 18, ly: 314, anchor: 'start', text: 'T4a: 전두·접형·최소ACF', desc: '전안와, 코/볼 피부, 최소 전두개와, 익돌판, 접형동/전두동' },
+      { stage: 'T4b', shape: 'ellipse', cx: 456, cy: 312, rx: 110, ry: 62, lx: 980, ly: 292, anchor: 'end', text: 'T4b: 안와첨·경막·뇌', desc: '안와첨, 경막, 뇌, 중두개와, V2 외 뇌신경, 비인두, 사대' }
+    ]
+  },
+  nasal_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '비강·사골동암 횡단면 (Axial) — 비강(T1/2) · 상악동(T3) · 익돌판(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'rect', x: 454, y: 185, width: 92, height: 150, rx: 18, lx: 500, ly: 32, anchor: 'middle', text: 'T1: 1아부위 국한', desc: '비강·사골 1개 아부위 국한 (골침범 유무 무관)' },
+      { stage: 'T2', shape: 'rect', x: 432, y: 175, width: 136, height: 205, rx: 22, lx: 980, ly: 206, anchor: 'end', text: 'T2: 2개 아부위 확장', desc: '2개 아부위 또는 인접 비사골 영역 침범' },
+      { stage: 'T3', shape: 'ellipse', cx: 362, cy: 290, rx: 52, ry: 48, lx: 18, ly: 256, anchor: 'start', text: 'T3: 상악동·안와내벽/저', desc: '안와 내벽/저, 상악동, 구개, 사상판 침범' },
+      { stage: 'T4a', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 392, anchor: 'start', text: 'T4a: 익돌판·코/볼피부', desc: '전안와, 코/볼 피부, 최소 전두개와, 익돌판, 접형/전두동' },
+      { stage: 'T4b', shape: 'ellipse', cx: 500, cy: 472, rx: 78, ry: 56, lx: 980, ly: 472, anchor: 'end', text: 'T4b: 비인두·사대·뇌', desc: '안와첨, 경막, 뇌, 중두개와, V2 외 뇌신경, 비인두, 사대' }
     ]
   },
   salivary_ax: {
@@ -252,10 +275,10 @@ const ANAT_VIEWS = {
   },
   salivary_cor: {
     image: 'assets/anat_coronal.jpg',
-    title: '관상면 (Coronal) — 경부 림프절(N1~N3) 배액 경로',
+    title: '관상면 (Coronal) — 경부 림프절(9판: N1 1–3개 · N2 ≥4개/ENE+)',
     regions: [
-      { stage: 'T3', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 18, ly: 340, anchor: 'start', text: '경부 LN (Level II~IV)', desc: '고등급·T3~4·N+ 시 경부절제 및 PORT 필수' },
-      { stage: 'T4b', shape: 'rect', x: 690, y: 270, width: 65, height: 550, rx: 22, lx: 980, ly: 340, anchor: 'end', text: '반대측/양측 LN (N2c)', desc: 'ENE(+) 시 N3b 승급' }
+      { stage: 'T3', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 18, ly: 340, anchor: 'start', text: 'N1: 1–3개 ENE- (Level II–IV)', desc: 'AJCC 9판(2026): pN0 최소 6개 LN 검사; N1 = 1–3개 ENE-' },
+      { stage: 'T4b', shape: 'rect', x: 690, y: 270, width: 65, height: 550, rx: 22, lx: 980, ly: 340, anchor: 'end', text: 'N2: ≥4개 or ENE+ (N3 폐지)', desc: 'AJCC 9판(2026): N3 폐지! ≥4개 또는 iENE/pENE+ 시 N2 (Stage IIIB)' }
     ]
   },
   melanoma_sag: {
@@ -299,7 +322,7 @@ const ANAT_VIEWS = {
     title: '시상면 (Sagittal) — 바이러스별 숨은 원발 표적 부위',
     regions: [
       { stage: 'T1', shape: 'ellipse', cx: 462, cy: 492, rx: 40, ry: 36, lx: 980, ly: 492, anchor: 'end', text: 'EBV(+): 비인두 표적', desc: 'EBV+ CUP는 비인두암 9판 체계 및 비인두 표적 RT' },
-      { stage: 'T2', shape: 'ellipse', cx: 458, cy: 598, rx: 40, ry: 42, lx: 980, ly: 604, anchor: 'end', text: 'HPV(+): 구인두 표적', desc: 'HPV+ CUP는 구인두 p16+ 8판 체계 및 구인두 표적 RT (전점막조사 지양)' }
+      { stage: 'T2', shape: 'ellipse', cx: 458, cy: 598, rx: 40, ry: 42, lx: 980, ly: 604, anchor: 'end', text: 'HPV(+): 구인두 표적', desc: 'HPV+ CUP는 구인두 p16+ 9판(2026) 체계 및 구인두 표적 RT (전점막조사 지양)' }
     ]
   },
   cup_cor: {
@@ -343,7 +366,8 @@ const DUAL_VIEW_MAP = {
   supraglottis: { stages: ['T1','T2','T3','T4a','T4b'], views: ['supra_cor', 'supra_sag'] },
   glottis:      { stages: ['T1','T2','T3','T4a','T4b'], views: ['glot_cor', 'glot_sag'] },
   subglottis:   { stages: ['T1','T2','T3','T4a','T4b'], views: ['subglot_cor', 'subglot_sag'] },
-  sinus:    { stages: ['T1','T2','T3','T4a','T4b'], views: ['sinus_sag', 'sinus_ax'] },
+  maxillary:     { stages: ['T1','T2','T3','T4a','T4b'], views: ['maxillary_ax', 'maxillary_sag'] },
+  nasal_ethmoid: { stages: ['T1','T2','T3','T4a','T4b'], views: ['nasal_sag', 'nasal_ax'] },
   salivary: { stages: ['T1','T2','T3','T4a','T4b'], views: ['salivary_ax', 'salivary_cor'] },
   melanoma: { stages: ['T3','T4a','T4b'],           views: ['melanoma_sag', 'melanoma_ax'] },
   thyroid:  { stages: ['T1','T2','T3a','T3b','T4a','T4b','N1a','N1b'], views: ['thyroid_cor', 'thyroid_sag'] },
