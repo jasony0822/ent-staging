@@ -589,6 +589,182 @@ const ENT_CANCERS = [
         return { st: 'Stage IVA', tx: '완전 절제 가능 시 수술 + 보조 EBRT/전신치료 + BRAF 검사' };
       }
     }
+  },
+  {
+    id: 'onb',
+    name: '후각신경모세포종',
+    en: 'Olfactory Neuroblastoma (Esthesioneuroblastoma)',
+    edition: 'Mod. Kadish · Dulguerov · Hyams',
+    summaryAxis: {
+      tRule: '후열 기원 → 비강(A) / 부비동(B) / 두개저·안와·두개내(C) / 전이(D)',
+      nRule: 'Morita 수정 Kadish D = 경부 LN 또는 원격전이 (Dulguerov N0/N1)',
+      stageIV: 'Stage C(두개저/안와), Stage D(경부/원격전이) — 다학제 치료 필수',
+      txParadigm: 'A/B: 수술→RT | C·고등급(Hyams III–IV): 유도항암/수술→RT/CCRT'
+    },
+    logic: [
+      '후각신경모세포종(ONB)은 상비강 후열(olfactory cleft)의 후각상피에서 기원하는 희귀 신경외배엽 종양으로, AJCC 대신 Modified Kadish(A/B/C/D)와 Dulguerov(T1–T4) 병기를 함께 사용합니다.',
+      '크기보다 "비강 내 국한(A) → 부비동 확장(B) → 사상판·전두개저·안와·두개내 돌파(C)"라는 수직 해부학 장벽 돌파 여부가 수술 범위(내시경 vs 두개안면절제술)와 예후를 결정합니다.',
+      '예후는 병기뿐 아니라 조직학적 분화도(Hyams Grade I–IV)가 크게 좌우하므로, Kadish C 또는 고등급(Hyams III–IV)에서는 수술+PORT 외에 유도/동시 항암화학요법을 결합합니다.'
+    ],
+    tTable: [
+      ['Kadish A (T1)', '비강 내에 국한 (Dulguerov T1: 비강 ± 사골동 침범, 최상부 사골봉소 제외)'],
+      ['Kadish B (T2)', '비강 및 부비동으로 확장 (Dulguerov T2: 접형동 포함 부비동 ± 사상판 미란)'],
+      ['Kadish C (T3/T4)', '비강·부비동을 넘어 안와, 두개저(사상판 돌파), 두개내 침범 (Dulguerov T3: 안와/전두개와 침범·경막외 / T4: 뇌실질)'],
+      ['Kadish D (Morita)', '경부 림프절 전이 또는 원격전이 동반 (Dulguerov N1 / M1)'],
+      ['Hyams Grade', 'I–II (저등급: 로제트 뚜렷, 유사분열·괴사 적음) vs III–IV (고등급: 괴사·다형성·유사분열↑ → 재발/전이 위험↑)']
+    ],
+    nNote: 'Morita 수정 Kadish 분류에서 경부 림프절 전이 또는 원격전이가 있으면 모두 Stage D로 분류됩니다. 진단 시 경부 전이는 약 5~10%이지만 지연성 재발이 20%까지 보고됩니다.',
+    stageTable: [
+      ['Modified Kadish A', '비강 국한 (M0, N0) — 5년 생존율 양호'],
+      ['Modified Kadish B', '비강 + 부비동 (M0, N0)'],
+      ['Modified Kadish C', '안와, 두개저, 경막, 뇌실질 등 비부비동 외 침범 (M0, N0)'],
+      ['Modified Kadish D', '경부 림프절 전이(N+) 또는 원격전이(M1)']
+    ],
+    txTable: [
+      ['Kadish A / B (Hyams I–II)', '내시경적 두개저 절제술(또는 두개안면절제술) + 보조 RT(PORT) [일부 T1 완전절제 저등급은 관찰 Cat 2B]'],
+      ['Kadish C 또는 Hyams III–IV', '다학제 병합치료 필수: 수술(내시경/개방 CFR) + 보조 RT/CCRT 또는 유도항암(VIP/EP 등) → 수술 → RT'],
+      ['Kadish D (경부/원격전이)', '수술(±경부절제) + 보조 RT/CCRT 및/또는 전신항암(Cisplatin/Etoposide 기반 등)']
+    ],
+    traps: [
+      { title: 'Kadish C에서 항암 단독 금지', desc: '두개내 침범이 있는 Kadish C도 항암 단독이 아니라 절제(CFR/내시경)+PORT(±유도/보조 항암) 다학제 치료가 원칙입니다.' },
+      { title: 'Hyams Grade의 임상적 의미', desc: '같은 Kadish 병기라도 Hyams III–IV(고등급)는 경부/원격 재발이 높아 전신치료 추가 근거가 됩니다.' }
+    ],
+    calc: {
+      extraLabel: 'Hyams 조직등급',
+      extras: [
+        { id: 'low', label: '저등급 (Hyams I–II)' },
+        { id: 'high', label: '고등급 (Hyams III–IV)' }
+      ],
+      compute: (T, N, M, ex) => {
+        if (M !== 'M0') return { st: 'Modified Kadish D (M1)', tx: '전신항암(Cisplatin/Etoposide 기반) + 국소 제어(RT/수술) 다학제 치료' };
+        if (N === 'N1') return { st: 'Modified Kadish D (N+)', tx: '원발 절제 + 경부절제 + 보조 RT/CCRT ± 유도항암' };
+        if (T === 'C') return { st: 'Modified Kadish C', tx: ex === 'high' ? '유도항암 → 내시경/두개안면절제(CFR) → 보조 CCRT/RT 강력 권장' : '내시경/두개안면절제(CFR) + 보조 RT (±유도/보조 항암)' };
+        if (T === 'B') return { st: 'Modified Kadish B', tx: ex === 'high' ? '절제술 + 보조 CCRT/RT (고등급: 전신치료 고려)' : '내시경/개방 절제술 + 보조 RT(PORT)' };
+        return { st: 'Modified Kadish A', tx: ex === 'high' ? '절제술 + 보조 RT(PORT) (±항암 고려)' : '내시경 절제술 + 보조 RT (완전절제 저등급 T1은 관찰 Cat 2B)' };
+      }
+    }
+  },
+  {
+    id: 'eac',
+    name: '외이도·측두골암',
+    en: 'EAC / Temporal Bone Carcinoma',
+    edition: 'Mod. Pittsburgh',
+    summaryAxis: {
+      tRule: '골벽·고막 저항선: 골미란 없음(T1) → 부분층/<0.5cm(T2) → 전층/중이·유양동(T3) → 와우·경막·안면마비(T4)',
+      nRule: '림프절 전이 시 급격 악화 (T1N1=III, T2–4N+=IV)',
+      stageIV: 'T4 N0 · T2–4 N+ · T1 N2–3 · M1 모두 Stage IV',
+      txParadigm: 'En bloc 절제(Sleeve→LTBR→STBR/TTBR) + T3/T4/N+ 보조 RT'
+    },
+    logic: [
+      '외이도암(주로 SCC)은 AJCC가 아닌 Modified University of Pittsburgh 병기를 사용합니다. 외이도 골벽과 고막이 해부학적 저항선 역할을 하므로 침범 깊이에 따라 절제 범위가 직결됩니다.',
+      '부분층 골미란/<0.5cm 연조직(T2)은 외측부 측두골 절제(LTBR) 대상이며, 전층 골미란/중이·유양동 침범(T3)부터는 STBR 및 보조 방사선치료(PORT)가 고려됩니다.',
+      '안면신경 마비, 경막, 와우, 추체첨, 중이 내측벽, 경동맥관, 경정맥공 침범 또는 >0.5cm 연조직 침범은 모두 T4이며, 림프절 전이(N+)는 극도로 불량한 예후 인자로 T2 이상에서 N1만 있어도 즉시 Stage IV가 됩니다.'
+    ],
+    tTable: [
+      ['T1', '외이도에 국한, 골미란 및 연조직 확장 없음'],
+      ['T2', '제한적(부분층, not full thickness) 외이도 골미란 또는 제한적(<0.5 cm) 연조직 침범'],
+      ['T3', '외이도 골부 전층(full thickness) 미란(<0.5 cm 연조직 포함) 또는 중이강(middle ear)·유양동(mastoid) 침범'],
+      ['T4', '와우(cochlea), 추체첨(petrous apex), 중이 내측벽, 경동맥관, 경정맥공, 경막(dura) 침범, >0.5 cm 연조직 침범, 또는 안면신경 마비 동반']
+    ],
+    nNote: 'N1(단일 동측 <3cm), N2a(단일 동측 3~6cm), N2b(다발 동측), N2c(반대측/양측), N3(>6cm). 핵심: T1N1=III기이지만 T2–4 N1은 모두 IV기!',
+    stageTable: [
+      ['Stage I', 'T1 N0 M0'],
+      ['Stage II', 'T2 N0 M0'],
+      ['Stage III', 'T3 N0 M0 또는 T1 N1 M0'],
+      ['Stage IV', 'T4 N0 M0, T2–4 N+ M0, T1 N2–3 M0, 또는 Any T Any N M1']
+    ],
+    txTable: [
+      ['T1, N0 (연골부 국한)', 'En bloc 외이도 소매절제술(Sleeve resection) 또는 LTBR'],
+      ['T2, N0 (부분층 골미란)', '외측부 측두골 절제술(LTBR) ± 예방적 이하선/상부경부절제 (±고위험 시 PORT)'],
+      ['T3, N0 (전층/중이·유양동)', 'LTBR 또는 측두골 아전절제술(STBR) + 이하선/경부절제 + 보조 RT(PORT)'],
+      ['T4 / N+ / M1', 'STBR/TTBR + 이하선·경부절제(±안면신경 절제) + 보조 RT/CCRT | 절제불가: CCRT | M1: 전신항암']
+    ],
+    traps: [
+      { title: '안면신경 마비 = 무조건 T4', desc: 'CT상 골 파괴가 크지 않아도 안면신경 마비(facial paralysis)가 동반되면 Modified Pittsburgh 기준 T4입니다.' },
+      { title: 'T2N1 = Stage IV', desc: '외이도암은 림프절 예후가 매우 불량해 T1N1만 III기이고 T2~T4 N1은 모두 Stage IV입니다.' }
+    ],
+    calc: {
+      extraLabel: '안면신경 마비 여부',
+      extras: [
+        { id: 'std', label: '안면신경 정상' },
+        { id: 'fn_palsy', label: '안면신경 마비 동반 (T4 승급)' }
+      ],
+      compute: (T, N, M, ex) => {
+        const effT = ex === 'fn_palsy' ? 'T4' : T;
+        if (M !== 'M0') return { st: 'Stage IV (M1)', tx: '전신항암/면역치료 및 완화적 RT' };
+        if (effT === 'T4' || N === 'N2' || N === 'N3' || (N === 'N1' && effT !== 'T1')) {
+          return { st: `Stage IV (${effT} ${N})`, tx: '절제가능 시 STBR/TTBR + 이하선·경부절제 + 보조 RT/CCRT | 절제불가 시 CCRT' };
+        }
+        if (effT === 'T3' || (effT === 'T1' && N === 'N1')) {
+          return { st: `Stage III (${effT} ${N})`, tx: 'LTBR/STBR + 이하선·경부절제 + 보조 RT(PORT)' };
+        }
+        if (effT === 'T2') return { st: 'Stage II (T2 N0)', tx: '외측부 측두골 절제술(LTBR) ± 이하선/예방적 상부경부절제' };
+        return { st: 'Stage I (T1 N0)', tx: 'Sleeve resection (연골부 한정) 또는 LTBR' };
+      }
+    }
+  },
+  {
+    id: 'cup',
+    name: '원발부위불명암',
+    en: 'Occult Primary / CUP (Neck)',
+    edition: 'NCCN v1.2026 (Table 7)',
+    summaryAxis: {
+      tRule: '원발 미확인(T0) — 바이러스(EBV / HPV)가 숨은 원발 부위와 병기 체계를 분기',
+      nRule: 'EBV+ = 비인두 9판 N | HPV+ = 구인두 8판 N | 둘 다(-) = Table 7 (N1/N2/N3)',
+      stageIV: 'EBV+/HPV+는 M1 전용 IV기 | 둘 다(-)는 T0N2=IVA, T0N3=IVB, M1=IVC',
+      txParadigm: '경부절제 또는 RT/CCRT (EBV→비인두 표적 / HPV→구인두 표적, 전점막조사 지양)'
+    },
+    logic: [
+      '원발부위불명 경부전이 편평상피암(CUP)은 육안·영상·편도절제·설근부 생검에서도 원발이 안 보이지만(T0), 림프절 조직의 EBV(EBER)와 HPV(p16 + HPV 특이검사) 결과가 숨은 원발 부위를 지시합니다.',
+      'EBV(+)이면 비인두암(AJCC 9판) 체계로, HPV(+)이면 p16(+) 구인두암(AJCC 8판) 체계로, 둘 다 음성이면 표준 경부림프절 체계(Table 7: T0N1=III, T0N2=IVA, T0N3=IVB, M1=IVC)로 병기를 나눕니다.',
+      '방사선 조사 범위를 정할 때 불필요한 전점막조사(total mucosal irradiation)를 피하고, HPV+면 구인두, EBV+면 비인두만 표적 조사해 독성을 줄입니다(NCCN OCC-A).'
+    ],
+    tTable: [
+      ['EBV(+) CUP', '비인두암 AJCC 9판 T0 기준 적용 (T0 N1=IB, T0 N2=II, T0 N3=III, M1a=IVA, M1b=IVB)'],
+      ['HPV(+) CUP', '구인두암 p16(+) AJCC 8판 T0 기준 적용 (cT0 N1=I, cT0 N2=II, cT0 N3=III, M1=IV)'],
+      ['EBV(-) / HPV(-)', 'NCCN Table 7 (ST-16) 적용 (T0 N1=III, T0 N2=IVA, T0 N3=IVB, M1=IVC)']
+    ],
+    nNote: '반드시 p16 단독이 아닌 HPV 특이 검사(ISH/PCR)로 HPV 양성을 확정하며, 낭성 경부 림프절은 영상유도 침생검(US/CT-guided)이 진단율이 높습니다.',
+    stageTable: [
+      ['EBV(+) T0', 'N1: Stage IB | N2: Stage II | N3: Stage III | M1a: IVA | M1b: IVB'],
+      ['HPV(+) cT0', 'cN1: Stage I | cN2: Stage II | cN3: Stage III | M1: Stage IV'],
+      ['EBV(-)/HPV(-) T0', 'N1: Stage III | N2: Stage IVA | N3: Stage IVB | M1: Stage IVC']
+    ],
+    txTable: [
+      ['N1 (단일 ≤3cm, ENE-)', '경부절제술 (위험인자 시 PORT/CCRT) 또는 근치적 RT (바이러스에 따라 원발 의심부위 표적)'],
+      ['N2–N3 (EBV+/HPV+)', 'EBV+: 비인두 프로토콜(유도항암→CCRT Cat 1) | HPV+: 구인두 프로토콜(CCRT 또는 수술+보조치료)'],
+      ['N2–N3 (EBV-/HPV-) / M1', '경부절제+보조치료 또는 CCRT(Cisplatin Cat 1) | 절제불가/M1: 전신항암·면역치료']
+    ],
+    traps: [
+      { title: 'p16 단독 vs HPV 특이검사', desc: '원발부위불명암에서 p16 양성만으로는 충분치 않으며, HPV 특이검사로 확진해야 HPV(+)로 분류합니다(NCCN OCC-1).' },
+      { title: '전점막조사(Total mucosal irradiation) 지양', desc: 'EBV+면 비인두, HPV+면 구인두에 집중 조사해 연하곤란/구강건조 합병증을 줄입니다.' }
+    ],
+    calc: {
+      extraLabel: '바이러스 상태 (EBV / HPV)',
+      extras: [
+        { id: 'ebv', label: 'EBV(+) → 비인두 9판' },
+        { id: 'hpv', label: 'HPV(+) → 구인두 p16+ 8판' },
+        { id: 'neg', label: 'EBV(-)/HPV(-) → Table 7' }
+      ],
+      compute: (T, N, M, ex) => {
+        if (T === 'EBV(+)' || ex === 'ebv') {
+          if (M !== 'M0') return { st: 'EBV+ Stage IVA/IVB (M1)', tx: 'Cisplatin/Gemcitabine + Toripalimab 또는 유도항암→RT' };
+          if (N === 'N3') return { st: 'EBV+ Stage III (NPC 9판)', tx: 'Induction chemo(Cis/Gem 또는 TPF) → CCRT (비인두 표적)' };
+          if (N === 'N2') return { st: 'EBV+ Stage II (NPC 9판)', tx: 'Induction chemo → CCRT (비인두 표적)' };
+          return { st: 'EBV+ Stage IB (NPC 9판)', tx: 'CCRT (비인두 표적)' };
+        }
+        if (T === 'HPV(+)' || ex === 'hpv') {
+          if (M !== 'M0') return { st: 'HPV+ Stage IV (M1)', tx: '전신항암/면역치료 (Pembrolizumab 기반)' };
+          if (N === 'N3') return { st: 'HPV+ Stage III (OPX 8판)', tx: 'CCRT 선호 (구인두 표적)' };
+          if (N === 'N2') return { st: 'HPV+ Stage II (OPX 8판)', tx: 'CCRT 또는 경부절제+보조치료 (구인두 표적)' };
+          return { st: 'HPV+ Stage I (OPX 8판)', tx: '경부절제 또는 근치적 RT (구인두 표적)' };
+        }
+        if (M !== 'M0') return { st: 'Non-viral Stage IVC (M1)', tx: '전신항암/면역치료' };
+        if (N === 'N3') return { st: 'Non-viral Stage IVB (Table 7)', tx: 'CCRT(Cat 1) 또는 경부절제+보조 CCRT' };
+        if (N === 'N2') return { st: 'Non-viral Stage IVA (Table 7)', tx: '경부절제+보조치료 또는 CCRT(Cat 1)' };
+        return { st: 'Non-viral Stage III (Table 7)', tx: '경부절제 또는 근치적 RT (전점막조사 지양)' };
+      }
+    }
   }
 ];
 
@@ -604,7 +780,10 @@ const CROSS_QUIZ = [
   { q: '9. 비강 점막에 국한된 1 cm 크기의 점막 흑색종(Mucosal Melanoma)의 T 병기는?', opts: ['Tis', 'T1', 'T2', 'T3', 'T4a'], ans: 3, exp: '점막 흑색종은 얇아도 예후가 나빠 T1/T2 범주가 없으며 T3부터 시작합니다.' },
   { q: '10. 40세 유두갑상선암(DTC) 환자에게 폐전이가 발견되었다. AJCC 8판 병기는?', opts: ['Stage I', 'Stage II', 'Stage III', 'Stage IVA', 'Stage IVB'], ans: 1, exp: '분화갑상선암 55세 미만에서는 원격전이(M1)가 있어도 Stage II입니다.' },
   { q: '11. 비강·사골동암에서는 T3이지만, 상악동암에서는 T4a로 분류되는 구조물은?', opts: ['안와 내벽', '경구개', '사상판(cribriform plate)', '상악동 후벽', '중비도'], ans: 2, exp: '사상판 침범은 비강·사골동암에서는 인접 구조물로 T3이지만, 상악동암에서는 상방 진행으로 T4a입니다.' },
-  { q: '12. 다음 중 AJCC 8판(비인두는 9판)에서 Stage IV가 M1(원격전이) 전용인 암종 조합은?', opts: ['구강암, 후두암', 'p16(+) 구인두암, 비인두암(9판)', '하인두암, 수질암', '주타액선암, 상악동암', 'p16(-) 구인두암, 미분화갑상선암'], ans: 1, exp: 'p16(+) 구인두암(8판)과 비인두암(9판)은 비전이성(M0) 최대 병기가 Stage III이며 Stage IV는 오직 M1 전용입니다.' }
+  { q: '12. 다음 중 AJCC 8판(비인두는 9판)에서 Stage IV가 M1(원격전이) 전용인 암종 조합은?', opts: ['구강암, 후두암', 'p16(+) 구인두암, 비인두암(9판)', '하인두암, 수질암', '주타액선암, 상악동암', 'p16(-) 구인두암, 미분화갑상선암'], ans: 1, exp: 'p16(+) 구인두암(8판)과 비인두암(9판)은 비전이성(M0) 최대 병기가 Stage III이며 Stage IV는 오직 M1 전용입니다.' },
+  { q: '13. Modified University of Pittsburgh 병기에서 골 파괴는 경미하나 안면신경 마비를 동반한 외이도암의 T 병기는?', opts: ['T1', 'T2', 'T3', 'T4', 'TX'], ans: 3, exp: 'Modified Pittsburgh 기준에서 안면신경 마비(facial paralysis) 동반은 골 파괴 정도와 무관하게 T4입니다.' },
+  { q: '14. 후각신경모세포종(ONB)에서 사상판을 넘어 전두개저·두개내를 침범(N0 M0)한 Modified Kadish 병기와 표준 치료 원칙은?', opts: ['Kadish B, 관찰', 'Kadish C, 항암 단독', 'Kadish C, 절제(CFR/내시경)+보조 RT(±유도/보조 항암)', 'Kadish D, 수술 단독', 'Kadish A, RT 단독'], ans: 2, exp: '안와·두개저·두개내 침범은 Kadish C이며, 항암 단독이 아니라 절제술 + 보조 RT(±유도/보조 항암) 다학제 치료가 표준입니다.' },
+  { q: '15. 원발부위불명 경부전이 편평상피암(CUP)에서 p16 양성만 확인되었을 때 NCCN v1.2026 권고 원칙은?', opts: ['즉시 전점막조사 시행', 'HPV 특이검사로 확진 후 구인두 표적 치료', '무조건 비인두암 9판 적용', '수술 금지', 'RAI 시행'], ans: 1, exp: 'NCCN OCC-1에 따라 p16+ 원발불명암은 HPV 특이검사로 확진해야 하며, 확정 시 전점막조사를 피하고 구인두를 표적으로 조사합니다.' }
 ];
 
 
@@ -718,6 +897,46 @@ const MATRIX_DEFS = {
       ],
       m1: [{ m: 'M1', label: 'MTC M1 = Stage IVC | ATC: 국한 IVA · 외침범/N+ IVB · M1 IVC' }],
       caption: 'ATC(미분화암)는 모든 환자가 Stage IV(IVA/IVB/IVC)로 시작.'
+    }
+  ],
+  onb: [
+    {
+      title: 'Modified Kadish (ONB / Esthesioneuroblastoma)',
+      cols: ['N0 (M0)', 'N1 (경부 LN)'],
+      rows: [
+        { t: 'A', cells: ['IA', 'IVB'] },
+        { t: 'B', cells: ['II', 'IVB'] },
+        { t: 'C', cells: ['III', 'IVB'] }
+      ],
+      m1: [{ m: 'M1', label: 'Kadish D: 경부 LN(N+) 또는 원격전이(M1)' }],
+      caption: '색상 의미: A(비강 국한) / B(부비동) / C(안와·두개저·두개내) / D(전이). 우측 열 N+는 실제 병기 Kadish D.'
+    }
+  ],
+  eac: [
+    {
+      title: 'Modified University of Pittsburgh (EAC / 측두골암, M0 기준)',
+      cols: ['N0', 'N1 (<3cm)', 'N2 (3~6/다발/양측)', 'N3 (>6cm)'],
+      rows: [
+        { t: 'T1', cells: ['I', 'III', 'IVA', 'IVA'] },
+        { t: 'T2', cells: ['II', 'IVA', 'IVA', 'IVA'] },
+        { t: 'T3', cells: ['III', 'IVA', 'IVA', 'IVA'] },
+        { t: 'T4', cells: ['IVA', 'IVA', 'IVA', 'IVA'] }
+      ],
+      m1: [{ m: 'M1', label: 'Any T · Any N · M1 = Stage IV' }],
+      caption: '실제 Pittsburgh 표기는 IV 단일(세분 없음). T2~T4 N1도 모두 Stage IV! 안면신경 마비 = T4.'
+    }
+  ],
+  cup: [
+    {
+      title: '원발부위불명암 (CUP, T0 — 바이러스별 3갈래 병기)',
+      cols: ['N1', 'N2', 'N3'],
+      rows: [
+        { t: 'EBV(+)', cells: ['IB', 'II', 'III'] },
+        { t: 'HPV(+)', cells: ['I', 'II', 'III'] },
+        { t: '둘다(-)', cells: ['III', 'IVA', 'IVB'] }
+      ],
+      m1: [{ m: 'M1', label: 'EBV+: M1a=IVA / M1b=IVB | HPV+: M1=IV | 둘다(-): M1=IVC' }],
+      caption: 'EBV+는 비인두 9판, HPV+는 구인두 8판, 둘다(-)는 NCCN Table 7 (ST-16) 기준.'
     }
   ]
 };
@@ -833,6 +1052,18 @@ function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
       if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
       if (t === 'T4b') return ['op', '+', 'rai', '/', 'rt'];
       return ['op', '+', 'rai'];
+    case 'onb':
+      if (cleanN === 'N1') return ['op', '→', 'ccrt'];
+      if (t === 'C') return ['ct', '→', 'op', '→', 'rt'];
+      return ['op', '→', 'rt'];
+    case 'eac':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
+      if (t === 'T3' && cleanN === 'N0') return ['op', '→', 'rt'];
+      return ['op', '→', 'ccrt'];
+    case 'cup':
+      if (t === 'EBV(+)') return cleanN === 'N1' ? ['ccrt'] : ['ct', '→', 'ccrt'];
+      if (cleanN === 'N1') return ['op', '/', 'rt'];
+      return ['op', '→', 'ccrt'];
     default:
       return ['op'];
   }
