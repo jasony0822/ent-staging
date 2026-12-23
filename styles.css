@@ -344,3 +344,71 @@ select { max-width: 100%; }
   .tn-banner { font-size: 0.7rem; flex-wrap: wrap; }
   .chip { padding: 5px 9px; font-size: 0.74rem; }
 }
+
+/* === N Staging Master Summary Panel === */
+.n-summary-panel {
+  border-color: var(--accent);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+body.light .n-summary-panel {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+.n-summary-sub {
+  font-size: 0.96rem; font-weight: 800; color: var(--accent);
+  margin: 16px 0 8px;
+}
+.n-summary-sub:first-of-type { margin-top: 4px; }
+.n-summary-dual {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start;
+}
+@media (max-width: 960px) { .n-summary-dual { grid-template-columns: 1fr; } }
+.n-summary-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; min-width: 0;
+}
+.n-summary-box-title {
+  font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 6px;
+}
+.n-summary-table {
+  margin-top: 4px; font-size: 0.82rem; min-width: 680px;
+}
+.n-summary-table.compact-tbl {
+  min-width: 0; font-size: 0.8rem;
+}
+.n-summary-table th, .n-summary-table td {
+  padding: 8px 9px; line-height: 1.45;
+}
+.n-summary-table th {
+  color: var(--text); white-space: nowrap;
+}
+.n-summary-badge {
+  display: inline-block; padding: 2px 7px; border-radius: 6px;
+  font-weight: 800; font-size: 0.78rem; border: 1.5px solid transparent; white-space: nowrap;
+}
+.n-summary-group-name {
+  font-weight: 800; color: var(--text); display: block; margin-bottom: 2px;
+}
+.n-summary-group-sub {
+  font-size: 0.74rem; color: var(--muted); font-weight: 600;
+}
+.n-summary-note {
+  font-size: 0.74rem; color: var(--muted); margin-top: 6px; line-height: 1.4;
+}
+.n-summary-panel .trap-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.n-summary-panel .trap-box strong {
+  display: inline; color: var(--text); margin-bottom: 0; font-weight: 800;
+}
+.n-summary-panel .trap-box > strong:first-child {
+  display: block; color: #f87171; margin-bottom: 4px;
+}
+@media (max-width: 640px) {
+  .n-summary-panel { padding: 12px 10px; }
+  .n-summary-sub { font-size: 0.88rem; }
+  .n-summary-box { padding: 9px 7px; }
+  .n-summary-table { font-size: 0.74rem; }
+  .n-summary-table th, .n-summary-table td { padding: 6px 6px; }
+  .n-summary-table.compact-tbl { min-width: 0; font-size: 0.72rem; }
+  .n-summary-badge { font-size: 0.7rem; padding: 1px 5px; }
+}
