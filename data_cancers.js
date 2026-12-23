@@ -302,29 +302,29 @@ const ENT_CANCERS = [
     }
   },
   {
-    id: 'larynx',
-    name: '후두암',
-    en: 'Larynx (Supraglottis · Glottis · Subglottis)',
+    id: 'supraglottis',
+    name: '성문상암',
+    en: 'Supraglottic Larynx',
     edition: 'AJCC 8판',
     summaryAxis: {
-      tRule: '성대 운동(정상→제한→고정) + 연골 장벽(내측피질 T3 vs 외측피질 관통 T4a)',
-      nRule: '표준 두경부 (성문은 N+ 드뭄, 성문상부는 양측 N+ 흔함)',
+      tRule: '아부위 수(1개→>1개/인접) · 후두개전강/PGS/내측피질(T3) · 외측피질 관통(T4a)',
+      nRule: '표준 두경부 (풍부한 양측 림프망 → 조기부터 양측 Level II–IV 고려)',
       stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
-      txParadigm: '조기 단일치료(내시경/RT) · T3 기능보존(CCRT) · T4a 후두전절제'
+      txParadigm: '조기 RT/부분절제(+양측 경부) · T3 기능보존(CCRT) · T4a 후두전절제'
     },
     logic: [
-      '후두는 크기(cm)보다 발성·기도 기능과 연골(갑상·윤상연골)이라는 해부학적 장벽이 예후와 수술 범위를 결정합니다. 성대 운동 제한은 T2, 성대 고정 또는 갑상연골 내측피질(inner cortex) 침범은 T3입니다.',
-      '갑상연골 외측피질(outer cortex)을 관통해 후두 밖(기관·피대근·갑상선·식도)으로 나오면 T4a가 되며, 이때는 이미 후두 기능을 상실한 경우가 많아 후두전절제술(total laryngectomy)이 원칙입니다.',
-      '아부위별 림프관 분포 차이 때문에 성문암(glottis)은 조기 림프절 전이가 극히 드물어 원발부위 단일 치료가 가능하고, 성문상부(supraglottis)는 양측 경부 치료가 필수입니다.'
+      '성문상부(후두개 설/후두면, 피열후두개주름, 가성대, 피열연골)는 중앙선을 넘는 양측 림프관 분포가 매우 풍부해, T1–2 N0 조기암이라도 원발 단독이 아니라 양측 경부(Level II–IV) 예방 치료를 반드시 고려합니다.',
+      '크기(cm)가 아니라 인접 아부위/점막 확장(T2: 설근부·후두개곡·이상와 내측벽 포함, 고정 없음) → 후두개전강(PES)·성문주위강(PGS)·윤상후부·갑상연골 내측피질(T3) → 갑상연골 외측피질 관통(T4a) 순으로 진행합니다.',
+      'T3는 성대 고정이나 깊은 공간(PES/PGS) 침범이지만 후두 연골 외측피질 안에 국한되어 CCRT 등 기능보존 치료를 우선 검토하며, 외측피질 관통(T4a) 시 후두전절제술이 원칙입니다.'
     ],
     tTable: [
-      ['T1', '성문상: 1개 아부위(정상 운동) | 성문: 성대 국한(T1a 일측, T1b 양측, 정상 운동) | 성문하: 성문하 국한'],
-      ['T2', '성문상: 인접 아부위/성문/외측 점막(고정 없음) | 성문: 성문상/하 확장 및/또는 운동 제한 | 성문하: 성대 확장(정상/제한)'],
-      ['T3', '후두 내 국한 + 성대 고정(fixation), 및/또는 성문주위강(paraglottic)·후두개전강(preepiglottic)·갑상연골 내측피질 침범'],
-      ['T4a', '갑상연골 외측피질 관통 및/또는 후두 외 침범(기관, 윤상연골[성문], 외재설근, 피대근, 갑상선, 식도)'],
+      ['T1', '성문상부 1개 아부위 국한 + 정상 성대 운동'],
+      ['T2', '>1개 인접 성문상부 아부위, 성문, 또는 인접 외측 점막(설근부·후두개곡·이상와 내측벽) 침범 + 후두 고정 없음'],
+      ['T3', '후두 국한 + 성대 고정, 및/또는 윤상후부·후두개전강(PES)·성문주위강(PGS)·갑상연골 내측피질 침범'],
+      ['T4a', '갑상연골 외측피질 관통 및/또는 후두 외 침범(기관, 심부 외재설근, 피대근, 갑상선, 식도)'],
       ['T4b', '척추전공간(prevertebral space), 경동맥 감쌈, 또는 종격동 침범']
     ],
-    nNote: '표준 두경부 cN/pN 체계 적용. 성문 T1–2 N0는 예방적 경부 치료가 대체로 불필요하나, 성문상부는 양측 Level II–IV 예방 치료가 원칙입니다.',
+    nNote: '표준 두경부 cN/pN 체계 적용. 성문상부는 양측 림프 배액이 활발해 T1–2 N0에서도 양측 Level II–IV 예방적 경부절제 또는 양측 경부 RT가 원칙입니다.',
     stageTable: [
       ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
       ['Stage III', 'T3 N0 M0 또는 T1–3 N1 M0'],
@@ -333,13 +333,70 @@ const ENT_CANCERS = [
       ['Stage IVC', 'Any T Any N M1']
     ],
     txTable: [
-      ['조기 (Tis, T1–2 N0)', '내시경 레이저 절제 또는 근치적 RT (단일 치료; 성문상부는 경부 포함)'],
-      ['T3, N0–3 (후두 보존 가능)', 'CCRT(Cisplatin Cat 1) 또는 유도항암 후 반응평가, 또는 후두전절제+경부절제+갑상선절제 고려'],
-      ['T4a', '후두전절제술 + 경부절제(±갑상선·중심경부절제) + 보조 RT/CCRT(Cat 1)']
+      ['조기 (T1–2, N0)', '내시경/개방 부분후두절제 + 양측 경부절제 또는 근치적 RT(양측 경부 포함)'],
+      ['T3, N0–3 (후두 보존 가능)', 'CCRT(Cisplatin Cat 1) 또는 유도항암 후 반응평가, 또는 후두전절제+경부절제'],
+      ['T4a / T4b / M1', 'T4a: 후두전절제+양측/중심 경부절제(±갑상선)+PORT/보조 CCRT(Cat 1) | T4b: CCRT/전신치료']
     ],
     traps: [
-      { title: '갑상연골 내측피질(T3) vs 외측피질 관통(T4a)', desc: 'CT/MRI에서 내측피질 침식까지만 있으면 T3, 외측피질을 뚫고 나가야 T4a입니다.' },
-      { title: '성문암 T1a/T1b vs T2', desc: '전교련(anterior commissure) 침범이 있어도 양측 성대 국한+정상 운동이면 T1b입니다.' }
+      { title: '설근부·후두개곡·이상와 내측벽 점막 침범', desc: '고정이 없는 점막 침범만으로는 T4a가 아니라 T2입니다.' },
+      { title: '후두개전강(PES) 침범 = T3', desc: 'PES 침범은 성문상암 고유의 흔한 진행 경로로 T3로 분류합니다.' }
+    ],
+    calc: {
+      extraLabel: 'ENE 여부',
+      extras: [
+        { id: 'std', label: 'ENE(-)' },
+        { id: 'ene_pos', label: 'ENE(+) (N3b 승급)' }
+      ],
+      compute: (T, N, M, ex) => {
+        const effN = ex === 'ene_pos' && N !== 'N0' ? 'N3' : N;
+        if (M !== 'M0') return { st: 'Stage IVC', tx: '전신항암/면역치료' };
+        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'CCRT 또는 전신치료' };
+        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: T === 'T4a' ? '후두전절제술 + 양측/중심 경부절제 + PORT/보조 CCRT(Cat 1)' : 'CCRT(기능보존) 또는 후두절제+양측 경부절제+보조치료' };
+        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: 'CCRT(Cisplatin Cat 1) 또는 유도항암 또는 부분/전 후두절제+양측 경부절제' };
+        if (T === 'T2') return { st: 'Stage II', tx: '근치적 RT(양측 경부 포함) 또는 부분후두절제+양측 경부절제' };
+        return { st: 'Stage I', tx: '내시경/부분후두절제+양측 경부절제 또는 근치적 RT(양측 경부 포함)' };
+      }
+    }
+  },
+  {
+    id: 'glottis',
+    name: '성문암',
+    en: 'Glottic Larynx',
+    edition: 'AJCC 8판',
+    summaryAxis: {
+      tRule: 'T1a/b(성대 국한·정상 운동) → T2(상/하 확장·제한) → T3(고정·PGS·내측피질) → T4a(외측피질·윤상연골)',
+      nRule: '표준 두경부 (진성대 림프관 극소 → T1–2 N0는 예방 경부치료 불필요)',
+      stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
+      txParadigm: 'T1–2 N0: 단일 원발치료(TLM/RT) · T3: CCRT(보존) · T4a: 후두전절제'
+    },
+    logic: [
+      '진성대(true vocal cord)는 림프관이 거의 없어 T1–2 N0에서 경부 전이율이 1~2% 미만이며, 애성(목소리 변화)이 조기에 나타나 일찍 발견되므로 예방적 경부치료 없이 원발부위 단일 치료(레이저 절제 또는 RT)만으로 높은 완치율을 보입니다.',
+      '성대 운동이 병기를 가르는 핵심 축입니다: 정상 운동(T1a 일측, T1b 양측) → 운동 제한 또는 성문상/하 확장(T2) → 성대 고정 또는 성문주위강(PGS)/갑상연골 내측피질 침범(T3).',
+      '갑상연골 외측피질 관통 또는 윤상연골(cricoid cartilage)·기관·갑상선 침범 시 T4a가 되어 후두전절제술이 원칙입니다.'
+    ],
+    tTable: [
+      ['T1', '성대 국한(전·후교련 침범 포함) + 정상 성대 운동 — T1a(일측 성대) / T1b(양측 성대)'],
+      ['T2', '성문상부 및/또는 성문하부 확장, 및/또는 성대 운동 제한(impaired mobility)'],
+      ['T3', '후두 국한 + 성대 고정(fixation), 및/또는 성문주위강(PGS), 및/또는 갑상연골 내측피질 침범'],
+      ['T4a', '갑상연골 외측피질 관통 및/또는 후두 외 침범(기관, 윤상연골, 심부 외재설근, 피대근, 갑상선, 식도)'],
+      ['T4b', '척추전공간(prevertebral space), 경동맥 감쌈, 또는 종격동 침범']
+    ],
+    nNote: '표준 두경부 cN/pN 체계 적용. T1–2 N0는 림프절 전이가 극히 드물어 예방적 경부절제/경부 RT를 생략합니다.',
+    stageTable: [
+      ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
+      ['Stage III', 'T3 N0 M0 또는 T1–3 N1 M0'],
+      ['Stage IVA', 'T1–3 N2 M0 또는 T4a N0–2 M0'],
+      ['Stage IVB', 'T4b Any N M0 또는 Any T N3 M0'],
+      ['Stage IVC', 'Any T Any N M1']
+    ],
+    txTable: [
+      ['Tis / T1–2, N0', '내시경 레이저 절제(TLM) 또는 근치적 RT 단독 (단일 모달리티; 경부 치료 대체로 불필요)'],
+      ['T3, N0–3 (후두 보존 가능)', 'CCRT(Cisplatin Cat 1) 또는 유도항암, 또는 부분/전 후두절제+경부절제'],
+      ['T4a / T4b / M1', 'T4a: 후두전절제+경부/중심경부절제(±갑상선)+PORT/CCRT(Cat 1) | T4b: CCRT/전신치료']
+    ],
+    traps: [
+      { title: '전교련 침범과 T1b', desc: '전교련(anterior commissure) 침범이 있어도 양측 성대 국한+정상 운동이면 T1b입니다.' },
+      { title: '성문암 vs 성문하암의 윤상연골 기준', desc: '성문암은 윤상연골 침범이 T4a이며, 갑상연골 내측피질은 T3 / 외측피질 관통은 T4a입니다.' }
     ],
     calc: {
       extraLabel: 'ENE 여부',
@@ -353,8 +410,65 @@ const ENT_CANCERS = [
         if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'CCRT 또는 전신치료' };
         if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: T === 'T4a' ? '후두전절제술 + 경부절제 + PORT/보조 CCRT(Cat 1)' : 'CCRT(기능보존) 또는 후두절제+보조치료' };
         if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: 'CCRT(Cisplatin Cat 1) 또는 유도항암 또는 보존적/전 후두절제' };
-        if (T === 'T2') return { st: 'Stage II', tx: '근치적 RT 또는 내시경/부분 후두절제술' };
-        return { st: 'Stage I', tx: '내시경 절제 또는 근치적 RT (단일 모달리티)' };
+        if (T === 'T2') return { st: 'Stage II', tx: '근치적 RT 또는 내시경/부분 후두절제술 (경부 예방치료 대체로 생략)' };
+        return { st: 'Stage I', tx: '내시경 레이저 절제(TLM) 또는 근치적 RT 단독 (단일 모달리티)' };
+      }
+    }
+  },
+  {
+    id: 'subglottis',
+    name: '성문하암',
+    en: 'Subglottic Larynx',
+    edition: 'AJCC 8판',
+    summaryAxis: {
+      tRule: '성문하 국한(T1) → 성대 확장(T2) → 고정·갑상연골 내측피질(T3) → 윤상/갑상연골 침범(T4a)',
+      nRule: '표준 두경부 (Level VI 중심경부·기관주위·상종격동 Level VII 전이 흔함)',
+      stageIV: 'IVA(T4a·N2), IVB(T4b·N3), IVC(M1)',
+      txParadigm: '조기 RT · 진행기 후두전절제+갑상선절제+중심경부절제(Level VI/VII)+PORT'
+    },
+    logic: [
+      '성문하부는 전체 후두암 중 가장 드물며(1~2%), 초기에 목소리 변화가 적어 호흡곤란/천명이 생길 때까지 진행된 상태로 발견되는 경우가 많습니다.',
+      '성문상부/성문과 달리 T3 정의에 성문주위강(PGS)·후두개전강(PES) 항목이 없고, "성대 고정 및/또는 갑상연골 내측피질 침범"만 해당하며, T4a는 "윤상연골 또는 갑상연골 침범(내/외측 피질 구분 없이!)" 및/또는 후두외 침범으로 더 엄격합니다.',
+      '성문하부 림프관은 윤상갑상막(Delphian node)·기관주위(Level VI)·상종격동(Level VII)으로 배액되므로, 수술 시 갑상선절제 및 중심경부절제술을 포함하는 것이 핵심입니다.'
+    ],
+    tTable: [
+      ['T1', '성문하부(subglottis)에 국한'],
+      ['T2', '성대(vocal cord)로 확장 (성대 운동 정상 또는 제한 모두 포함)'],
+      ['T3', '후두 국한 + 성대 고정(fixation), 및/또는 갑상연골 내측피질 침범'],
+      ['T4a', '윤상연골 또는 갑상연골 침범, 및/또는 후두 외 침범(기관, 심부 외재설근, 피대근, 갑상선, 식도)'],
+      ['T4b', '척추전공간(prevertebral space), 경동맥 감쌈, 또는 종격동 침범']
+    ],
+    nNote: '표준 두경부 cN/pN 체계 적용. 기관주위(Level VI), 기관전(Delphian), 상종격동(Level VII) 림프절 침범 위험이 높아 수술·RT 계획 시 중심구획을 반드시 포함합니다.',
+    stageTable: [
+      ['Stage I / II', 'T1 N0 M0 (I) / T2 N0 M0 (II)'],
+      ['Stage III', 'T3 N0 M0 또는 T1–3 N1 M0'],
+      ['Stage IVA', 'T1–3 N2 M0 또는 T4a N0–2 M0'],
+      ['Stage IVB', 'T4b Any N M0 또는 Any T N3 M0'],
+      ['Stage IVC', 'Any T Any N M1']
+    ],
+    txTable: [
+      ['조기 (T1–2, N0)', '근치적 RT(기관주위 포함) [부분 절제 한계 큼]'],
+      ['T3, N0–3', '후두전절제 + 갑상선절제 + 중심경부/측경부절제 + 보조치료, 또는 CCRT(보존 가능 선별군)'],
+      ['T4a / T4b / M1', 'T4a: 후두전절제 + 갑상선절제 + Level VI/VII·측경부절제 + PORT/CCRT(Cat 1) | T4b: CCRT']
+    ],
+    traps: [
+      { title: '성문하암 T4a 연골 기준', desc: 'AJCC 8판 ST-8 원문상 성문하암 T4a는 "윤상연골 또는 갑상연골 침범"으로, 갑상연골 외측피질 관통을 별도 명시하지 않습니다.' },
+      { title: '중심경부(Level VI)·갑상선 절제', desc: '성문하부 림프 배액 특성상 기관주위(paratracheal) 및 상종격동 림프절 절제와 갑상선 절제가 필수적으로 고려됩니다.' }
+    ],
+    calc: {
+      extraLabel: 'ENE 여부',
+      extras: [
+        { id: 'std', label: 'ENE(-)' },
+        { id: 'ene_pos', label: 'ENE(+) (N3b 승급)' }
+      ],
+      compute: (T, N, M, ex) => {
+        const effN = ex === 'ene_pos' && N !== 'N0' ? 'N3' : N;
+        if (M !== 'M0') return { st: 'Stage IVC', tx: '전신항암/면역치료' };
+        if (T === 'T4b' || effN === 'N3') return { st: 'Stage IVB', tx: 'CCRT 또는 전신치료' };
+        if (T === 'T4a' || effN === 'N2') return { st: 'Stage IVA', tx: '후두전절제 + 갑상선절제 + 중심(Level VI/VII)·측경부절제 + PORT/보조 CCRT(Cat 1)' };
+        if (T === 'T3' || effN === 'N1') return { st: 'Stage III', tx: '후두전절제+갑상선/중심경부절제+보조치료 또는 선별군 CCRT' };
+        if (T === 'T2') return { st: 'Stage II', tx: '근치적 RT (기관주위·중심구획 고려)' };
+        return { st: 'Stage I', tx: '근치적 RT (부분 절제는 적응증 제한적)' };
       }
     }
   },
@@ -806,7 +920,9 @@ const MATRIX_DEFS = {
   oral: [STD_MATRIX],
   opx_neg: [STD_MATRIX],
   hypo: [STD_MATRIX],
-  larynx: [STD_MATRIX],
+  supraglottis: [STD_MATRIX],
+  glottis: [STD_MATRIX],
+  subglottis: [STD_MATRIX],
   sinus: [STD_MATRIX],
   salivary: [STD_MATRIX],
   npc: [
@@ -1031,11 +1147,21 @@ function getCellTxSeq(cancerId, t, n, m, mIdx = 0) {
       if (t === 'T4a') return ['op', '→', 'ccrt'];
       if (t === 'T4b') return ['ccrt'];
       return ['ct', '→', 'rt', '/', 'ccrt'];
-    case 'larynx':
+    case 'supraglottis':
       if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op', '/', 'rt'];
       if (t === 'T4a') return ['op', '→', 'ccrt'];
       if (t === 'T4b') return ['ccrt'];
       return ['ccrt'];
+    case 'glottis':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op', '/', 'rt'];
+      if (t === 'T4a') return ['op', '→', 'ccrt'];
+      if (t === 'T4b') return ['ccrt'];
+      return ['ccrt'];
+    case 'subglottis':
+      if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['rt'];
+      if (t === 'T4a') return ['op', '→', 'ccrt'];
+      if (t === 'T4b') return ['ccrt'];
+      return ['op', '→', 'rt'];
     case 'sinus':
       if ((t === 'T1' || t === 'T2') && cleanN === 'N0') return ['op'];
       if (t === 'T4b' || cleanN === 'N3') return ['ccrt'];
@@ -1187,19 +1313,51 @@ const TN_VISUALS = {
     },
     n: STD_N_VISUAL
   },
-  larynx: {
+  supraglottis: {
     t: {
-      title: '1. T staging (후두암 3아부위 비교)',
-      subtitle: '성문상부 · 성문 · 성문하부 × T1~T4b',
-      cols: ['성문상부', '성문 (Glottis)', '성문하부'],
+      title: '1. T staging (성문상암)',
+      subtitle: '아부위 수 · 깊은 공간(PES/PGS) · 연골 장벽',
+      cols: ['핵심 판정 기준'],
       rows: [
-        { label: 'T1', cells: [{ code: '1아부위 (정상)', cls: 'tn-1' }, { code: 'T1a(1)/T1b(2)', cls: 'tn-1' }, { code: '성문하 국한', cls: 'tn-1' }] },
-        { label: 'T2', cells: [{ code: '인접/성문 (고정-)', cls: 'tn-2' }, { code: '상/하 확장·제한', cls: 'tn-2' }, { code: '성대 확장', cls: 'tn-2' }] },
-        { label: 'T3', cells: [{ code: '고정·PGS·PES·내피질', cls: 'tn-3' }, { code: '고정·PGS·내피질', cls: 'tn-3' }, { code: '고정·내피질', cls: 'tn-3' }] },
-        { label: 'T4a', cells: [{ code: '외피질·후두외', cls: 'tn-4a' }, { code: '외피질·윤상·후두외', cls: 'tn-4a' }, { code: '윤상/갑상연골', cls: 'tn-4a' }] },
-        { label: 'T4b', cells: [{ code: '척추전·ICA·종격', cls: 'tn-4b' }, { code: '척추전·ICA·종격', cls: 'tn-4b' }, { code: '척추전·ICA·종격', cls: 'tn-4b' }] }
+        { label: '1개 아부위 국한 + 정상 성대운동', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '>1개 아부위 / 성문 / 설근·이상와내측 (고정-)', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '성대고정 · 윤상후부 · PES · PGS · 내측피질', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '갑상연골 외측피질 관통 · 후두외 침범', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '척추전공간 · 경동맥 감쌈 · 종격동', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
       ],
-      footer: 'PGS = 성문주위강, PES = 후두개전강. 갑상연골 내측피질=T3 vs 외측피질 관통=T4a.'
+      footer: '풍부한 양측 림프망 → 조기(T1–2 N0)부터 양측 경부(Level II–IV) 치료 고려.'
+    },
+    n: STD_N_VISUAL
+  },
+  glottis: {
+    t: {
+      title: '1. T staging (성문암)',
+      subtitle: '진성대 국한(T1a/b) · 성대운동 · 연골 피질 장벽',
+      cols: ['핵심 판정 기준'],
+      rows: [
+        { label: '성대 국한 + 정상 운동 (전·후교련 포함)', cells: [{ code: 'T1a(1)/T1b(2)', cls: 'tn-1' }] },
+        { label: '성문상/하 확장 및/또는 성대운동 제한', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '성대고정 · 성문주위강(PGS) · 갑상연골 내측피질', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '갑상연골 외측피질 관통 · 윤상연골 · 후두외', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '척추전공간 · 경동맥 감쌈 · 종격동', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: '진성대는 림프관 극소 → T1–2 N0는 예방 경부치료 없이 TLM 또는 단독 RT.'
+    },
+    n: STD_N_VISUAL
+  },
+  subglottis: {
+    t: {
+      title: '1. T staging (성문하암)',
+      subtitle: '성문하 국한 → 성대 확장 → 연골 침범(T4a)',
+      cols: ['핵심 판정 기준'],
+      rows: [
+        { label: '성문하부(subglottis) 국한', cells: [{ code: 'T1', cls: 'tn-1' }] },
+        { label: '성대 확장 (운동 정상 또는 제한)', cells: [{ code: 'T2', cls: 'tn-2' }] },
+        { label: '성대고정 및/또는 갑상연골 내측피질', cells: [{ code: 'T3', cls: 'tn-3' }] },
+        { label: '윤상/갑상연골 침범 및/또는 후두외 침범', cells: [{ code: 'T4a', cls: 'tn-4a' }] },
+        { label: '척추전공간 · 경동맥 감쌈 · 종격동', cells: [{ code: 'T4b', cls: 'tn-4b' }] }
+      ],
+      footer: 'Level VI(기관주위/Delphian)·VII(상종격) 전이 흔함 → 수술 시 갑상선+중심경부절제 고려.'
     },
     n: STD_N_VISUAL
   },
