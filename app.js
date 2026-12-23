@@ -60,7 +60,10 @@ function renderHeatmapHTML(cancerId, compact = false, activeSel = null) {
         const isSel = activeSel && activeSel.m === 'M0' && activeSel.mIdx === mIdx && activeSel.t === r.t && activeSel.n === rawN;
         const clickAttr = val === '—' ? '' : (compact ? `onclick="openSite('${cancerId}')"` : `onclick="selectMatrixCell(${mIdx}, '${r.t}', '${rawN}', 'M0')"`);
         const txHtml = val === '—' ? '' : `<div class="tx-row">${renderTxSequence(getCellTxSeq(cancerId, r.t, rawN, 'M0', mIdx))}</div>`;
-        return `<div class="hm-tile ${tileClass(val)} ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><div>${val}</div>${txHtml}</div>`;
+        let dispVal = val;
+        if (cancerId === 'onb') dispVal = val === 'IA' ? 'A' : (val === 'II' ? 'B' : (val === 'III' ? 'C' : (val === 'IVB' ? 'D' : val)));
+        else if (cancerId === 'eac' && val === 'IVA') dispVal = 'IV';
+        return `<div class="hm-tile ${tileClass(val)} ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><div>${dispVal}</div>${txHtml}</div>`;
       }).join('');
       return `<div class="hm-row-label">${r.t}</div>${cells}`;
     }).join('');
@@ -208,7 +211,8 @@ function selectMatrixCell(mIdx, t, n, m) {
   renderMatrixSection();
   // Bidirectional sync with anatomy atlas overlay
   if (m === 'M0') {
-    currentDiagramStage = t;
+    currentDiagramStage = (currentSiteId === 'onb') ? (t === 'A' ? 'T1' : (t === 'B' ? 'T2' : 'T3')) :
+      (currentSiteId === 'cup' ? (t === 'EBV(+)' ? 'T1' : (t === 'HPV(+)' ? 'T2' : 'T3')) : t);
     const box = document.getElementById('detailAtlasBox');
     if (box) box.innerHTML = renderAtlasDiagram(currentSiteId, currentDiagramStage, currentDiagramView);
   }
