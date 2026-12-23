@@ -130,28 +130,71 @@ const ANAT_VIEWS = {
       { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 980, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '종격동/경동맥/척추전근막 침범' }
     ]
   },
-  larynx_cor: {
+  supra_cor: {
     image: 'assets/anat_coronal.jpg',
-    title: '관상면 (Coronal) — 아부위 · 갑상연골 내/외측피질',
+    title: '성문상암 관상면 — 아부위(T1/2) · PES/PGS(T3) · 외측피질(T4a)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 22, lx: 18, ly: 342, anchor: 'start', text: 'T1: 성대 정상운동', desc: '각 아부위 국한 및 정상 성대 운동' },
-      { stage: 'T2', shape: 'rect', x: 422, y: 215, width: 156, height: 96, rx: 14, lx: 18, ly: 256, anchor: 'start', text: 'T2: 인접 ± 운동제한', desc: '성문상/하 확장 및/또는 성대 운동 제한' },
-      { stage: 'T3', shape: 'rect', x: 382, y: 265, width: 32, height: 150, rx: 8, lx: 18, ly: 416, anchor: 'start', text: 'T3: 내측피질·성대고정', desc: '성대 고정, 성문주위강/후두개전강, 갑상연골 내측피질 침범' },
-      { stage: 'T3', shape: 'rect', x: 586, y: 265, width: 32, height: 150, rx: 8, lx: 980, ly: 416, anchor: 'end', text: 'T3: 성문주위강', desc: '후두 내 국한 (기능보존 CCRT 고려)' },
-      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 18, ly: 486, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '갑상연골 외측피질 관통, 기관/피대근/갑상선/식도 침범' },
-      { stage: 'T4a', shape: 'rect', x: 440, y: 555, width: 120, height: 65, rx: 10, lx: 980, ly: 582, anchor: 'end', text: 'T4a: 기관/갑상선', desc: '후두 외 침범 → 후두전절제술 원칙' },
+      { stage: 'T1', shape: 'ellipse', cx: 500, cy: 235, rx: 48, ry: 30, lx: 18, ly: 225, anchor: 'start', text: 'T1: 1아부위(정상운동)', desc: '성문상부 1개 아부위 국한 + 정상 성대운동' },
+      { stage: 'T2', shape: 'rect', x: 422, y: 215, width: 156, height: 96, rx: 14, lx: 980, ly: 256, anchor: 'end', text: 'T2: 인접/성문(고정-)', desc: '>1개 아부위/성문/설근·이상와내측 (고정 없음)' },
+      { stage: 'T3', shape: 'rect', x: 382, y: 265, width: 32, height: 150, rx: 8, lx: 18, ly: 396, anchor: 'start', text: 'T3: PGS·내측피질', desc: '성대고정, 윤상후부, PES, PGS, 내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 18, ly: 468, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '갑상연골 외측피질 관통, 후두외 침범' },
       { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 980, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '척추전공간, 경동맥 감쌈, 종격동 침범' }
     ]
   },
-  larynx_sag: {
+  supra_sag: {
     image: 'assets/anat_sagittal.jpg',
-    title: '시상면 (Sagittal) — 후두개전강(T3) · 갑상연골/기관(T4a)',
+    title: '성문상암 시상면 — 후두개전강(PES, T3) · 설근/후두개곡(T2)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 455, cy: 760, rx: 28, ry: 18, lx: 980, ly: 758, anchor: 'end', text: 'T1: 성대 국한', desc: '성대(정상 운동) 국한' },
-      { stage: 'T2', shape: 'ellipse', cx: 445, cy: 696, rx: 24, ry: 36, lx: 18, ly: 696, anchor: 'start', text: 'T2: 성문상/하 확장', desc: '인접 아부위 확장 ± 운동 제한' },
-      { stage: 'T3', shape: 'rect', x: 416, y: 706, width: 22, height: 42, rx: 6, lx: 18, ly: 742, anchor: 'start', text: 'T3: 후두개전강·내피질', desc: '후두개전강/성문주위강/내측피질 침범' },
-      { stage: 'T4a', shape: 'rect', x: 400, y: 735, width: 22, height: 62, rx: 6, lx: 18, ly: 792, anchor: 'start', text: 'T4a: 외측피질·갑상선', desc: '외측피질 관통, 갑상선/기관/식도 침범' },
-      { stage: 'T4b', shape: 'rect', x: 498, y: 690, width: 24, height: 180, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전공간', desc: '척추전공간/경동맥/종격동 침범' }
+      { stage: 'T1', shape: 'ellipse', cx: 448, cy: 678, rx: 22, ry: 22, lx: 980, ly: 668, anchor: 'end', text: 'T1: 1개 성문상 아부위', desc: '1개 아부위 국한 + 정상 운동' },
+      { stage: 'T2', shape: 'ellipse', cx: 422, cy: 656, rx: 28, ry: 26, lx: 18, ly: 656, anchor: 'start', text: 'T2: 후두개곡·설근 점막', desc: '고정 없는 인접 외측 점막 확장' },
+      { stage: 'T3', shape: 'rect', x: 416, y: 702, width: 24, height: 42, rx: 6, lx: 18, ly: 726, anchor: 'start', text: 'T3: 후두개전강(PES)', desc: '후두개전강(PES)·PGS·내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 398, y: 735, width: 24, height: 60, rx: 6, lx: 18, ly: 790, anchor: 'start', text: 'T4a: 외측피질·갑상선', desc: '외측피질 관통, 후두외 구조 침범' },
+      { stage: 'T4b', shape: 'rect', x: 498, y: 690, width: 24, height: 180, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전공간', desc: '척추전공간/경동맥/종격동' }
+    ]
+  },
+  glot_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '성문암 관상면 — T1a/b(진성대) · PGS/내측피질(T3) · 외측피질(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 20, lx: 18, ly: 338, anchor: 'start', text: 'T1a(1)/T1b(2): 성대', desc: '성대 국한(전·후교련 포함) + 정상 성대운동' },
+      { stage: 'T2', shape: 'rect', x: 432, y: 298, width: 136, height: 84, rx: 12, lx: 980, ly: 306, anchor: 'end', text: 'T2: 상/하 확장·제한', desc: '성문상/하 확장 및/또는 운동 제한' },
+      { stage: 'T3', shape: 'rect', x: 382, y: 280, width: 30, height: 130, rx: 8, lx: 18, ly: 406, anchor: 'start', text: 'T3: PGS·내측피질', desc: '성대고정, PGS, 갑상연골 내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 18, ly: 478, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '갑상연골 외측피질 관통, 윤상연골/기관/갑상선 침범' },
+      { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 980, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '척추전공간, 경동맥 감쌈, 종격동 침범' }
+    ]
+  },
+  glot_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '성문암 시상면 — 진성대(T1) · 갑상연골 내/외측피질(T3/T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 455, cy: 760, rx: 28, ry: 16, lx: 980, ly: 758, anchor: 'end', text: 'T1: 진성대 국한', desc: '정상 운동, 전·후교련 포함' },
+      { stage: 'T2', shape: 'rect', x: 432, y: 720, width: 42, height: 68, rx: 8, lx: 18, ly: 716, anchor: 'start', text: 'T2: 상/하 확장', desc: '성문상/하 확장 및/또는 운동 제한' },
+      { stage: 'T3', shape: 'rect', x: 416, y: 730, width: 20, height: 48, rx: 6, lx: 18, ly: 768, anchor: 'start', text: 'T3: 내측피질·PGS', desc: '성대고정, PGS, 내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 396, y: 730, width: 22, height: 68, rx: 6, lx: 18, ly: 816, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '외측피질 관통, 윤상연골/기관/갑상선 침범' },
+      { stage: 'T4b', shape: 'rect', x: 498, y: 690, width: 24, height: 180, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전공간', desc: '척추전공간/경동맥/종격동' }
+    ]
+  },
+  subglot_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '성문하암 관상면 — 성문하(T1) · 윤상/갑상연골(T4a) · 중심경부 LN',
+    regions: [
+      { stage: 'T1', shape: 'rect', x: 446, y: 378, width: 108, height: 84, rx: 14, lx: 18, ly: 416, anchor: 'start', text: 'T1: 성문하부 국한', desc: '성문하부에 국한' },
+      { stage: 'T2', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 22, lx: 18, ly: 336, anchor: 'start', text: 'T2: 성대 확장', desc: '성대 확장 (정상 또는 운동 제한)' },
+      { stage: 'T3', shape: 'rect', x: 382, y: 330, width: 32, height: 105, rx: 8, lx: 980, ly: 382, anchor: 'end', text: 'T3: 고정·내측피질', desc: '성대 고정 및/또는 갑상연골 내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 400, y: 472, width: 200, height: 74, rx: 12, lx: 980, ly: 516, anchor: 'end', text: 'T4a: 윤상/갑상연골', desc: '윤상연골 또는 갑상연골 침범, 기관/갑상선 침범' },
+      { stage: 'T4a', shape: 'ellipse', cx: 500, cy: 845, rx: 88, ry: 48, lx: 18, ly: 848, anchor: 'start', text: 'Level VI/VII LN', desc: '중심경부(Delphian/기관주위)·상종격동 전이 흔함' },
+      { stage: 'T4b', shape: 'rect', x: 420, y: 760, width: 160, height: 55, rx: 10, lx: 980, ly: 786, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '척추전공간, 경동맥 감쌈, 종격동 침범' }
+    ]
+  },
+  subglot_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '성문하암 시상면 — 윤상연골/기관/갑상선(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'rect', x: 438, y: 782, width: 42, height: 42, rx: 8, lx: 980, ly: 788, anchor: 'end', text: 'T1: 성문하 국한', desc: '성문하부 국한' },
+      { stage: 'T2', shape: 'ellipse', cx: 455, cy: 758, rx: 28, ry: 18, lx: 980, ly: 734, anchor: 'end', text: 'T2: 성대 확장', desc: '성대 확장 (정상 또는 운동 제한)' },
+      { stage: 'T3', shape: 'rect', x: 416, y: 736, width: 22, height: 44, rx: 6, lx: 18, ly: 742, anchor: 'start', text: 'T3: 내측피질·고정', desc: '성대고정 / 갑상연골 내측피질' },
+      { stage: 'T4a', shape: 'rect', x: 418, y: 808, width: 52, height: 95, rx: 8, lx: 18, ly: 842, anchor: 'start', text: 'T4a: 윤상·기관·갑상선', desc: '윤상/갑상연골, 기관, 갑상선, 식도 침범' },
+      { stage: 'T4b', shape: 'rect', x: 498, y: 720, width: 24, height: 170, rx: 6, lx: 980, ly: 856, anchor: 'end', text: 'T4b: 척추전공간', desc: '척추전공간/경동맥/종격동' }
     ]
   },
   thyroid_cor: {
@@ -297,7 +340,9 @@ const DUAL_VIEW_MAP = {
   opx_pos:  { stages: ['T1','T2','T3','T4'],        views: ['opx_pos_sag', 'opx_pos_ax'] },
   opx_neg:  { stages: ['T1','T2','T3','T4a','T4b'], views: ['opx_neg_sag', 'opx_neg_ax'] },
   hypo:     { stages: ['T1','T2','T3','T4a','T4b'], views: ['hypo_sag', 'hypo_cor'] },
-  larynx:   { stages: ['T1','T2','T3','T4a','T4b'], views: ['larynx_cor', 'larynx_sag'] },
+  supraglottis: { stages: ['T1','T2','T3','T4a','T4b'], views: ['supra_cor', 'supra_sag'] },
+  glottis:      { stages: ['T1','T2','T3','T4a','T4b'], views: ['glot_cor', 'glot_sag'] },
+  subglottis:   { stages: ['T1','T2','T3','T4a','T4b'], views: ['subglot_cor', 'subglot_sag'] },
   sinus:    { stages: ['T1','T2','T3','T4a','T4b'], views: ['sinus_sag', 'sinus_ax'] },
   salivary: { stages: ['T1','T2','T3','T4a','T4b'], views: ['salivary_ax', 'salivary_cor'] },
   melanoma: { stages: ['T3','T4a','T4b'],           views: ['melanoma_sag', 'melanoma_ax'] },
