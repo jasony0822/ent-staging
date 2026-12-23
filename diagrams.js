@@ -1,5 +1,5 @@
-// Textbook-quality anatomy illustrations + interactive translucent SVG staging region overlays
-// Base images live in assets/anat_sagittal.jpg, assets/anat_axial.jpg, assets/anat_coronal.jpg (800x800, text-free, watermark-free)
+// Dual Side-by-Side Textbook Anatomy Atlas + Interactive Translucent SVG Staging Overlays
+// Base images: assets/anat_sagittal.jpg, assets/anat_axial.jpg, assets/anat_coronal.jpg (800x800, text-free)
 
 const STAGE_STYLE = {
   T1:  { fill: '#22c55e', stroke: '#15803d', bg: '#dcfce7', fg: '#14532d' },
@@ -12,25 +12,33 @@ const STAGE_STYLE = {
   N1b: { fill: '#ec4899', stroke: '#be185d', bg: '#fce7f3', fg: '#831843' }
 };
 
-// Region specs use 0..1000 normalized coordinate space calibrated from scratch/grid_*.png
-const ANAT_MAPS = {
-  oral: {
+// Reusable calibrated view specs (0..1000 space verified on scratch/grid_*.png)
+const ANAT_VIEWS = {
+  oral_sag: {
     image: 'assets/anat_sagittal.jpg',
-    title: '구강암 (시상면) — DOI 깊이 · 피질골 · 저작공간',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
+    title: '시상면 (Sagittal) — DOI 깊이 · 피질골',
     regions: [
       { stage: 'T1', shape: 'ellipse', cx: 332, cy: 590, rx: 40, ry: 22, lx: 18, ly: 584, anchor: 'start', text: 'T1: ≤2cm · DOI ≤5mm', desc: '표층 구강 점막 국한 (≤2 cm, DOI ≤5 mm)' },
       { stage: 'T2', shape: 'ellipse', cx: 348, cy: 616, rx: 58, ry: 26, lx: 18, ly: 630, anchor: 'start', text: 'T2: 2~4cm / DOI 5~10mm', desc: '≤2cm & DOI>5mm, 또는 2~4cm & DOI≤10mm' },
       { stage: 'T3', shape: 'ellipse', cx: 356, cy: 650, rx: 64, ry: 25, lx: 18, ly: 676, anchor: 'start', text: 'T3: DOI >10mm / >4cm', desc: '2~4cm & DOI>10mm, 또는 >4cm & DOI≤10mm' },
-      { stage: 'T4a', shape: 'rect', x: 252, y: 506, width: 48, height: 60, rx: 8, lx: 18, ly: 520, anchor: 'start', text: 'T4a: 상악 피질골/상악동', desc: '하악·상악 피질골 관통, 안면 피부, 상악동 침범 (>4cm & DOI>10mm 포함)' },
+      { stage: 'T4a', shape: 'rect', x: 252, y: 506, width: 48, height: 60, rx: 8, lx: 18, ly: 520, anchor: 'start', text: 'T4a: 상악 피질골/상악동', desc: '하악·상악 피질골 관통, 안면 피부, 상악동 침범' },
       { stage: 'T4a', shape: 'rect', x: 248, y: 610, width: 48, height: 80, rx: 8, lx: 18, ly: 722, anchor: 'start', text: 'T4a: 하악 피질골 관통', desc: '하악·상악 피질골 관통, 안면 피부, 상악동 침범' },
-      { stage: 'T4b', shape: 'polygon', pts: '472,425 538,425 548,505 478,515', lx: 980, ly: 468, anchor: 'end', text: 'T4b: 두개저·저작공간·ICA', desc: '저작공간(masticator space), 익돌판, 두개저, 내경동맥(ICA) 감쌈' }
+      { stage: 'T4b', shape: 'polygon', pts: '472,425 538,425 548,505 478,515', lx: 980, ly: 468, anchor: 'end', text: 'T4b: 두개저·저작공간', desc: '저작공간(masticator space), 익돌판, 두개저, 내경동맥(ICA) 감쌈' }
     ]
   },
-  npc_axial: {
+  oral_ax: {
     image: 'assets/anat_axial.jpg',
-    title: '비인두암 9판 (횡단면) — 인두곁공간 · 익돌판 · 외측익돌근 경계',
-    stages: ['T1', 'T2', 'T3', 'T4'],
+    title: '횡단면 (Axial) — T4a(상악동/피부) vs T4b(저작공간/익돌판/ICA)',
+    regions: [
+      { stage: 'T4a', shape: 'ellipse', cx: 362, cy: 290, rx: 56, ry: 52, lx: 18, ly: 240, anchor: 'start', text: 'T4a: 상악동 침범', desc: '상악동·피질골·피부 침범' },
+      { stage: 'T4b', shape: 'ellipse', cx: 295, cy: 452, rx: 56, ry: 54, lx: 18, ly: 452, anchor: 'start', text: 'T4b: 저작공간(익돌근)', desc: '저작공간 침범은 T4b' },
+      { stage: 'T4b', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 366, anchor: 'start', text: 'T4b: 익돌판(뼈)', desc: '익돌판 침범은 T4b' },
+      { stage: 'T4b', shape: 'ellipse', cx: 665, cy: 600, rx: 38, ry: 34, lx: 980, ly: 602, anchor: 'end', text: 'T4b: 경동맥(ICA) 감쌈', desc: '내경동맥(ICA) 감쌈' }
+    ]
+  },
+  npc_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — PPS · 익돌근 · 익돌판 · 이하선',
     regions: [
       { stage: 'T1', shape: 'ellipse', cx: 500, cy: 472, rx: 84, ry: 60, lx: 980, ly: 438, anchor: 'end', text: 'T1: 비인두 (PPS 정상)', desc: '비인두 국한, 또는 PPS 침범 없이 비강/구인두 침범' },
       { stage: 'T1', shape: 'rect', x: 432, y: 175, width: 136, height: 205, rx: 22, lx: 500, ly: 32, anchor: 'middle', text: 'T1: 비강 확장 (PPS 정상)', desc: '인두곁공간(PPS) 침범 없는 비강 침범' },
@@ -38,164 +46,229 @@ const ANAT_MAPS = {
       { stage: 'T2', shape: 'polygon', pts: '588,475 670,480 678,555 595,560', lx: 980, ly: 520, anchor: 'end', text: 'T2: PPS·익돌근', desc: '인두곁공간(PPS) 및/또는 내·외측익돌근, 척추전근 침범' },
       { stage: 'T2', shape: 'rect', x: 405, y: 546, width: 190, height: 50, rx: 10, lx: 500, ly: 966, anchor: 'middle', text: 'T2: 척추전근 (노랑) / T3: 경추 (주황)', desc: '척추전근까지 T2, 경추 골침범 시 T3' },
       { stage: 'T2', shape: 'ellipse', cx: 315, cy: 448, rx: 46, ry: 44, lx: 18, ly: 438, anchor: 'start', text: 'T2: 내·외측익돌근', desc: '외측익돌근 전외측면 이내는 T2' },
-      { stage: 'T3', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 356, anchor: 'start', text: 'T3: 익돌판(뼈)·부비동', desc: '두개저 골, 경추, 익돌판(뼈), 부비동(상악동 등) 침범' },
+      { stage: 'T3', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 356, anchor: 'start', text: 'T3: 익돌판(뼈)·부비동', desc: '두개저 골, 경추, 익돌판(뼈), 부비동 침범' },
       { stage: 'T3', shape: 'ellipse', cx: 500, cy: 678, rx: 120, ry: 68, lx: 980, ly: 748, anchor: 'end', text: 'T3: 경추 골침범', desc: '경추 및 두개저 골구조 침범' },
       { stage: 'T4', shape: 'ellipse', cx: 238, cy: 582, rx: 62, ry: 68, lx: 18, ly: 632, anchor: 'start', text: 'T4: 이하선·익돌근 너머', desc: '두개내, 뇌신경(CN), 하인두, 안와, 이하선, 외측익돌근 전외측면 너머' },
       { stage: 'T4', shape: 'ellipse', cx: 762, cy: 582, rx: 62, ry: 68, lx: 980, ly: 632, anchor: 'end', text: 'T4: 이하선·너머', desc: '외측익돌근 전외측면 너머 광범위 연부조직 침범' }
     ]
   },
-  npc_sagittal: {
+  npc_sag: {
     image: 'assets/anat_sagittal.jpg',
-    title: '비인두암 9판 (시상면) — 수직 경계 (구인두 T1 vs 하인두 T4)',
-    stages: ['T1', 'T2', 'T3', 'T4'],
+    title: '시상면 (Sagittal) — 수직 경계 (구인두 T1 vs 하인두 T4)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 462, cy: 492, rx: 38, ry: 34, lx: 740, ly: 506, anchor: 'start', text: 'T1: 비인두·비강·구인두', desc: '비인두 국한 ± 비강·구인두 (PPS 정상)' },
-      { stage: 'T1', shape: 'rect', x: 230, y: 405, width: 185, height: 85, rx: 16, lx: 40, ly: 432, anchor: 'start', text: 'T1: 비강', desc: '비강 확장은 T1' },
-      { stage: 'T1', shape: 'rect', x: 428, y: 540, width: 62, height: 112, rx: 12, lx: 740, ly: 598, anchor: 'start', text: 'T1: 구인두 (주의!)', desc: '구인두 침범까지는 T1!' },
-      { stage: 'T2', shape: 'rect', x: 486, y: 492, width: 22, height: 165, rx: 6, lx: 740, ly: 552, anchor: 'start', text: 'T2: 척추전근', desc: '인두곁공간(PPS)·익돌근·척추전근 침범' },
-      { stage: 'T3', shape: 'ellipse', cx: 452, cy: 426, rx: 34, ry: 26, lx: 40, ly: 356, anchor: 'start', text: 'T3: 접형동·부비동·두개저', desc: '두개저 골구조(clivus), 경추, 익돌판, 부비동 침범' },
-      { stage: 'T3', shape: 'rect', x: 504, y: 504, width: 58, height: 188, rx: 8, lx: 740, ly: 660, anchor: 'start', text: 'T3: 경추 골침범', desc: '경추 및 사대(clivus) 침범' },
-      { stage: 'T4', shape: 'ellipse', cx: 472, cy: 318, rx: 115, ry: 58, lx: 40, ly: 204, anchor: 'start', text: 'T4: 두개내·뇌신경(CN)', desc: '두개내 침범, 뇌신경, 안와, 이하선, 하인두 침범' },
-      { stage: 'T4', shape: 'rect', x: 474, y: 694, width: 32, height: 100, rx: 8, lx: 740, ly: 748, anchor: 'start', text: 'T4: 하인두 (급상승!)', desc: '하인두까지 내려가면 바로 T4!' }
+      { stage: 'T1', shape: 'ellipse', cx: 462, cy: 492, rx: 38, ry: 34, lx: 980, ly: 502, anchor: 'end', text: 'T1: 비인두', desc: '비인두 국한 ± 비강·구인두 (PPS 정상)' },
+      { stage: 'T1', shape: 'rect', x: 230, y: 405, width: 185, height: 85, rx: 16, lx: 18, ly: 432, anchor: 'start', text: 'T1: 비강', desc: '비강 확장은 T1' },
+      { stage: 'T1', shape: 'rect', x: 428, y: 540, width: 62, height: 112, rx: 12, lx: 980, ly: 604, anchor: 'end', text: 'T1: 구인두 (주의!)', desc: '구인두 침범까지는 T1!' },
+      { stage: 'T2', shape: 'rect', x: 486, y: 492, width: 22, height: 165, rx: 6, lx: 980, ly: 554, anchor: 'end', text: 'T2: 척추전근', desc: '인두곁공간(PPS)·익돌근·척추전근 침범' },
+      { stage: 'T3', shape: 'ellipse', cx: 452, cy: 426, rx: 34, ry: 26, lx: 18, ly: 356, anchor: 'start', text: 'T3: 접형동·두개저', desc: '두개저 골구조(clivus), 경추, 익돌판, 부비동 침범' },
+      { stage: 'T3', shape: 'rect', x: 504, y: 504, width: 58, height: 188, rx: 8, lx: 980, ly: 662, anchor: 'end', text: 'T3: 경추 골침범', desc: '경추 및 사대(clivus) 침범' },
+      { stage: 'T4', shape: 'ellipse', cx: 472, cy: 318, rx: 115, ry: 58, lx: 18, ly: 204, anchor: 'start', text: 'T4: 두개내·뇌신경(CN)', desc: '두개내 침범, 뇌신경, 안와, 이하선, 하인두 침범' },
+      { stage: 'T4', shape: 'rect', x: 474, y: 694, width: 32, height: 100, rx: 8, lx: 980, ly: 748, anchor: 'end', text: 'T4: 하인두 (급상승!)', desc: '하인두까지 내려가면 바로 T4!' }
     ]
   },
-  opx_pos: {
+  opx_pos_sag: {
     image: 'assets/anat_sagittal.jpg',
-    title: '구인두암 p16(+) (시상면) — 후두개 설측면(T3) vs 하악/외재설근/후두(T4)',
-    stages: ['T1', 'T2', 'T3', 'T4'],
+    title: '시상면 (Sagittal) — 후두개 설측면(T3) vs 하악/후두(T4)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 458, cy: 595, rx: 34, ry: 32, lx: 740, ly: 595, anchor: 'start', text: 'T1(≤2) · T2(2~4cm)', desc: '편도/설근부/연구개 크기 기준 (T1 ≤2cm, T2 >2~4cm)' },
-      { stage: 'T2', shape: 'ellipse', cx: 454, cy: 615, rx: 46, ry: 44, lx: 740, ly: 640, anchor: 'start', text: 'T2: >2cm ~ ≤4cm', desc: '원발 >2cm ~ ≤4cm' },
-      { stage: 'T3', shape: 'polygon', pts: '422,648 470,645 452,695 424,690', lx: 740, ly: 692, anchor: 'start', text: 'T3: 후두개 설측면 / >4cm', desc: '>4cm 또는 후두개 설측면 확장 (후두 침범 아님!)' },
-      { stage: 'T4', shape: 'ellipse', cx: 356, cy: 660, rx: 60, ry: 32, lx: 40, ly: 688, anchor: 'start', text: 'T4: 외재설근·하악', desc: '후두, 외재설근, 내측익돌근, 경구개, 하악 또는 그 너머 (p16+는 T4a/b 미분리)' },
-      { stage: 'T4', shape: 'rect', x: 300, y: 506, width: 102, height: 26, rx: 6, lx: 40, ly: 520, anchor: 'start', text: 'T4: 경구개', desc: '경구개 침범 시 T4' },
-      { stage: 'T4', shape: 'ellipse', cx: 445, cy: 748, rx: 34, ry: 34, lx: 740, ly: 752, anchor: 'start', text: 'T4: 후두 침범', desc: '후두 침범 시 T4' }
+      { stage: 'T1', shape: 'ellipse', cx: 458, cy: 595, rx: 34, ry: 32, lx: 980, ly: 590, anchor: 'end', text: 'T1(≤2) · T2(2~4cm)', desc: '편도/설근부/연구개 크기 기준 (T1 ≤2cm, T2 >2~4cm)' },
+      { stage: 'T2', shape: 'ellipse', cx: 454, cy: 615, rx: 46, ry: 44, lx: 980, ly: 640, anchor: 'end', text: 'T2: >2cm ~ ≤4cm', desc: '원발 >2cm ~ ≤4cm' },
+      { stage: 'T3', shape: 'polygon', pts: '422,648 470,645 452,695 424,690', lx: 980, ly: 692, anchor: 'end', text: 'T3: 후두개 설측면', desc: '>4cm 또는 후두개 설측면 확장 (후두 침범 아님!)' },
+      { stage: 'T4', shape: 'ellipse', cx: 356, cy: 660, rx: 60, ry: 32, lx: 18, ly: 688, anchor: 'start', text: 'T4: 외재설근·하악', desc: '후두, 외재설근, 내측익돌근, 경구개, 하악 또는 그 너머' },
+      { stage: 'T4', shape: 'rect', x: 300, y: 506, width: 102, height: 26, rx: 6, lx: 18, ly: 520, anchor: 'start', text: 'T4: 경구개', desc: '경구개 침범 시 T4' },
+      { stage: 'T4', shape: 'ellipse', cx: 445, cy: 748, rx: 34, ry: 34, lx: 980, ly: 752, anchor: 'end', text: 'T4: 후두 침범', desc: '후두 침범 시 T4' }
     ]
   },
-  opx_neg: {
-    image: 'assets/anat_sagittal.jpg',
-    title: '구인두암 p16(-) (시상면) — T4a(절제가능) vs T4b(두개저/경동맥)',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
-    regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 458, cy: 595, rx: 30, ry: 28, lx: 740, ly: 575, anchor: 'start', text: 'T1(≤2cm) · T2(2~4cm)', desc: '원발 크기 기준 T1/T2' },
-      { stage: 'T3', shape: 'polygon', pts: '422,648 470,645 452,695 424,690', lx: 740, ly: 650, anchor: 'start', text: 'T3: 후두개 설측면 / >4cm', desc: '>4cm 또는 후두개 설측면 점막 확장' },
-      { stage: 'T4a', shape: 'ellipse', cx: 356, cy: 660, rx: 60, ry: 32, lx: 40, ly: 688, anchor: 'start', text: 'T4a: 외재설근·하악', desc: '후두, 외재설근, 내측익돌근, 경구개, 하악 침범' },
-      { stage: 'T4a', shape: 'rect', x: 300, y: 506, width: 102, height: 26, rx: 6, lx: 40, ly: 520, anchor: 'start', text: 'T4a: 경구개', desc: '경구개 침범 시 T4a' },
-      { stage: 'T4a', shape: 'ellipse', cx: 445, cy: 748, rx: 34, ry: 34, lx: 740, ly: 748, anchor: 'start', text: 'T4a: 후두', desc: '후두 침범 시 T4a' },
-      { stage: 'T4b', shape: 'polygon', pts: '466,430 534,430 540,515 472,518', lx: 740, ly: 468, anchor: 'start', text: 'T4b: 두개저·외측익돌근·ICA', desc: '외측익돌근, 익돌판, 측방 비인두, 두개저, 경동맥 감쌈' }
-    ]
-  },
-  hypo: {
-    image: 'assets/anat_sagittal.jpg',
-    title: '하인두암 (시상면) — 식도 점막(T3) vs 연골/식도근(T4a) vs 척추전근막(T4b)',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
-    regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 486, cy: 722, rx: 18, ry: 28, lx: 730, ly: 680, anchor: 'start', text: 'T1(1아부위≤2)·T2(>1아부위/2~4)', desc: '하인두 1아부위 ≤2cm(T1), >1아부위 또는 2~4cm(T2)' },
-      { stage: 'T3', shape: 'rect', x: 472, y: 742, width: 32, height: 70, rx: 8, lx: 730, ly: 748, anchor: 'start', text: 'T3: 편측후두고정·식도점막', desc: '>4cm, 편측 후두 고정(hemilarynx fixation), 또는 식도 점막 침범' },
-      { stage: 'T4a', shape: 'rect', x: 492, y: 810, width: 42, height: 85, rx: 8, lx: 730, ly: 838, anchor: 'start', text: 'T4a: 식도근육층 침범', desc: '갑상/윤상연골, 설골, 갑상선, 식도근, 중심구획 연부조직' },
-      { stage: 'T4a', shape: 'rect', x: 400, y: 716, width: 28, height: 80, rx: 6, lx: 40, ly: 748, anchor: 'start', text: 'T4a: 갑상·윤상연골/갑상선', desc: '갑상/윤상연골, 설골, 갑상선 침범' },
-      { stage: 'T4b', shape: 'rect', x: 500, y: 635, width: 24, height: 220, rx: 6, lx: 730, ly: 598, anchor: 'start', text: 'T4b: 척추전근막·ICA·종격동', desc: '척추전근막, 경동맥 감쌈, 종격동 구조물 침범' }
-    ]
-  },
-  larynx: {
-    image: 'assets/anat_coronal.jpg',
-    title: '후두암 (관상면) — 아부위 · 갑상연골 내/외측피질 장벽',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
-    regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 22, lx: 40, ly: 342, anchor: 'start', text: 'T1: 성대(T1a/b) 정상 운동', desc: '각 아부위 국한 및 정상 성대 운동' },
-      { stage: 'T2', shape: 'rect', x: 422, y: 215, width: 156, height: 96, rx: 14, lx: 40, ly: 256, anchor: 'start', text: 'T2: 인접 아부위 ± 운동제한', desc: '성문상/하 확장 및/또는 성대 운동 제한' },
-      { stage: 'T3', shape: 'rect', x: 382, y: 265, width: 32, height: 150, rx: 8, lx: 40, ly: 416, anchor: 'start', text: 'T3: 성대고정·내측피질', desc: '성대 고정, 성문주위강/후두개전강, 갑상연골 내측피질 침범' },
-      { stage: 'T3', shape: 'rect', x: 586, y: 265, width: 32, height: 150, rx: 8, lx: 960, ly: 416, anchor: 'end', text: 'T3: 성문주위강·내측피질', desc: '후두 내 국한 (기능보존 CCRT 고려 경계)' },
-      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 40, ly: 486, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '갑상연골 외측피질 관통, 기관/피대근/갑상선/식도 침범' },
-      { stage: 'T4a', shape: 'rect', x: 440, y: 555, width: 120, height: 65, rx: 10, lx: 960, ly: 582, anchor: 'end', text: 'T4a: 기관/갑상선 확장', desc: '후두 외 침범 → 후두전절제술 원칙' },
-      { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 960, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA·척추전', desc: '척추전공간, 경동맥 감쌈, 종격동 침범' }
-    ]
-  },
-  sinus: {
-    image: 'assets/anat_sagittal.jpg',
-    title: '비강·부비동암 (시상면) — 비강(T1/2) · 사상판(T3/4a) · 경막/뇌(T4b)',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
-    regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 318, cy: 452, rx: 68, ry: 34, lx: 40, ly: 468, anchor: 'start', text: 'T1: 1아부위 / 상악동 점막', desc: '상악동 점막(골미란 없음) / 비강·사골 1개 아부위' },
-      { stage: 'T2', shape: 'rect', x: 282, y: 506, width: 112, height: 24, rx: 6, lx: 40, ly: 530, anchor: 'start', text: 'T2: 골미란(경구개)/2아부위', desc: '상악동 골미란(경구개/중비도) / 비강·사골 2개 아부위' },
-      { stage: 'T3', shape: 'rect', x: 348, y: 386, width: 66, height: 38, rx: 8, lx: 40, ly: 392, anchor: 'start', text: 'T3: 사상판(비강/사골)', desc: '비강/사골: 사상판·안와내벽/저·구개 | 상악동: 후벽·안와저·사골동' },
-      { stage: 'T4a', shape: 'ellipse', cx: 282, cy: 330, rx: 28, ry: 40, lx: 40, ly: 316, anchor: 'start', text: 'T4a: 전두동·접형동·익돌판', desc: '전안와, 피부, 익돌판, 전두동/접형동, 사상판(상악동)' },
-      { stage: 'T4a', shape: 'ellipse', cx: 452, cy: 428, rx: 30, ry: 26, lx: 740, ly: 432, anchor: 'start', text: 'T4a: 접형동', desc: '접형동 침범은 T4a' },
-      { stage: 'T4b', shape: 'ellipse', cx: 456, cy: 312, rx: 110, ry: 62, lx: 740, ly: 292, anchor: 'start', text: 'T4b: 안와첨·경막·뇌·사대', desc: '안와첨, 경막, 뇌, 중두개와, V2외 뇌신경, 비인두, 사대' }
-    ]
-  },
-  salivary: {
+  opx_pos_ax: {
     image: 'assets/anat_axial.jpg',
-    title: '주타액선암 (횡단면) — 이하선 실질내(T1~2) · 실질외(T3) · 안면신경(T4a)',
-    stages: ['T1', 'T2', 'T3', 'T4a', 'T4b'],
+    title: '횡단면 (Axial) — T4(내측익돌근 이상) 및 경부 림프절(cN)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 235, cy: 575, rx: 30, ry: 30, lx: 22, ly: 556, anchor: 'start', text: 'T1(≤2cm)·T2(2~4cm)', desc: '타액선 실질 내 국한 (실질외 침범 없음)' },
-      { stage: 'T2', shape: 'ellipse', cx: 235, cy: 575, rx: 48, ry: 46, lx: 22, ly: 604, anchor: 'start', text: 'T2: 실질내 2~4cm', desc: '실질외 침범 없는 2~4cm' },
-      { stage: 'T3', shape: 'ellipse', cx: 235, cy: 578, rx: 68, ry: 66, lx: 22, ly: 656, anchor: 'start', text: 'T3: >4cm / 실질외 침범', desc: '>4cm 또는 임상적·육안적 실질외 연부조직 침범' },
-      { stage: 'T4a', shape: 'ellipse', cx: 765, cy: 580, rx: 66, ry: 66, lx: 978, ly: 580, anchor: 'end', text: 'T4a: 안면신경·피부·하악·외이도', desc: '안면신경(CN VII), 피부, 하악골, 외이도 침범' },
-      { stage: 'T4b', shape: 'polygon', pts: '368,365 426,385 415,446 362,422', lx: 22, ly: 356, anchor: 'start', text: 'T4b: 두개저·익돌판·ICA', desc: '두개저, 익돌판 침범 및/또는 경동맥 감쌈' }
+      { stage: 'T4', shape: 'ellipse', cx: 332, cy: 468, rx: 40, ry: 40, lx: 18, ly: 452, anchor: 'start', text: 'T4: 내·외측익돌근', desc: 'p16+는 T4a/T4b 구분 없이 내측익돌근 이상이면 T4' },
+      { stage: 'T4', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 366, anchor: 'start', text: 'T4: 익돌판', desc: '익돌판 침범도 T4' },
+      { stage: 'T4', shape: 'ellipse', cx: 665, cy: 600, rx: 38, ry: 34, lx: 980, ly: 602, anchor: 'end', text: 'T4: 경동맥(ICA)', desc: '경동맥 주변 침범도 T4' }
     ]
   },
-  melanoma: {
+  opx_neg_sag: {
     image: 'assets/anat_sagittal.jpg',
-    title: '점막 흑색종 (시상면) — T1/T2 없음, T3부터 시작',
-    stages: ['T3', 'T4a', 'T4b'],
+    title: '시상면 (Sagittal) — T4a(외재설근/후두) vs T4b(두개저)',
     regions: [
-      { stage: 'T3', shape: 'ellipse', cx: 325, cy: 452, rx: 72, ry: 36, lx: 40, ly: 452, anchor: 'start', text: 'T3: 점막 국한 (두께 무관)', desc: 'T1/T2 없음! 두께·크기 무관하게 점막 및 직하부 연부조직 국한' },
-      { stage: 'T4a', shape: 'rect', x: 272, y: 504, width: 128, height: 34, rx: 8, lx: 40, ly: 536, anchor: 'start', text: 'T4a: 심부연부·연골·골·피부', desc: '심부 연부조직, 연골, 골, 상부 피부 침범' },
-      { stage: 'T4b', shape: 'ellipse', cx: 472, cy: 318, rx: 112, ry: 58, lx: 740, ly: 300, anchor: 'start', text: 'T4b: 뇌·경막·두개저·하위CN', desc: '뇌, 경막, 두개저, 하위 CN(IX-XII), 저작공간, 경동맥, 종격동' }
+      { stage: 'T1', shape: 'ellipse', cx: 458, cy: 595, rx: 30, ry: 28, lx: 980, ly: 575, anchor: 'end', text: 'T1(≤2)·T2(2~4cm)', desc: '원발 크기 기준 T1/T2' },
+      { stage: 'T3', shape: 'polygon', pts: '422,648 470,645 452,695 424,690', lx: 980, ly: 650, anchor: 'end', text: 'T3: 후두개 설측면', desc: '>4cm 또는 후두개 설측면 점막 확장' },
+      { stage: 'T4a', shape: 'ellipse', cx: 356, cy: 660, rx: 60, ry: 32, lx: 18, ly: 688, anchor: 'start', text: 'T4a: 외재설근·하악', desc: '후두, 외재설근, 내측익돌근, 경구개, 하악 침범' },
+      { stage: 'T4a', shape: 'rect', x: 300, y: 506, width: 102, height: 26, rx: 6, lx: 18, ly: 520, anchor: 'start', text: 'T4a: 경구개', desc: '경구개 침범 시 T4a' },
+      { stage: 'T4a', shape: 'ellipse', cx: 445, cy: 748, rx: 34, ry: 34, lx: 980, ly: 748, anchor: 'end', text: 'T4a: 후두', desc: '후두 침범 시 T4a' },
+      { stage: 'T4b', shape: 'polygon', pts: '466,430 534,430 540,515 472,518', lx: 980, ly: 468, anchor: 'end', text: 'T4b: 두개저·ICA', desc: '외측익돌근, 익돌판, 측방 비인두, 두개저, 경동맥 감쌈' }
     ]
   },
-  thyroid: {
-    image: 'assets/anat_coronal.jpg',
-    title: '갑상선암 (관상면) — 피대근(T3b) · 기관/RLN(T4a) · N1a vs N1b',
-    stages: ['T1', 'T2', 'T3a', 'T3b', 'T4a', 'T4b', 'N1a', 'N1b'],
+  opx_neg_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 내측익돌근(T4a) vs 외측익돌근·익돌판(T4b)',
     regions: [
-      { stage: 'T1', shape: 'ellipse', cx: 372, cy: 650, rx: 32, ry: 36, lx: 38, ly: 638, anchor: 'start', text: 'T1(≤2)·T2(2~4)·T3a(>4cm)', desc: '갑상선 내 국한 (T1 ≤2cm, T2 2~4cm, T3a >4cm)' },
-      { stage: 'T3b', shape: 'ellipse', cx: 628, cy: 650, rx: 66, ry: 90, lx: 962, ly: 638, anchor: 'end', text: 'T3b: 육안적 피대근 침범', desc: '크기 무관, 육안적 피대근(gross strap muscles) 침범' },
-      { stage: 'T4a', shape: 'rect', x: 432, y: 515, width: 136, height: 105, rx: 12, lx: 962, ly: 540, anchor: 'end', text: 'T4a: 후두·기관·식도·RLN', desc: '피하, 후두, 기관, 식도, 반회후두신경(RLN) 침범' },
-      { stage: 'T4b', shape: 'rect', x: 416, y: 785, width: 168, height: 90, rx: 12, lx: 38, ly: 760, anchor: 'start', text: 'T4b: 척추전근막·대혈관', desc: '척추전근막, 경동맥/종격동 혈관 감쌈' },
-      { stage: 'N1a', shape: 'ellipse', cx: 500, cy: 855, rx: 95, ry: 52, lx: 962, ly: 878, anchor: 'end', text: 'N1a: 중심경부 (VI/VII)', desc: 'Level VI (기관주위·기관전) 및 Level VII (상종격동)' },
-      { stage: 'N1b', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 38, ly: 340, anchor: 'start', text: 'N1b: 측경부 (I~V)·인두후', desc: '편측/양측/반대측 측경부(I~V) 또는 인두후 LN' }
+      { stage: 'T4a', shape: 'ellipse', cx: 340, cy: 472, rx: 36, ry: 34, lx: 18, ly: 492, anchor: 'start', text: 'T4a: 내측익돌근', desc: '내측익돌근 침범은 T4a' },
+      { stage: 'T4b', shape: 'ellipse', cx: 288, cy: 422, rx: 42, ry: 44, lx: 18, ly: 416, anchor: 'start', text: 'T4b: 외측익돌근', desc: '외측익돌근 침범은 T4b' },
+      { stage: 'T4b', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 342, anchor: 'start', text: 'T4b: 익돌판(뼈)', desc: '익돌판 침범은 T4b' },
+      { stage: 'T4b', shape: 'ellipse', cx: 665, cy: 600, rx: 38, ry: 34, lx: 980, ly: 602, anchor: 'end', text: 'T4b: 경동맥(ICA)', desc: '경동맥 감쌈은 T4b' }
+    ]
+  },
+  hypo_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 식도 점막(T3) vs 식도근/연골(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 486, cy: 722, rx: 18, ry: 28, lx: 980, ly: 680, anchor: 'end', text: 'T1/T2: 하인두 아부위', desc: '1아부위 ≤2cm(T1), >1아부위 또는 2~4cm(T2)' },
+      { stage: 'T3', shape: 'rect', x: 472, y: 742, width: 32, height: 70, rx: 8, lx: 980, ly: 748, anchor: 'end', text: 'T3: 식도점막·고정', desc: '>4cm, 편측 후두 고정, 또는 식도 점막 침범' },
+      { stage: 'T4a', shape: 'rect', x: 492, y: 810, width: 42, height: 85, rx: 8, lx: 980, ly: 838, anchor: 'end', text: 'T4a: 식도근육층', desc: '갑상/윤상연골, 설골, 갑상선, 식도근, 중심구획 연부조직' },
+      { stage: 'T4a', shape: 'rect', x: 400, y: 716, width: 28, height: 80, rx: 6, lx: 18, ly: 748, anchor: 'start', text: 'T4a: 갑상·윤상연골', desc: '갑상/윤상연골, 설골, 갑상선 침범' },
+      { stage: 'T4b', shape: 'rect', x: 500, y: 635, width: 24, height: 220, rx: 6, lx: 980, ly: 598, anchor: 'end', text: 'T4b: 척추전근막', desc: '척추전근막, 경동맥 감쌈, 종격동 구조물 침범' }
+    ]
+  },
+  hypo_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '관상면 (Coronal) — 연골/갑상선(T4a) · 경부/중심 림프절',
+    regions: [
+      { stage: 'T3', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 22, lx: 18, ly: 342, anchor: 'start', text: 'T3: 편측후두 고정', desc: '편측 후두 고정 시 T3' },
+      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 18, ly: 446, anchor: 'start', text: 'T4a: 갑상/윤상연골', desc: '연골 침범 시 T4a' },
+      { stage: 'T4a', shape: 'ellipse', cx: 628, cy: 650, rx: 62, ry: 82, lx: 980, ly: 646, anchor: 'end', text: 'T4a: 갑상선 침범', desc: '갑상선 침범 시 T4a (갑상선절제 고려)' },
+      { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 980, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '종격동/경동맥/척추전근막 침범' }
+    ]
+  },
+  larynx_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '관상면 (Coronal) — 아부위 · 갑상연골 내/외측피질',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 500, cy: 338, rx: 56, ry: 22, lx: 18, ly: 342, anchor: 'start', text: 'T1: 성대 정상운동', desc: '각 아부위 국한 및 정상 성대 운동' },
+      { stage: 'T2', shape: 'rect', x: 422, y: 215, width: 156, height: 96, rx: 14, lx: 18, ly: 256, anchor: 'start', text: 'T2: 인접 ± 운동제한', desc: '성문상/하 확장 및/또는 성대 운동 제한' },
+      { stage: 'T3', shape: 'rect', x: 382, y: 265, width: 32, height: 150, rx: 8, lx: 18, ly: 416, anchor: 'start', text: 'T3: 내측피질·성대고정', desc: '성대 고정, 성문주위강/후두개전강, 갑상연골 내측피질 침범' },
+      { stage: 'T3', shape: 'rect', x: 586, y: 265, width: 32, height: 150, rx: 8, lx: 980, ly: 416, anchor: 'end', text: 'T3: 성문주위강', desc: '후두 내 국한 (기능보존 CCRT 고려)' },
+      { stage: 'T4a', shape: 'rect', x: 334, y: 280, width: 34, height: 175, rx: 8, lx: 18, ly: 486, anchor: 'start', text: 'T4a: 외측피질 관통', desc: '갑상연골 외측피질 관통, 기관/피대근/갑상선/식도 침범' },
+      { stage: 'T4a', shape: 'rect', x: 440, y: 555, width: 120, height: 65, rx: 10, lx: 980, ly: 582, anchor: 'end', text: 'T4a: 기관/갑상선', desc: '후두 외 침범 → 후두전절제술 원칙' },
+      { stage: 'T4b', shape: 'rect', x: 420, y: 790, width: 160, height: 85, rx: 12, lx: 980, ly: 832, anchor: 'end', text: 'T4b: 종격동·ICA', desc: '척추전공간, 경동맥 감쌈, 종격동 침범' }
+    ]
+  },
+  larynx_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 후두개전강(T3) · 갑상연골/기관(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 455, cy: 760, rx: 28, ry: 18, lx: 980, ly: 758, anchor: 'end', text: 'T1: 성대 국한', desc: '성대(정상 운동) 국한' },
+      { stage: 'T2', shape: 'ellipse', cx: 445, cy: 696, rx: 24, ry: 36, lx: 18, ly: 696, anchor: 'start', text: 'T2: 성문상/하 확장', desc: '인접 아부위 확장 ± 운동 제한' },
+      { stage: 'T3', shape: 'rect', x: 416, y: 706, width: 22, height: 42, rx: 6, lx: 18, ly: 742, anchor: 'start', text: 'T3: 후두개전강·내피질', desc: '후두개전강/성문주위강/내측피질 침범' },
+      { stage: 'T4a', shape: 'rect', x: 400, y: 735, width: 22, height: 62, rx: 6, lx: 18, ly: 792, anchor: 'start', text: 'T4a: 외측피질·갑상선', desc: '외측피질 관통, 갑상선/기관/식도 침범' },
+      { stage: 'T4b', shape: 'rect', x: 498, y: 690, width: 24, height: 180, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전공간', desc: '척추전공간/경동맥/종격동 침범' }
+    ]
+  },
+  thyroid_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '관상면 (Coronal) — 피대근(T3b) · 기관/RLN(T4a) · N1a/N1b',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 372, cy: 650, rx: 32, ry: 36, lx: 18, ly: 638, anchor: 'start', text: 'T1/T2/T3a: 갑상선내', desc: '갑상선 내 국한 (T1 ≤2cm, T2 2~4cm, T3a >4cm)' },
+      { stage: 'T3b', shape: 'ellipse', cx: 628, cy: 650, rx: 66, ry: 90, lx: 980, ly: 638, anchor: 'end', text: 'T3b: 육안적 피대근', desc: '크기 무관, 육안적 피대근(gross strap muscles) 침범' },
+      { stage: 'T4a', shape: 'rect', x: 432, y: 515, width: 136, height: 105, rx: 12, lx: 980, ly: 540, anchor: 'end', text: 'T4a: 후두·기관·RLN', desc: '피하, 후두, 기관, 식도, 반회후두신경(RLN) 침범' },
+      { stage: 'T4b', shape: 'rect', x: 416, y: 785, width: 168, height: 90, rx: 12, lx: 18, ly: 760, anchor: 'start', text: 'T4b: 척추전·대혈관', desc: '척추전근막, 경동맥/종격동 혈관 감쌈' },
+      { stage: 'N1a', shape: 'ellipse', cx: 500, cy: 855, rx: 95, ry: 52, lx: 980, ly: 878, anchor: 'end', text: 'N1a: 중심(VI/VII)', desc: 'Level VI (기관주위·기관전) 및 Level VII (상종격동)' },
+      { stage: 'N1b', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 18, ly: 340, anchor: 'start', text: 'N1b: 측경부(I~V)', desc: '편측/양측/반대측 측경부(I~V) 또는 인두후 LN' }
+    ]
+  },
+  thyroid_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 전경부 갑상선 · 기관/식도(T4a) · 척추전(T4b)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 435, cy: 920, rx: 26, ry: 26, lx: 18, ly: 916, anchor: 'start', text: 'T1~T3a: 갑상선', desc: '갑상선 내 국한 (≤2 / 2~4 / >4cm)' },
+      { stage: 'T4a', shape: 'rect', x: 435, y: 815, width: 46, height: 92, rx: 8, lx: 18, ly: 836, anchor: 'start', text: 'T4a: 기관/식도 침범', desc: '기관, 후두, 식도, RLN 침범' },
+      { stage: 'T4b', shape: 'rect', x: 498, y: 740, width: 26, height: 155, rx: 6, lx: 980, ly: 822, anchor: 'end', text: 'T4b: 척추전근막', desc: '척추전근막/경동맥/종격동 침범' }
+    ]
+  },
+  sinus_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 비강(T1/2) · 사상판(T3/4a) · 경막/뇌(T4b)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 318, cy: 452, rx: 68, ry: 34, lx: 18, ly: 468, anchor: 'start', text: 'T1: 1아부위 / 점막', desc: '상악동 점막(골미란 없음) / 비강·사골 1개 아부위' },
+      { stage: 'T2', shape: 'rect', x: 282, y: 506, width: 112, height: 24, rx: 6, lx: 18, ly: 530, anchor: 'start', text: 'T2: 골미란 / 2아부위', desc: '상악동 골미란(경구개/중비도) / 비강·사골 2개 아부위' },
+      { stage: 'T3', shape: 'rect', x: 348, y: 386, width: 66, height: 38, rx: 8, lx: 18, ly: 392, anchor: 'start', text: 'T3: 사상판(비강/사골)', desc: '비강/사골: 사상판·안와내벽/저·구개' },
+      { stage: 'T4a', shape: 'ellipse', cx: 282, cy: 330, rx: 28, ry: 40, lx: 18, ly: 316, anchor: 'start', text: 'T4a: 전두동·접형동', desc: '전안와, 피부, 익돌판, 전두동/접형동, 사상판(상악동)' },
+      { stage: 'T4b', shape: 'ellipse', cx: 456, cy: 312, rx: 110, ry: 62, lx: 980, ly: 292, anchor: 'end', text: 'T4b: 안와첨·경막·뇌', desc: '안와첨, 경막, 뇌, 중두개와, V2외 뇌신경, 비인두, 사대' }
+    ]
+  },
+  sinus_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 상악동 점막(T1) · 후벽(T3) · 익돌판(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 362, cy: 290, rx: 40, ry: 36, lx: 18, ly: 238, anchor: 'start', text: 'T1: 상악동 점막', desc: '상악동 점막 국한 (골미란 없음)' },
+      { stage: 'T2', shape: 'ellipse', cx: 638, cy: 290, rx: 56, ry: 50, lx: 980, ly: 256, anchor: 'end', text: 'T2: 골미란(후벽제외)', desc: '후벽/익돌판 제외 골미란' },
+      { stage: 'T3', shape: 'rect', x: 300, y: 335, width: 112, height: 26, rx: 6, lx: 18, ly: 318, anchor: 'start', text: 'T3: 상악동 후벽/익돌와', desc: '후벽 골, 안와저/내벽, 익돌와, 사골동' },
+      { stage: 'T4a', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 392, anchor: 'start', text: 'T4a: 익돌판·측두하와', desc: '익돌판, 측두하와, 전안와, 볼 피부' },
+      { stage: 'T4b', shape: 'ellipse', cx: 500, cy: 472, rx: 78, ry: 56, lx: 980, ly: 472, anchor: 'end', text: 'T4b: 비인두·사대', desc: '비인두, 사대, 안와첨, 경막, 뇌 침범' }
+    ]
+  },
+  salivary_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 이하선 실질내(T1~2) · 실질외(T3) · 안면신경(T4a)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 235, cy: 575, rx: 30, ry: 30, lx: 18, ly: 556, anchor: 'start', text: 'T1(≤2)·T2(2~4cm)', desc: '타액선 실질 내 국한 (실질외 침범 없음)' },
+      { stage: 'T3', shape: 'ellipse', cx: 235, cy: 578, rx: 68, ry: 66, lx: 18, ly: 656, anchor: 'start', text: 'T3: >4cm / 실질외', desc: '>4cm 또는 임상적·육안적 실질외 연부조직 침범' },
+      { stage: 'T4a', shape: 'ellipse', cx: 765, cy: 580, rx: 66, ry: 66, lx: 980, ly: 580, anchor: 'end', text: 'T4a: 안면신경·피부·하악', desc: '안면신경(CN VII), 피부, 하악골, 외이도 침범' },
+      { stage: 'T4b', shape: 'polygon', pts: '368,365 426,385 415,446 362,422', lx: 18, ly: 356, anchor: 'start', text: 'T4b: 두개저·익돌판', desc: '두개저, 익돌판 침범 및/또는 경동맥 감쌈' }
+    ]
+  },
+  salivary_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '관상면 (Coronal) — 경부 림프절(N1~N3) 배액 경로',
+    regions: [
+      { stage: 'T3', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 18, ly: 340, anchor: 'start', text: '경부 LN (Level II~IV)', desc: '고등급·T3~4·N+ 시 경부절제 및 PORT 필수' },
+      { stage: 'T4b', shape: 'rect', x: 690, y: 270, width: 65, height: 550, rx: 22, lx: 980, ly: 340, anchor: 'end', text: '반대측/양측 LN (N2c)', desc: 'ENE(+) 시 N3b 승급' }
+    ]
+  },
+  melanoma_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — T1/T2 없음, 점막 국한도 T3',
+    regions: [
+      { stage: 'T3', shape: 'ellipse', cx: 325, cy: 452, rx: 72, ry: 36, lx: 18, ly: 452, anchor: 'start', text: 'T3: 점막 국한 (두께 무관)', desc: 'T1/T2 없음! 두께·크기 무관하게 점막 및 직하부 국한' },
+      { stage: 'T4a', shape: 'rect', x: 272, y: 504, width: 128, height: 34, rx: 8, lx: 18, ly: 536, anchor: 'start', text: 'T4a: 심부연부·연골·골', desc: '심부 연부조직, 연골, 골, 상부 피부 침범' },
+      { stage: 'T4b', shape: 'ellipse', cx: 472, cy: 318, rx: 112, ry: 58, lx: 980, ly: 300, anchor: 'end', text: 'T4b: 뇌·경막·두개저', desc: '뇌, 경막, 두개저, 하위 CN(IX-XII), 저작공간, 경동맥' }
+    ]
+  },
+  melanoma_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 심부/골(T4a) vs 저작공간/경동맥(T4b)',
+    regions: [
+      { stage: 'T3', shape: 'rect', x: 432, y: 175, width: 136, height: 195, rx: 22, lx: 500, ly: 32, anchor: 'middle', text: 'T3: 비강 점막 국한', desc: '비강 용종성 점막 병변도 T3' },
+      { stage: 'T4a', shape: 'ellipse', cx: 362, cy: 290, rx: 52, ry: 48, lx: 18, ly: 266, anchor: 'start', text: 'T4a: 상악동 골/피부', desc: '연골·골·상부 피부 침범' },
+      { stage: 'T4b', shape: 'ellipse', cx: 295, cy: 452, rx: 54, ry: 52, lx: 18, ly: 452, anchor: 'start', text: 'T4b: 저작공간·ICA', desc: '저작공간·경동맥·척추전공간 침범' }
     ]
   }
 };
 
-function getAnatMapKey(id, viewVariant) {
-  if (id === 'npc') return viewVariant === 'sagittal' ? 'npc_sagittal' : 'npc_axial';
-  return id;
-}
+const DUAL_VIEW_MAP = {
+  oral:     { stages: ['T1','T2','T3','T4a','T4b'], views: ['oral_sag', 'oral_ax'] },
+  npc:      { stages: ['T1','T2','T3','T4'],        views: ['npc_ax', 'npc_sag'] },
+  opx_pos:  { stages: ['T1','T2','T3','T4'],        views: ['opx_pos_sag', 'opx_pos_ax'] },
+  opx_neg:  { stages: ['T1','T2','T3','T4a','T4b'], views: ['opx_neg_sag', 'opx_neg_ax'] },
+  hypo:     { stages: ['T1','T2','T3','T4a','T4b'], views: ['hypo_sag', 'hypo_cor'] },
+  larynx:   { stages: ['T1','T2','T3','T4a','T4b'], views: ['larynx_cor', 'larynx_sag'] },
+  sinus:    { stages: ['T1','T2','T3','T4a','T4b'], views: ['sinus_sag', 'sinus_ax'] },
+  salivary: { stages: ['T1','T2','T3','T4a','T4b'], views: ['salivary_ax', 'salivary_cor'] },
+  melanoma: { stages: ['T3','T4a','T4b'],           views: ['melanoma_sag', 'melanoma_ax'] },
+  thyroid:  { stages: ['T1','T2','T3a','T3b','T4a','T4b','N1a','N1b'], views: ['thyroid_cor', 'thyroid_sag'] }
+};
 
-function renderAtlasDiagram(cancerId, activeStage = 'ALL', viewVariant = 'axial') {
-  const key = getAnatMapKey(cancerId, viewVariant);
-  const spec = ANAT_MAPS[key] || ANAT_MAPS.oral;
+function renderSingleAtlasSVG(spec, activeStage) {
+  const isHitFn = (stName) => activeStage === 'ALL' || stName === activeStage ||
+    (activeStage === 'T4' && (stName === 'T4a' || stName === 'T4b')) ||
+    (activeStage === 'T3' && stName === 'T3a') ||
+    (activeStage === 'T2' && stName === 'T1/T2');
 
   const shapesHtml = spec.regions.map(r => {
     const st = STAGE_STYLE[r.stage] || STAGE_STYLE.T1;
-    const isHit = activeStage === 'ALL' || r.stage === activeStage ||
-      (activeStage === 'T4' && (r.stage === 'T4a' || r.stage === 'T4b')) ||
-      (activeStage === 'T3' && r.stage === 'T3a');
-    const op = isHit ? (activeStage === 'ALL' ? 0.34 : 0.48) : 0.06;
-    const sop = isHit ? 0.95 : 0.18;
+    const isHit = isHitFn(r.stage);
+    const op = isHit ? (activeStage === 'ALL' ? 0.34 : 0.48) : 0.05;
+    const sop = isHit ? 0.95 : 0.16;
     const sw = isHit ? (activeStage === 'ALL' ? 2.5 : 4) : 1.2;
-
-    if (r.shape === 'ellipse') {
-      return `<ellipse cx="${r.cx}" cy="${r.cy}" rx="${r.rx}" ry="${r.ry}" fill="${st.fill}" fill-opacity="${op}" stroke="${st.stroke}" stroke-width="${sw}" stroke-opacity="${sop}"/>`;
-    }
-    if (r.shape === 'rect') {
-      return `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="${r.rx || 6}" fill="${st.fill}" fill-opacity="${op}" stroke="${st.stroke}" stroke-width="${sw}" stroke-opacity="${sop}"/>`;
-    }
+    if (r.shape === 'ellipse') return `<ellipse cx="${r.cx}" cy="${r.cy}" rx="${r.rx}" ry="${r.ry}" fill="${st.fill}" fill-opacity="${op}" stroke="${st.stroke}" stroke-width="${sw}" stroke-opacity="${sop}"/>`;
+    if (r.shape === 'rect') return `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="${r.rx || 6}" fill="${st.fill}" fill-opacity="${op}" stroke="${st.stroke}" stroke-width="${sw}" stroke-opacity="${sop}"/>`;
     return `<polygon points="${r.pts}" fill="${st.fill}" fill-opacity="${op}" stroke="${st.stroke}" stroke-width="${sw}" stroke-opacity="${sop}"/>`;
   }).join('');
 
   const labelsHtml = spec.regions.map(r => {
     const st = STAGE_STYLE[r.stage] || STAGE_STYLE.T1;
-    const isHit = activeStage === 'ALL' || r.stage === activeStage ||
-      (activeStage === 'T4' && (r.stage === 'T4a' || r.stage === 'T4b')) ||
-      (activeStage === 'T3' && r.stage === 'T3a');
-    const op = isHit ? 1 : 0.22;
-
-    // Leader line target
+    const isHit = isHitFn(r.stage);
+    const op = isHit ? 1 : 0.2;
     let tx = r.cx, ty = r.cy;
     if (r.shape === 'rect') { tx = r.x + r.width / 2; ty = r.y + r.height / 2; }
     if (r.shape === 'polygon') {
@@ -203,52 +276,52 @@ function renderAtlasDiagram(cancerId, activeStage = 'ALL', viewVariant = 'axial'
       tx = pts.reduce((a, b) => a + b[0], 0) / pts.length;
       ty = pts.reduce((a, b) => a + b[1], 0) / pts.length;
     }
-
-    const estW = Math.min(265, Math.max(115, r.text.length * 11 + 22));
+    const estW = Math.min(285, Math.max(115, r.text.length * 11.2 + 22));
     let bx = r.lx;
     if (r.anchor === 'end') bx = r.lx - estW;
     else if (r.anchor === 'middle') bx = r.lx - estW / 2;
     const by = r.ly - 16;
     const lineEndX = r.anchor === 'end' ? bx + estW : (r.anchor === 'middle' ? bx + estW / 2 : bx);
     const textX = r.anchor === 'end' ? bx + estW - 10 : (r.anchor === 'middle' ? bx + estW / 2 : bx + 10);
-
     return `
       <g opacity="${op}">
         <line x1="${tx}" y1="${ty}" x2="${lineEndX}" y2="${r.ly}" stroke="${st.stroke}" stroke-width="2" stroke-dasharray="4,3"/>
         <circle cx="${tx}" cy="${ty}" r="4.5" fill="${st.fill}" stroke="#ffffff" stroke-width="1.5"/>
         <rect x="${bx}" y="${by}" width="${estW}" height="30" rx="8" fill="${st.bg}" stroke="${st.stroke}" stroke-width="2"/>
-        <text x="${textX}" y="${r.ly + 5}" fill="${st.fg}" font-size="14" font-weight="800" text-anchor="${r.anchor}">${r.text}</text>
+        <text x="${textX}" y="${r.ly + 5}" fill="${st.fg}" font-size="13.5" font-weight="800" text-anchor="${r.anchor}">${r.text}</text>
       </g>`;
   }).join('');
 
+  return `
+    <div class="atlas-svg-box">
+      <div style="background:#0f172a; color:#f8fafc; padding:8px 14px; border-radius:9px 9px 0 0; font-size:0.86rem; font-weight:800;">${spec.title}</div>
+      <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" style="border-radius:0 0 9px 9px;">
+        <rect width="1000" height="1000" fill="#ffffff"/>
+        <image href="${spec.image}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid meet"/>
+        ${shapesHtml}
+        ${labelsHtml}
+      </svg>
+    </div>`;
+}
+
+function renderAtlasDiagram(cancerId, activeStage = 'ALL') {
+  const cfg = DUAL_VIEW_MAP[cancerId] || DUAL_VIEW_MAP.oral;
+  const viewSpecs = cfg.views.map(k => ANAT_VIEWS[k]);
+  const allRegions = viewSpecs.flatMap(v => v.regions);
+
   const matchedDesc = activeStage === 'ALL'
-    ? '전체 병기 영역이 반투명 색상으로 표시됩니다. 위 버튼이나 상단 T×N 히트맵 타일을 눌러 특정 병기만 강조할 수 있습니다.'
-    : (spec.regions.find(r => r.stage === activeStage || (activeStage === 'T4' && r.stage === 'T4a') || (activeStage === 'T3' && r.stage === 'T3a'))?.desc || '');
+    ? '좌우 두 단면이 동시에 표시됩니다. 위 버튼이나 상단 T×N 히트맵 타일을 클릭하면 양쪽 해부도 모두에서 해당 병기 구역만 강조됩니다.'
+    : (allRegions.find(r => r.stage === activeStage || (activeStage === 'T4' && r.stage === 'T4a') || (activeStage === 'T3' && r.stage === 'T3a'))?.desc || '');
 
-  const switchHtml = cancerId === 'npc' ? `
-    <div style="display:flex; gap:6px; margin-right:auto;">
-      <button class="chip ${viewVariant !== 'sagittal' ? 'active' : ''}" onclick="setDiagramView('axial')">횡단면 (Axial)</button>
-      <button class="chip ${viewVariant === 'sagittal' ? 'active' : ''}" onclick="setDiagramView('sagittal')">시상면 (Sagittal)</button>
-    </div>` : '';
-
-  const stageBtns = ['ALL', ...spec.stages].map(s =>
+  const stageBtns = ['ALL', ...cfg.stages].map(s =>
     `<button class="chip ${activeStage === s ? 'active' : ''}" onclick="setDiagramStage('${s}')">${s === 'ALL' ? '전체 보기' : s}</button>`
   ).join('');
 
   return `
     <div class="atlas-container">
-      <div class="atlas-controls">
-        ${switchHtml}
-        ${stageBtns}
-      </div>
-      <div class="atlas-svg-box">
-        <div style="background:#0f172a; color:#f8fafc; padding:8px 14px; border-radius:9px 9px 0 0; font-size:0.9rem; font-weight:800;">${spec.title}</div>
-        <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" style="border-radius:0 0 9px 9px;">
-          <rect width="1000" height="1000" fill="#ffffff"/>
-          <image href="${spec.image}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid meet"/>
-          ${shapesHtml}
-          ${labelsHtml}
-        </svg>
+      <div class="atlas-controls">${stageBtns}</div>
+      <div class="atlas-dual-grid">
+        ${viewSpecs.map(spec => renderSingleAtlasSVG(spec, activeStage)).join('')}
       </div>
       <div class="atlas-desc"><strong>${activeStage === 'ALL' ? '안내' : activeStage + ' 침범 구조물'}:</strong> ${matchedDesc}</div>
     </div>`;
