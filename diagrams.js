@@ -232,6 +232,62 @@ const ANAT_VIEWS = {
       { stage: 'T4a', shape: 'ellipse', cx: 362, cy: 290, rx: 52, ry: 48, lx: 18, ly: 266, anchor: 'start', text: 'T4a: 상악동 골/피부', desc: '연골·골·상부 피부 침범' },
       { stage: 'T4b', shape: 'ellipse', cx: 295, cy: 452, rx: 54, ry: 52, lx: 18, ly: 452, anchor: 'start', text: 'T4b: 저작공간·ICA', desc: '저작공간·경동맥·척추전공간 침범' }
     ]
+  },
+  onb_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 비강(A) · 부비동(B) · 사상판/두개내(C)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 325, cy: 446, rx: 64, ry: 34, lx: 18, ly: 468, anchor: 'start', text: 'Kadish A: 비강 내 국한', desc: '비강 내에 국한 (Dulguerov T1)' },
+      { stage: 'T2', shape: 'rect', x: 348, y: 388, width: 118, height: 48, rx: 10, lx: 18, ly: 388, anchor: 'start', text: 'Kadish B: 사골·접형동', desc: '비강 및 부비동 확장 (Dulguerov T2)' },
+      { stage: 'T3', shape: 'ellipse', cx: 430, cy: 320, rx: 105, ry: 56, lx: 980, ly: 296, anchor: 'end', text: 'Kadish C: 안와·두개저·뇌', desc: '사상판 돌파, 안와, 경막, 뇌실질 침범 (Dulguerov T3/T4)' }
+    ]
+  },
+  onb_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 비강(A) · 상악동(B) · 비부비동 외(C)',
+    regions: [
+      { stage: 'T1', shape: 'rect', x: 432, y: 175, width: 136, height: 195, rx: 22, lx: 500, ly: 32, anchor: 'middle', text: 'Kadish A: 비강 국한', desc: '비강 내 국한' },
+      { stage: 'T2', shape: 'ellipse', cx: 362, cy: 290, rx: 52, ry: 48, lx: 18, ly: 248, anchor: 'start', text: 'Kadish B: 상악동/부비동', desc: '부비동 확장' },
+      { stage: 'T3', shape: 'polygon', pts: '372,362 426,385 415,446 362,422', lx: 18, ly: 372, anchor: 'start', text: 'Kadish C: 두개저/익돌판', desc: '안와·두개저·익돌판·두개내 확장' }
+    ]
+  },
+  cup_sag: {
+    image: 'assets/anat_sagittal.jpg',
+    title: '시상면 (Sagittal) — 바이러스별 숨은 원발 표적 부위',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 462, cy: 492, rx: 40, ry: 36, lx: 980, ly: 492, anchor: 'end', text: 'EBV(+): 비인두 표적', desc: 'EBV+ CUP는 비인두암 9판 체계 및 비인두 표적 RT' },
+      { stage: 'T2', shape: 'ellipse', cx: 458, cy: 598, rx: 40, ry: 42, lx: 980, ly: 604, anchor: 'end', text: 'HPV(+): 구인두 표적', desc: 'HPV+ CUP는 구인두 p16+ 8판 체계 및 구인두 표적 RT (전점막조사 지양)' }
+    ]
+  },
+  cup_cor: {
+    image: 'assets/anat_coronal.jpg',
+    title: '관상면 (Coronal) — 경부 림프절(N1~N3) 전이 및 표적조사',
+    regions: [
+      { stage: 'T1', shape: 'rect', x: 245, y: 270, width: 65, height: 550, rx: 22, lx: 18, ly: 340, anchor: 'start', text: 'Level II~V (원발 추정)', desc: '낭성 LN은 영상유도 침생검 권장; EBV/HPV 검사 필수' },
+      { stage: 'T3', shape: 'rect', x: 690, y: 270, width: 65, height: 550, rx: 22, lx: 980, ly: 340, anchor: 'end', text: '양측/반대측 (N2~N3)', desc: 'EBV-/HPV- Table 7: N1=III, N2=IVA, N3=IVB, M1=IVC' }
+    ]
+  },
+  eac_temp: {
+    image: 'assets/anat_temporal.jpg',
+    title: '측두골 관상면 — Mod. Pittsburgh (T1~T4 저항선)',
+    regions: [
+      { stage: 'T1', shape: 'ellipse', cx: 375, cy: 534, rx: 112, ry: 32, lx: 18, ly: 530, anchor: 'start', text: 'T1: 외이도 국한(골미란-)', desc: '외이도에 국한, 골미란 및 연조직 확장 없음 (Sleeve / LTBR)' },
+      { stage: 'T2', shape: 'rect', x: 332, y: 568, width: 162, height: 32, rx: 8, lx: 18, ly: 590, anchor: 'start', text: 'T2: 부분층 골미란/<0.5cm', desc: '부분층 외이도 골미란 또는 <0.5cm 연조직 침범 (LTBR)' },
+      { stage: 'T3', shape: 'ellipse', cx: 455, cy: 422, rx: 82, ry: 52, lx: 18, ly: 382, anchor: 'start', text: 'T3: 전층미란·중이·유양동', desc: '골부 외이도 전층 미란(<0.5cm), 중이강, 유양동 침범 (LTBR/STBR+PORT)' },
+      { stage: 'T3', shape: 'ellipse', cx: 568, cy: 524, rx: 58, ry: 74, lx: 980, ly: 524, anchor: 'end', text: 'T3: 중이강 침범', desc: '고막을 넘어 중이강/유양동 침범 시 T3' },
+      { stage: 'T4', shape: 'ellipse', cx: 742, cy: 492, rx: 94, ry: 102, lx: 980, ly: 432, anchor: 'end', text: 'T4: 와우·추체첨·안면신경', desc: '와우, 추체첨, 중이 내측벽, 경막, 경동맥관, 경정맥공, >0.5cm, 안면신경 마비' },
+      { stage: 'T4', shape: 'rect', x: 430, y: 312, width: 320, height: 52, rx: 12, lx: 500, ly: 140, anchor: 'middle', text: 'T4: 중두개와 경막(Dura) 침범', desc: '경막 침범 시 T4' },
+      { stage: 'T4', shape: 'ellipse', cx: 642, cy: 702, rx: 108, ry: 60, lx: 980, ly: 740, anchor: 'end', text: 'T4: 경정맥구·내경동맥관', desc: '경정맥공 또는 내경동맥관 침범 시 T4' },
+      { stage: 'T4', shape: 'ellipse', cx: 412, cy: 752, rx: 68, ry: 76, lx: 18, ly: 780, anchor: 'start', text: 'T4: >0.5cm 연조직/이하선', desc: '0.5cm 초과 광범위 연조직 확장 시 T4' }
+    ]
+  },
+  eac_ax: {
+    image: 'assets/anat_axial.jpg',
+    title: '횡단면 (Axial) — 이하선 · 하악 · 경동맥초 인접 관계',
+    regions: [
+      { stage: 'T4', shape: 'ellipse', cx: 235, cy: 578, rx: 64, ry: 64, lx: 18, ly: 580, anchor: 'start', text: 'T4: 이하선/광범위(>0.5cm)', desc: '전하방 이하선 침범 및 >0.5cm 연조직 침범 시 이하선절제 동반' },
+      { stage: 'T4', shape: 'ellipse', cx: 665, cy: 600, rx: 40, ry: 36, lx: 980, ly: 602, anchor: 'end', text: 'T4: 경동맥(ICA)·경정맥', desc: '경동맥관·경정맥공 침범 시 T4' }
+    ]
   }
 };
 
@@ -245,7 +301,10 @@ const DUAL_VIEW_MAP = {
   sinus:    { stages: ['T1','T2','T3','T4a','T4b'], views: ['sinus_sag', 'sinus_ax'] },
   salivary: { stages: ['T1','T2','T3','T4a','T4b'], views: ['salivary_ax', 'salivary_cor'] },
   melanoma: { stages: ['T3','T4a','T4b'],           views: ['melanoma_sag', 'melanoma_ax'] },
-  thyroid:  { stages: ['T1','T2','T3a','T3b','T4a','T4b','N1a','N1b'], views: ['thyroid_cor', 'thyroid_sag'] }
+  thyroid:  { stages: ['T1','T2','T3a','T3b','T4a','T4b','N1a','N1b'], views: ['thyroid_cor', 'thyroid_sag'] },
+  onb:      { stages: ['T1','T2','T3'],             views: ['onb_sag', 'onb_ax'] },
+  eac:      { stages: ['T1','T2','T3','T4'],        views: ['eac_temp', 'eac_ax'] },
+  cup:      { stages: ['T1','T2','T3'],             views: ['cup_sag', 'cup_cor'] }
 };
 
 function renderSingleAtlasSVG(spec, activeStage) {
