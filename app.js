@@ -28,6 +28,14 @@ function toggleBlind() {
   btn.classList.toggle('active', on);
 }
 
+function toggleTxIcons() {
+  document.body.classList.toggle('hide-tx-icons');
+  const off = document.body.classList.contains('hide-tx-icons');
+  const btn = document.getElementById('txIconBtn');
+  btn.textContent = off ? '치료 아이콘 OFF' : '치료 아이콘 ON';
+  btn.classList.toggle('active', !off);
+}
+
 function tileClass(val) {
   if (val === '—') return 'st-none';
   if (val === 'I' || val === 'IA') return 'st-IA';
@@ -51,7 +59,8 @@ function renderHeatmapHTML(cancerId, compact = false, activeSel = null) {
         const rawN = mat.cols[cIdx].split(' ')[0];
         const isSel = activeSel && activeSel.m === 'M0' && activeSel.mIdx === mIdx && activeSel.t === r.t && activeSel.n === rawN;
         const clickAttr = val === '—' ? '' : (compact ? `onclick="openSite('${cancerId}')"` : `onclick="selectMatrixCell(${mIdx}, '${r.t}', '${rawN}', 'M0')"`);
-        return `<div class="hm-tile ${tileClass(val)} ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}>${val}</div>`;
+        const txHtml = val === '—' ? '' : `<div class="tx-row">${renderTxSequence(getCellTxSeq(cancerId, r.t, rawN, 'M0', mIdx))}</div>`;
+        return `<div class="hm-tile ${tileClass(val)} ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><div>${val}</div>${txHtml}</div>`;
       }).join('');
       return `<div class="hm-row-label">${r.t}</div>${cells}`;
     }).join('');
@@ -60,7 +69,8 @@ function renderHeatmapHTML(cancerId, compact = false, activeSel = null) {
     const m1Html = mat.m1.map(item => {
       const isSel = activeSel && activeSel.m === item.m && activeSel.mIdx === mIdx;
       const clickAttr = compact ? `onclick="openSite('${cancerId}')"` : `onclick="selectMatrixCell(${mIdx}, 'T1', 'N0', '${item.m}')"`;
-      return `<div class="hm-m1-banner ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}>${item.label}</div>`;
+      const txHtml = `<span class="tx-row" style="margin-top:0;">${renderTxSequence(getCellTxSeq(cancerId, 'T1', 'N0', item.m, mIdx))}</span>`;
+      return `<div class="hm-m1-banner ${compact ? 'compact' : ''} ${isSel ? 'selected' : ''}" ${clickAttr}><span>${item.label}</span>${txHtml}</div>`;
     }).join('');
 
     return `
@@ -87,6 +97,8 @@ function initCompareSelectors() {
   });
   renderCompareCols();
   renderMatrix();
+  const leg = document.getElementById('compareTxLegend');
+  if (leg) leg.innerHTML = renderTxLegendHTML();
 }
 
 function applyPreset(a, b, c) {
@@ -249,12 +261,13 @@ function renderSiteDetail() {
         <span class="legend-dot st-IVB">IVB (M0)</span>
         <span class="legend-dot" style="background:#ede9fe; color:#5b21b6;">M1 (원격전이)</span>
       </div>
+      ${renderTxLegendHTML()}
       <div id="detailMatrixArea"></div>
     </div>
 
     <div class="card">
-      <div class="sec-title">해부학 병기별 침범 영역 모식도 (병기 클릭 시 해당 구역 강조)</div>
-      <div id="detailAtlasBox">${renderAtlasDiagram(c.id, currentDiagramStage, currentDiagramView)}</div>
+      <div class="sec-title">해부학 병기별 침범 영역 모식도 (양측 단면 동시 표시 · 병기 클릭 시 강조)</div>
+      <div id="detailAtlasBox">${renderAtlasDiagram(c.id, currentDiagramStage)}</div>
     </div>
 
     <div class="card">
